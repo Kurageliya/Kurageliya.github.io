@@ -180,7 +180,8 @@
       siar.t += dt;
       const sampai = siar.t / 0.062;
       while (siar.di < siar.urut.length && siar.urut[siar.di][0] <= sampai) sinar[siar.urut[siar.di++][1]] = 1.9;
-      kabar.textContent = `Pesanmu sampai ke ${siar.di} rumah, ${Math.min(siar.n, Math.floor(sampai) + 1)} lompatan.`;
+      const lompat = Math.min(siar.n, Math.floor(sampai) + 1);
+      kabar.textContent = `Your message reached ${siar.di} ${siar.di === 1 ? 'house' : 'houses'}, ${lompat} ${lompat === 1 ? 'hop' : 'hops'}.`;
       if (siar.di >= siar.urut.length) siar = null;
     }
     for (let i = 0; i < N; i++) sinar[i] *= Math.exp(-dt * 2.4);
@@ -273,7 +274,7 @@
 
   function tulis() {
     const menit = 17 * 60 + 35 + T * 220;
-    jam.textContent = `${Math.floor(menit / 60)}.${String(Math.floor(menit % 60)).padStart(2, '0')}`;
+    jam.textContent = `${Math.floor(menit / 60)}:${String(Math.floor(menit % 60)).padStart(2, '0')}`;
     if (otomatis) geser.value = T;
   }
 

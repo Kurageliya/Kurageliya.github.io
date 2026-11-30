@@ -31,6 +31,8 @@ button{cursor:pointer}
 
 .tbl{border:1px solid var(--teks);background:var(--teks);color:#14181a;font-weight:600;font-size:15px;line-height:1.2;padding:10px 16px;border-radius:3px;transition:background-color .15s,color .15s}
 .tbl:hover{background:#fff}
+a.tbl{display:inline-block;text-decoration:none}
+a.tbl:hover{color:#14181a}
 .tbl.garis{background:none;color:var(--teks)}
 .tbl.garis:hover{background:var(--teks);color:#14181a}
 .tbl.genting{background:var(--merah);border-color:var(--merah);color:#fff}
@@ -55,6 +57,7 @@ main,.kontak{max-width:1200px;margin:0 auto;padding-inline:var(--tepi)}
 .kata{position:absolute;left:var(--tepi);top:50%;transform:translateY(-58%);width:min(42vw,500px);pointer-events:none}
 .kata h1{font-size:clamp(40px,4.9vw,70px);font-stretch:116%;font-weight:680;line-height:1.02;letter-spacing:-.022em}
 .kata p{margin-top:20px;font-size:18px;line-height:1.5;max-width:26em}
+.kata .moto{margin-top:14px;font-weight:600;color:#ffd28f}
 .pembuka nav,.kata{color:#f6f2e9}
 .waktu{position:absolute;left:var(--tepi);bottom:clamp(20px,4vh,38px);font-size:15px;color:#d9d4c8}
 .waktu label{display:flex;align-items:center;gap:14px}
@@ -120,6 +123,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .layar{position:relative;aspect-ratio:16/10;border-radius:5px;overflow:hidden;background:#333 url(img/senja.jpg) 0 48.6%/192% auto}
 .coba{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .coba button{background:none;border:1px solid #4a5456;border-radius:3px;padding:7px 12px;font-size:15px;font-weight:500;transition:background-color .15s,color .15s,border-color .15s}
+.ajak{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:24px}
 .coba button:hover{border-color:var(--teks)}
 .coba button[aria-pressed=true]{background:var(--lampu);border-color:var(--lampu);color:#17120a}
 

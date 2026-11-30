@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurage for Windows</title>
+<meta name="description" content="A small jellyfish at the top of your screen. Music, lyrics, notifications, weather and timers on Windows. Download and guide.">
+<meta name="theme-color" content="#0e1112">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="Kurage for Windows">
+<meta property="og:description" content="A small jellyfish at the top of your screen. Music, lyrics, notifications, weather and timers.">
+<meta property="og:type" content="website">
+<link rel="icon" href="ikon.png" type="image/png">
+<link rel="preload" href="../font/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../gaya.css?v=7">
+<link rel="stylesheet" href="kurage.css?v=1">
+</head>
+<body class="hal-kurage">
+
+<header class="atas">
+  <a class="pulang" href="../">Muhtarur Rijal</a>
+  <nav aria-label="Page sections">
+    <a href="#features">Features</a>
+    <a href="#install">Install</a>
+    <a href="#use">Use</a>
+    <a href="#privacy">Privacy</a>
+    <a href="#uninstall">Uninstall</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- =============== PEMBUKA =============== -->
+  <section class="kurage buka">
+    <div class="teks">
+      <img class="ikon" src="ikon.png" alt="" width="88" height="88">
+      <h1>Kurage</h1>
+      <p class="ringkas">A small jellyfish at the top of your screen. It shows what is happening on your laptop, then gets out of the way.</p>
+      <div class="unduh">
+        <a class="tbl" href="https://github.com/Kurageliya/Kurageliya.github.io/releases/latest/download/Kurage-Setup.exe">Download for Windows</a>
+        <a href="#install">How to install</a>
+      </div>
+      <p class="kecil">Version 1.7.2, test build, 9.3 MB. Windows 11, or Windows 10 version 2004 and newer, 64-bit. The installer and the app are in Indonesian.</p>
+    </div>
+    <div class="peraga">
+      <div class="laptop">
+        <div class="layar">
+          <div class="pil" data-keadaan="jam" aria-live="polite">
+            <div data-isi="jam"><b data-jam>09:41</b></div>
+            <div data-isi="musik"><span class="sampul"></span><span class="lagu"><b>Blue Bird</b><small>Ikimonogakari</small></span><span class="eq"><i></i><i></i><i></i><i></i></span></div>
+            <div data-isi="earbud">
+              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M7 3a4 4 0 0 0-4 4v2a4 4 0 0 0 4 4v7a1.5 1.5 0 0 0 3 0V6a3 3 0 0 0-3-3Zm10 0a4 4 0 0 1 4 4v2a4 4 0 0 1-4 4v7a1.5 1.5 0 0 1-3 0V6a3 3 0 0 1 3-3Z" fill="currentColor"/></svg>
+              <span class="lagu"><b>Earbuds</b><small>Connected</small></span><b class="angka">80%</b></div>
+            <div data-isi="volume"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="batang"><i></i></span><b class="angka" data-vol>62</b></div>
+            <div data-isi="mik"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><b>Microphone in use</b><span class="titik"></span></div>
+            <div data-isi="timer"><svg viewBox="0 0 36 36" width="26" height="26" aria-hidden="true"><circle cx="18" cy="18" r="14" fill="none" stroke="#4a4a4a" stroke-width="4"/><circle class="cincin" cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="100" transform="rotate(-90 18 18)"/></svg><b class="angka" data-timer>5:00</b></div>
+          </div>
+        </div>
+      </div>
+      <div class="coba" role="group" aria-label="Try the island">
+        <button type="button" data-pil="musik">Play a song</button>
+        <button type="button" data-pil="earbud">Connect earbuds</button>
+        <button type="button" data-pil="volume">Change volume</button>
+        <button type="button" data-pil="mik">Use microphone</button>
+        <button type="button" data-pil="timer">Set a timer</button>
+      </div>
+      <p class="kecil">A drawing of the island made for this page, not a screenshot.</p>
+    </div>
+  </section>
+
+  <!-- =============== FITUR =============== -->
+  <section class="bagian" id="features">
+    <div class="kepala"><h2>What it shows</h2></div>
+    <dl class="fitur">
+      <div><dt>Music and lyrics</dt><dd>The song that is playing, with lyrics that follow along. Japanese lyrics can show romaji.</dd></div>
+      <div><dt>Notifications</dt><dd>Messages from WhatsApp, email and other apps.</dd></div>
+      <div><dt>Bluetooth</dt><dd>Which devices are connected, and how much battery they have left.</dd></div>
+      <div><dt>Weather</dt><dd>For where you are, or for a place you pick.</dd></div>
+      <div><dt>Timers and reminders</dt><dd>Once, every day, or only on the days you choose.</dd></div>
+      <div><dt>Screenshots and downloads</dt><dd>New ones appear for a moment. Drag them into a chat or folder, or click to open.</dd></div>
+      <div><dt>Volume</dt><dd>Scroll over the island to turn it up or down.</dd></div>
+      <div><dt>Laptop status</dt><dd>Charger, low battery, Caps Lock, and when an app is using the microphone.</dd></div>
+    </dl>
+  </section>
+
+  <!-- =============== PASANG =============== -->
+  <section class="bagian" id="install">
+    <div class="kepala"><h2>Install</h2></div>
+    <ol class="langkah">
+      <li><h3>Download and open Kurage-Setup</h3><p>Your browser may warn you about the file; choose to keep it. If Windows then says “Windows protected your PC”, choose “More info”, then “Run anyway”. These appear because the installer is not signed with a certificate Microsoft recognizes. You can <a href="#check">check the file</a> first, and you do not need to turn off Windows Security.</p></li>
+      <li><h3>Let it fetch .NET 10</h3><p>Kurage runs on .NET 10. If your laptop does not have it, the installer downloads it from Microsoft. About 60 MB, only once.</p></li>
+      <li><h3>Choose “Yes” when Windows asks</h3><p>The installer needs admin permission once, to install .NET 10 and to add Kurage’s own certificate to Trusted People on your laptop. Windows needs that certificate to accept an app from outside the Store.</p></li>
+      <li><h3>Look at the top of your screen</h3><p>The island appears in the middle. Next time, open Kurage from the Start menu.</p></li>
+    </ol>
+    <p class="catatan">To update, run the newer Kurage-Setup. Your settings stay.</p>
+    <details class="sidik" id="check">
+      <summary>Check the file before you open it</summary>
+      <p>Run this in PowerShell, in the folder where you saved it:</p>
+      <pre><code>Get-FileHash .\Kurage-Setup.exe</code></pre>
+      <p>The SHA-256 should be:</p>
+      <pre><code>8C0D20191D561C4A7481291FB4E0A7A8EE45B4DA926B467C0F0513FD00C33B3D</code></pre>
+    </details>
+  </section>
+
+  <!-- =============== PAKAI =============== -->
+  <section class="bagian" id="use">
+    <div class="kepala"><h2>Use</h2></div>
+    <dl class="gerakan">
+      <div><dt>Hover</dt><dd>See a little more.</dd></div>
+      <div><dt>Click</dt><dd>Open the large panel: clock, music, weather, Bluetooth, timer.</dd></div>
+      <div><dt>Swipe left or right</dt><dd>Move between pages in the large panel.</dd></div>
+      <div><dt>Scroll</dt><dd>Change the volume.</dd></div>
+      <div><dt>Gear button</dt><dd>Open settings. You can also get there from the tray icon.</dd></div>
+    </dl>
+
+    <h3 class="sub">App notifications</h3>
+    <ul class="butir">
+      <li>The first time, Windows may ask for notification access. Allow it. You can change it later in Settings, Privacy &amp; security, Notifications.</li>
+      <li>Keep the main switch in Settings, System, Notifications turned on.</li>
+      <li>To see each notification only on the island, turn on “Do not disturb” in Windows, then tick <span lang="id">“Tetap tampil saat Do not disturb”</span> (keep showing during Do not disturb) in Kurage’s settings.</li>
+      <li>Clicking a notification on the island opens the Windows notification center. Click it there to open the message itself.</li>
+    </ul>
+
+    <h3 class="sub">Japanese lyrics</h3>
+    <p class="lebar">Romaji needs a dictionary of about 13 MB. Kurage downloads it the first time you play a Japanese song, and the romaji appears a few seconds later.</p>
+  </section>
+
+  <!-- =============== PRIVASI =============== -->
+  <section class="bagian" id="privacy">
+    <div class="kepala"><h2>Privacy</h2></div>
+    <div class="dua">
+      <div>
+        <h3>What it can read</h3>
+        <ul class="butir">
+          <li>Notifications from other apps, if you allow it in Windows.</li>
+          <li>Your location, for the weather.</li>
+          <li>Bluetooth devices, their status and battery.</li>
+        </ul>
+        <p class="lebar">It is a regular desktop app, so it runs with the same access as your user account. Starting with Windows is off until you turn it on.</p>
+      </div>
+      <div>
+        <h3>What it connects to</h3>
+        <ul class="butir">
+          <li>LRCLIB and YouTube Music, for lyrics and songs.</li>
+          <li>Open-Meteo, for the weather.</li>
+          <li>OpenStreetMap, for place search.</li>
+          <li>Google Calendar, for Indonesian public holidays.</li>
+          <li>NuGet, for the Japanese dictionary.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============== COPOT =============== -->
+  <section class="bagian" id="uninstall">
+    <div class="kepala"><h2>Uninstall</h2></div>
+    <p class="lebar">Open Settings, Apps, Installed apps, find Kurage, then choose Uninstall.</p>
+    <p class="lebar">To remove the certificate too, press Win+R, type <code>certlm.msc</code>, open Trusted People, Certificates, and delete “Kurageliya”.</p>
+  </section>
+</main>
+
+<footer class="bawah">
+  <p>Something not working? <a href="mailto:muhtarurrijal22@gmail.com?subject=Kurage">muhtarurrijal22@gmail.com</a></p>
+  <p><a href="../">Back to Muhtarur Rijal</a></p>
+</footer>
+
+<script src="../js/utama.js?v=7" defer></script>
+</body>
+</html>

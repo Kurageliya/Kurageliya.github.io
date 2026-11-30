@@ -32,7 +32,7 @@
     const lama = (a, b) => {
       const n = Math.max(1, Math.round((b - a) / (30.44 * HARI)));
       const th = Math.floor(n / 12), bl = n % 12;
-      return [th ? `${th} thn` : '', bl ? `${bl} bln` : ''].filter(Boolean).join(' ');
+      return [th ? `${th} yr` : '', bl ? `${bl} mo` : ''].filter(Boolean).join(' ');
     };
 
     const baris = [...ol.children].map((li) => {
@@ -44,7 +44,7 @@
       batang.className = 'batang-jejak ' + li.dataset.warna + (masih ? ' masih' : '');
       batang.style.left = letak(dari) + '%';
       const label = document.createElement('small');
-      label.textContent = li.dataset.label || lama(dari, sampai) + (masih ? ', masih jalan' : '');
+      label.textContent = li.dataset.label || lama(dari, sampai) + (masih ? ', ongoing' : '');
       i.append(batang, label);
       return { i, batang, label, a: letak(dari), b: letak(sampai) };
     });

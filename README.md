@@ -1,21 +1,24 @@
-# profil
+# profile
 
-Website profil Muhtarur Rijal. HTML, CSS, dan JavaScript biasa, tanpa build dan tanpa library.
+Muhtarur Rijal's profile website. Plain HTML, CSS, and JavaScript — no build step and no libraries.
 
-| Berkas | Isi |
+| File | Contents |
 | --- | --- |
-| `index.html` | semua teks, daftar keahlian, riwayat (`data-dari`, `data-sampai`), kontak |
-| `gaya.css` | tampilan, warna di bagian atas |
-| `js/senja.js` | foto senja yang menjadi malam, lampu desa |
-| `js/lampu.js` | letak lampu, dalam piksel `img/senja.jpg` |
-| `js/kampung.js` | contoh alur back end, lengkap dengan antrean Kafka |
-| `js/balon.js` | balon kontak, logo keahlian yang menyala |
-| `js/pita.js` | ban berjalan pita cukai |
-| `js/jejak.js` | riwayat sebagai trace |
-| `js/utama.js` | pil Kurage |
+| `index.html` | all text, skills list, timeline (`data-dari`, `data-sampai`), contact |
+| `gaya.css` | styling, colors at the top of the file |
+| `kurage/` | the Kurage page: guide, download button, its own `kurage.css` |
+| `js/senja.js` | the dusk photo turning to night, village lights |
+| `js/lampu.js` | light positions, in pixels of `img/senja.jpg` |
+| `js/kampung.js` | the example back end flow, including the Kafka queue |
+| `js/balon.js` | contact balloons, skill logos lighting up |
+| `js/pita.js` | the excise-stamp conveyor belt |
+| `js/jejak.js` | the timeline rendered as a trace |
+| `js/utama.js` | the Kurage pill |
 
-`img/topeng.png`: merah = langit, hijau = orang. Kalau fotonya diganti, topeng dan letak lampunya ikut dibuat ulang.
+The Kurage installer lives in GitHub Releases. For a new version, upload it as `Kurage-Setup.exe` in a new release, then update the version, size and SHA-256 in `kurage/index.html`.
+
+`img/topeng.png`: red = sky, green = the person. If the photo is replaced, the mask and the light positions have to be rebuilt too.
 
 Font: Mona Sans (SIL Open Font License).
 
-Logo teknologi dari Devicon (MIT), ikon kontak dari Simple Icons (CC0), burung MyBatis dan ikon REST digambar sendiri.
+Technology logos from Devicon (MIT), contact icons from Simple Icons (CC0); the MyBatis bird and the REST icon are drawn by hand.

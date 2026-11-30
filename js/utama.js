@@ -13,7 +13,7 @@
 
     function jam() {
       const d = new Date();
-      $('[data-jam]').textContent = `${String(d.getHours()).padStart(2, '0')}.${String(d.getMinutes()).padStart(2, '0')}`;
+      $('[data-jam]').textContent = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
     }
     jam();
     setInterval(jam, 15000);
@@ -41,7 +41,7 @@
         }, 70);
       } else if (k === 'timer') {
         const gambar = () => {
-          $('[data-timer]').textContent = `${Math.floor(detik / 60)}.${String(detik % 60).padStart(2, '0')}`;
+          $('[data-timer]').textContent = `${Math.floor(detik / 60)}:${String(detik % 60).padStart(2, '0')}`;
           $('.cincin').style.strokeDashoffset = String(100 - (detik / 300) * 100);
         };
         gambar();

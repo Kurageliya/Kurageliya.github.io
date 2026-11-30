@@ -430,11 +430,11 @@
 
   function tulis() {
     const butuh = !!macet && !macet.tambal;
-    tombol.textContent = butuh ? 'Perbaiki' : 'Selipkan bug';
+    tombol.textContent = butuh ? 'Fix it' : 'Insert a bug';
     tombol.classList.toggle('genting', butuh);
     kabar.textContent = butuh
-      ? `Antrean berhenti. Kemasan ${macet.id} tidak ada pita cukainya.`
-      : `${nLolos} lolos, ${nBeres} diperbaiki.`;
+      ? `The queue stopped. Package ${macet.id} has no excise stamp.`
+      : `${nLolos} passed, ${nBeres} fixed.`;
   }
 
   // supaya ngengatnya jelas, kemasan polos selalu yang terang

@@ -22,8 +22,8 @@
   const salin = document.querySelector('[data-salin]');
   salin.addEventListener('click', () => {
     navigator.clipboard.writeText(salin.dataset.salin).then(() => {
-      salin.textContent = 'Tersalin';
-      setTimeout(() => { salin.textContent = 'Salin'; }, 1800);
+      salin.textContent = 'Copied';
+      setTimeout(() => { salin.textContent = 'Copy'; }, 1800);
     }).catch(() => {});
   });
 

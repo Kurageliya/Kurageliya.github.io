@@ -23,12 +23,12 @@
   /* ---------- bangunan ---------- */
   // kunci, peran, alat, ujung label (x, y, z), keterangan
   const INFO = {
-    rest: ['Pintu masuk', 'REST API', [0, -0.4, 4.5], 'Permintaan langsung dijawab di sini, kerja beratnya menyusul di belakang.'],
-    spring: ['Pengolah', 'Spring Boot', [5.2, -4.2, 6.5], 'Memeriksa permintaan, lalu menaruh pesannya di antrean.'],
-    kafka: ['Antrean', 'Kafka', [10.6, -10.4, 3.5], 'Pesannya menunggu giliran di tiga jalur.'],
-    consumer: ['Pemroses', 'Consumer', [15.3, -13, 5.4], 'Mengambil pesan satu per satu dari antrean. Klik untuk mematikan.'],
-    mybatis: ['Jembatan ke SQL', 'MyBatis', [21.3, -12.9, 0.5], 'Mengubah pemanggilan di kode Java jadi SQL.'],
-    postgres: ['Penyimpanan', 'PostgreSQL', [17, -22.2, 6.1], 'Datanya berakhir di sini.'],
+    rest: ['Entry point', 'REST API', [0, -0.4, 4.5], 'Requests get an immediate reply here, the heavy work follows behind.'],
+    spring: ['Handler', 'Spring Boot', [5.2, -4.2, 6.5], 'Checks the request, then drops the message onto the queue.'],
+    kafka: ['Queue', 'Kafka', [10.6, -10.4, 3.5], 'Messages wait their turn across three lanes.'],
+    consumer: ['Processor', 'Consumer', [15.3, -13, 5.4], 'Pulls messages one by one off the queue. Click to stop it.'],
+    mybatis: ['Bridge to SQL', 'MyBatis', [21.3, -12.9, 0.5], 'Turns calls in the Java code into SQL.'],
+    postgres: ['Storage', 'PostgreSQL', [17, -22.2, 6.1], 'The data ends up here.'],
   };
   const KOTAK = [
     // x0,y0,x1,y1,tinggi, warna [atas,kiri,kanan], jendela [kolom,baris] kiri & kanan
@@ -277,7 +277,7 @@
       c.fillStyle = mati ? '#ef8371' : pilih === k ? LAMPU : '#efebe1';
       c.fillText(peran, t[0], t[1] - f2 * 1.1);
       c.font = `500 ${f2}px "Mona Sans", sans-serif`;
-      const teks = mati ? 'dimatikan' : alat;
+      const teks = mati ? 'stopped' : alat;
       c.strokeText(teks, t[0], t[1]);
       c.fillStyle = mati ? '#ef8371' : LAMPU;
       c.fillText(teks, t[0], t[1]);
@@ -313,11 +313,11 @@
   /* ---------- teks ---------- */
   let pilih = null, ceritaUtama = '';
   function tulis() {
-    angka.textContent = `Antre ${nAntre}, tersimpan ${simpan}`;
-    tblMati.textContent = hidup ? 'Matikan pemroses' : 'Hidupkan pemroses';
-    let t = 'Permintaan masuk, dijawab, lalu pesannya jalan terus sampai tersimpan.';
-    if (!hidup) t = nAntre > 8 ? `Pemrosesnya mati. ${nAntre} pesan menunggu di Kafka, tidak ada yang hilang.` : 'Pemrosesnya mati. Pesannya menunggu di Kafka.';
-    else if (nAntre > 6) t = 'Antreannya sedang dihabiskan satu per satu.';
+    angka.textContent = `Queued ${nAntre}, stored ${simpan}`;
+    tblMati.textContent = hidup ? 'Stop the processor' : 'Start the processor';
+    let t = 'Requests come in, get a reply, then the message keeps moving until it is stored.';
+    if (!hidup) t = nAntre > 8 ? `The processor is down. ${nAntre} messages are waiting in Kafka, none are lost.` : 'The processor is down. The messages wait in Kafka.';
+    else if (nAntre > 6) t = 'The queue is being worked off one by one.';
     if (pilih) t = `${INFO[pilih][0]} (${INFO[pilih][1]}). ${INFO[pilih][3]}`;
     if (t !== ceritaUtama) { ceritaUtama = t; cerita.textContent = t; }
   }

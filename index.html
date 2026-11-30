@@ -1,41 +1,42 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Muhtarur Rijal, back end developer</title>
-<meta name="description" content="Back end developer di Jakarta. Java dan Spring Boot di Bea Cukai, lebih banyak memperbaiki bug di sisi cukai.">
+<meta name="description" content="Back end developer working mostly in Java and Spring Boot, on the APIs, queues and databases that keep an app running.">
 <meta name="theme-color" content="#0e1112">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="Muhtarur Rijal, back end developer">
-<meta property="og:description" content="Java, Spring Boot, MyBatis, Kafka, PostgreSQL. Back end developer di Jakarta.">
+<meta property="og:description" content="Java, Spring Boot, MyBatis, Kafka, PostgreSQL. Back end developer.">
 <meta property="og:type" content="profile">
 <link rel="icon" href="img/ikon.svg" type="image/svg+xml">
 <link rel="preload" href="font/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="gaya.css?v=6">
+<link rel="stylesheet" href="gaya.css?v=7">
 </head>
 <body>
 
 <!-- =============== PEMBUKA =============== -->
 <header class="pembuka">
   <img class="cadangan" src="img/senja.jpg" alt="" width="888" height="1280">
-  <canvas class="langit" role="img" aria-label="Muhtarur Rijal di balkon menghadap lembah, dari senja sampai lampu desa menyala" data-foto="img/senja.jpg" data-topeng="img/topeng.png"></canvas>
+  <canvas class="langit" role="img" aria-label="Muhtarur Rijal on a balcony facing the valley, from dusk until the village lights come on" data-foto="img/senja.jpg" data-topeng="img/topeng.png"></canvas>
 
-  <nav aria-label="Bagian halaman">
-    <a href="#keahlian">Keahlian</a>
-    <a href="#kerjaan">Kerjaan</a>
-    <a href="#riwayat">Riwayat</a>
-    <a href="#kontak">Kontak</a>
+  <nav aria-label="Page sections">
+    <a href="#keahlian">Skills</a>
+    <a href="#kerjaan">Work</a>
+    <a href="#riwayat">Timeline</a>
+    <a href="#kontak">Contact</a>
   </nav>
 
   <div class="kata">
     <h1>Muhtarur Rijal</h1>
-    <p>Back end developer di Jakarta. Sehari-hari memakai Java dan Spring Boot di Bea Cukai, ikut mengurus CEISA 4.0.</p>
+    <p>Back end developer. I work mostly in Java and Spring Boot, on the APIs, queues and databases that keep an app running.</p>
+    <p class="moto">Nothing lost, just queued until it's handled.</p>
   </div>
 
   <div class="waktu">
-    <label><span class="senyap">Geser waktu dari senja ke malam</span><output data-jam-hero>17.35</output><input type="range" data-waktu min="0" max="1" step="0.005" value="0"></label>
-    <p data-kabar-hero aria-live="polite">Geser waktunya, atau klik desanya.</p>
+    <label><span class="senyap">Drag time from dusk to night</span><output data-jam-hero>17:35</output><input type="range" data-waktu min="0" max="1" step="0.005" value="0"></label>
+    <p data-kabar-hero aria-live="polite">Drag the slider, or click the village.</p>
   </div>
 </header>
 
@@ -43,17 +44,17 @@
 
   <!-- =============== KEAHLIAN =============== -->
   <section class="keahlian" id="keahlian">
-    <div class="kepala"><h2>Keahlian</h2></div>
+    <div class="kepala"><h2>Skills</h2></div>
     <ul class="logo utama">
-      <li><img src="img/logo/java.svg" alt="" width="64" height="64"><b>Java</b><small>bahasa utama</small></li>
-      <li><img src="img/logo/spring.svg" alt="" width="64" height="64"><b>Spring Boot</b><small>membuat service</small></li>
-      <li><img src="img/logo/rest.svg" alt="" width="64" height="64"><b>REST API</b><small>pintu data</small></li>
-      <li><img src="img/logo/mybatis.svg" alt="" width="64" height="64"><b>MyBatis</b><small>dari Java ke SQL</small></li>
-      <li><img src="img/logo/kafka.svg" alt="" width="64" height="64"><b>Kafka</b><small>antrean pesan</small></li>
-      <li><img src="img/logo/postgresql.svg" alt="" width="64" height="64"><b>PostgreSQL</b><small>basis data</small></li>
-      <li><img src="img/logo/git.svg" alt="" width="64" height="64"><b>Git</b><small>riwayat kode</small></li>
+      <li><img src="img/logo/java.svg" alt="" width="64" height="64"><b>Java</b><small>main language</small></li>
+      <li><img src="img/logo/spring.svg" alt="" width="64" height="64"><b>Spring Boot</b><small>building services</small></li>
+      <li><img src="img/logo/rest.svg" alt="" width="64" height="64"><b>REST API</b><small>data gateway</small></li>
+      <li><img src="img/logo/mybatis.svg" alt="" width="64" height="64"><b>MyBatis</b><small>Java to SQL</small></li>
+      <li><img src="img/logo/kafka.svg" alt="" width="64" height="64"><b>Kafka</b><small>message queue</small></li>
+      <li><img src="img/logo/postgresql.svg" alt="" width="64" height="64"><b>PostgreSQL</b><small>database</small></li>
+      <li><img src="img/logo/git.svg" alt="" width="64" height="64"><b>Git</b><small>code history</small></li>
     </ul>
-    <h3>Pernah dipakai</h3>
+    <h3>Also used</h3>
     <ul class="logo pernah">
       <li><img src="img/logo/nodejs.svg" alt="" width="34" height="34"><b>Node.js</b></li>
       <li><img src="img/logo/express.svg" alt="" width="34" height="34"><b>Express</b></li>
@@ -65,20 +66,20 @@
 
   <!-- =============== KERJAAN =============== -->
   <section class="kerjaan" id="kerjaan">
-    <div class="kepala"><h2>Kerjaan</h2></div>
+    <div class="kepala"><h2>Work</h2></div>
 
     <article class="ceisa">
       <div class="teks">
         <h3>CEISA 4.0</h3>
-        <p>Sistem kepabeanan dan cukai milik Bea Cukai. Saya karyawan PT Nirantara Data Teknologi yang ditempatkan di sana sebagai vendor sejak Agustus 2025. Yang saya kerjakan lebih banyak perbaikan bug di back end, kebanyakan di sisi cukai.</p>
+        <p>Bea Cukai's customs and excise system. I work for PT Nirantara Data Teknologi and have been placed there as a vendor since August 2025. Most of what I do is back end bug fixing, mostly on the excise side.</p>
         <p class="pakai">Java, Spring Boot</p>
       </div>
       <figure class="jalur">
-        <div class="lintasan"><canvas role="img" aria-label="Ban berjalan yang menempelkan pita cukai ke kemasan. Kemasan tanpa pita menghentikan antrean."></canvas></div>
+        <div class="lintasan"><canvas role="img" aria-label="A conveyor belt applying excise stamps to packages. A package without a stamp halts the queue."></canvas></div>
         <figcaption class="kendali">
-          <button type="button" class="tbl" data-bug>Selipkan bug</button>
+          <button type="button" class="tbl" data-bug>Insert a bug</button>
           <span class="kabar" data-kabar></span>
-          <span class="kecil">Ilustrasi saja, bukan tampilan CEISA.</span>
+          <span class="kecil">Just an illustration, not the actual CEISA UI.</span>
         </figcaption>
       </figure>
     </article>
@@ -87,34 +88,38 @@
       <div class="laptop">
         <div class="layar">
           <div class="pil" data-keadaan="jam" aria-live="polite">
-            <div data-isi="jam"><b data-jam>09.41</b></div>
+            <div data-isi="jam"><b data-jam>09:41</b></div>
             <div data-isi="musik"><span class="sampul"></span><span class="lagu"><b>Blue Bird</b><small>Ikimonogakari</small></span><span class="eq"><i></i><i></i><i></i><i></i></span></div>
             <div data-isi="earbud">
               <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M7 3a4 4 0 0 0-4 4v2a4 4 0 0 0 4 4v7a1.5 1.5 0 0 0 3 0V6a3 3 0 0 0-3-3Zm10 0a4 4 0 0 1 4 4v2a4 4 0 0 1-4 4v7a1.5 1.5 0 0 1-3 0V6a3 3 0 0 1 3-3Z" fill="currentColor"/></svg>
-              <span class="lagu"><b>Earbud</b><small>Tersambung</small></span><b class="angka">80%</b></div>
+              <span class="lagu"><b>Earbuds</b><small>Connected</small></span><b class="angka">80%</b></div>
             <div data-isi="volume"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="batang"><i></i></span><b class="angka" data-vol>62</b></div>
-            <div data-isi="mik"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><b>Mikrofon dipakai</b><span class="titik"></span></div>
-            <div data-isi="timer"><svg viewBox="0 0 36 36" width="26" height="26" aria-hidden="true"><circle cx="18" cy="18" r="14" fill="none" stroke="#4a4a4a" stroke-width="4"/><circle class="cincin" cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="100" transform="rotate(-90 18 18)"/></svg><b class="angka" data-timer>5.00</b></div>
+            <div data-isi="mik"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><b>Microphone in use</b><span class="titik"></span></div>
+            <div data-isi="timer"><svg viewBox="0 0 36 36" width="26" height="26" aria-hidden="true"><circle cx="18" cy="18" r="14" fill="none" stroke="#4a4a4a" stroke-width="4"/><circle class="cincin" cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="100" transform="rotate(-90 18 18)"/></svg><b class="angka" data-timer>5:00</b></div>
           </div>
         </div>
       </div>
       <div class="teks">
         <h3>Kurage</h3>
-        <p>Aplikasi Windows kecil yang menempel di atas layar. Isinya mengikuti apa yang sedang terjadi di laptop: lagu, earbud, volume, timer. Mulai saya kerjakan Oktober 2026 sambil belajar C# dari nol.</p>
+        <p>A small Windows app that sits on top of the screen. Its content follows whatever is happening on the laptop: music, earbuds, volume, timer. I started building it in October 2026 while learning C# from scratch.</p>
         <p class="pakai">C#, .NET 10, WPF</p>
-        <div class="coba" role="group" aria-label="Coba isi pil">
-          <button type="button" data-pil="musik">Putar lagu</button>
-          <button type="button" data-pil="earbud">Sambungkan earbud</button>
-          <button type="button" data-pil="volume">Ubah volume</button>
-          <button type="button" data-pil="mik">Pakai mikrofon</button>
-          <button type="button" data-pil="timer">Pasang timer</button>
+        <div class="coba" role="group" aria-label="Try the pill states">
+          <button type="button" data-pil="musik">Play a song</button>
+          <button type="button" data-pil="earbud">Connect earbuds</button>
+          <button type="button" data-pil="volume">Change volume</button>
+          <button type="button" data-pil="mik">Use microphone</button>
+          <button type="button" data-pil="timer">Set a timer</button>
+        </div>
+        <div class="ajak">
+          <a class="tbl" href="kurage/">Get Kurage</a>
+          <span class="kecil">Download and guide, for Windows.</span>
         </div>
       </div>
     </article>
 
     <article class="eproc">
       <h3>BM e-Proc</h3>
-      <p>Aplikasi pengadaan barang. Saya pernah ikut mengerjakannya di back end, Juni 2026, membereskan beberapa bug.</p>
+      <p>A procurement app. I helped on its back end in June 2026, fixing a few bugs.</p>
       <p class="pakai">Node.js, Express, Prisma</p>
     </article>
   </section>
@@ -122,30 +127,30 @@
   <!-- =============== CONTOH ALUR =============== -->
   <section class="alur" id="alur">
     <div class="kepala">
-      <h2>Contoh alur back end</h2>
-      <p>Permintaan masuk dari kiri, datanya berakhir di kanan. Coba matikan pemrosesnya: datanya tidak hilang, cuma antre di Kafka sampai pemrosesnya hidup lagi.</p>
+      <h2>Example back end flow</h2>
+      <p>Requests come in from the left, the data ends up on the right. Try stopping the processor: nothing is lost, it just queues in Kafka until the processor is back up.</p>
     </div>
     <div class="kampung">
       <div class="kendali">
-        <button type="button" class="tbl" data-kirim>Kirim 30 permintaan</button>
-        <button type="button" class="tbl garis" data-mati>Matikan pemroses</button>
+        <button type="button" class="tbl" data-kirim>Send 30 requests</button>
+        <button type="button" class="tbl garis" data-mati>Stop the processor</button>
         <output data-angka></output>
       </div>
       <p class="cerita" data-cerita aria-live="polite"></p>
-      <div class="gulir"><canvas role="img" aria-label="Peta kampung: permintaan masuk lewat REST API ke Spring Boot, mengantre di Kafka, diambil consumer, lalu lewat MyBatis ke PostgreSQL."></canvas></div>
+      <div class="gulir"><canvas role="img" aria-label="Village map: requests come in through a REST API to Spring Boot, queue in Kafka, get picked up by a consumer, then pass through MyBatis to PostgreSQL."></canvas></div>
     </div>
-  <p class="kecil">Contoh umum yang saya buat sendiri, bukan arsitektur kantor.</p>
+  <p class="kecil">A generic example I made myself, not my employer's architecture.</p>
 </section>
 
 <!-- =============== RIWAYAT =============== -->
   <section class="riwayat" id="riwayat">
-    <div class="kepala"><h2>Riwayat</h2></div>
+    <div class="kepala"><h2>Timeline</h2></div>
     <ol class="jejak">
-      <li data-dari="2020-09" data-sampai="2025-06" data-label="2020 sampai 2025" data-warna="abu"><span><b>Tiga Serangkai University</b> S1 Informatika</span><i></i></li>
+      <li data-dari="2020-09" data-sampai="2025-06" data-label="2020 to 2025" data-warna="abu"><span><b>Tiga Serangkai University</b> Bachelor's in Informatics</span><i></i></li>
       <li data-dari="2025-07" data-warna="biru"><span><b>PT Nirantara Data Teknologi</b> back end developer</span><i></i></li>
       <li data-dari="2025-08" data-warna="merah" class="anak"><span><b>Bea Cukai, CEISA 4.0</b> vendor developer</span><i></i></li>
-      <li data-dari="2026-06" data-sampai="2026-07" data-label="Juni 2026" data-warna="kuning"><span><b>BM e-Proc</b> ikut membantu</span><i></i></li>
-      <li data-dari="2026-10" data-warna="hijau"><span><b>Kurage</b> aplikasi Windows</span><i></i></li>
+      <li data-dari="2026-06" data-sampai="2026-07" data-label="June 2026" data-warna="kuning"><span><b>BM e-Proc</b> helped out</span><i></i></li>
+      <li data-dari="2026-10" data-warna="hijau"><span><b>Kurage</b> Windows app</span><i></i></li>
     </ol>
   </section>
 </main>
@@ -153,8 +158,8 @@
 <!-- =============== KONTAK =============== -->
 <footer class="fajar" id="kontak">
   <div class="kontak">
-    <h2>Kontak</h2>
-    <p><a href="mailto:muhtarurrijal22@gmail.com">muhtarurrijal22@gmail.com</a> <button type="button" data-salin="muhtarurrijal22@gmail.com">Salin</button></p>
+    <h2>Contact</h2>
+    <p><a href="mailto:muhtarurrijal22@gmail.com">muhtarurrijal22@gmail.com</a> <button type="button" data-salin="muhtarurrijal22@gmail.com">Copy</button></p>
   </div>
   <svg class="senyap" aria-hidden="true"><defs><linearGradient id="sinar" x1="0" x2="1" y1="0" y2=".9"><stop offset=".1" stop-color="#1a1420" stop-opacity=".34"/><stop offset=".55" stop-color="#1a1420" stop-opacity="0"/><stop offset="1" stop-color="#ffb877" stop-opacity=".42"/></linearGradient></defs></svg>
   <div class="balon-balon">
@@ -211,12 +216,12 @@
   </svg>
 </footer>
 
-<script src="js/lampu.js?v=6" defer></script>
-<script src="js/senja.js?v=6" defer></script>
-<script src="js/kampung.js?v=6" defer></script>
-<script src="js/pita.js?v=6" defer></script>
-<script src="js/jejak.js?v=6" defer></script>
-<script src="js/balon.js?v=6" defer></script>
-<script src="js/utama.js?v=6" defer></script>
+<script src="js/lampu.js?v=7" defer></script>
+<script src="js/senja.js?v=7" defer></script>
+<script src="js/kampung.js?v=7" defer></script>
+<script src="js/pita.js?v=7" defer></script>
+<script src="js/jejak.js?v=7" defer></script>
+<script src="js/balon.js?v=7" defer></script>
+<script src="js/utama.js?v=7" defer></script>
 </body>
 </html>
