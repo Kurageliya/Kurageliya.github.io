@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kurage for Windows</title>
-<meta name="description" content="A small jellyfish at the top of your screen. Music, lyrics, notifications, weather and timers on Windows. Download and guide.">
+<title>Kurage for Windows and Mac</title>
+<meta name="description" content="A small jellyfish at the top of your screen. Music, lyrics, notifications, weather and timers on Windows. Music on Mac. Download and guide.">
 <meta name="theme-color" content="#0e1112">
 <meta name="color-scheme" content="dark">
-<meta property="og:title" content="Kurage for Windows">
+<meta property="og:title" content="Kurage for Windows and Mac">
 <meta property="og:description" content="A small jellyfish at the top of your screen. Music, lyrics, notifications, weather and timers.">
 <meta property="og:type" content="website">
 <link rel="icon" href="ikon.png" type="image/png">
 <link rel="preload" href="../font/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../gaya.css?v=8">
-<link rel="stylesheet" href="kurage.css?v=2">
+<link rel="stylesheet" href="kurage.css?v=3">
 </head>
 <body class="hal-kurage">
 
@@ -38,9 +38,11 @@
       <p class="ringkas">A small jellyfish at the top of your screen. It shows what is happening on your laptop, then gets out of the way.</p>
       <div class="unduh">
         <a class="tbl" href="https://github.com/Kurageliya/Kurageliya.github.io/releases/latest/download/Kurage-Setup.exe">Download for Windows</a>
+        <a class="tbl garis" href="Kurage-Mac-0.1.0.dmg" download>Download for Mac</a>
         <a href="#install">How to install</a>
       </div>
-      <p class="kecil">Version 1.7.2, test build, 9.3 MB. Windows 11, or Windows 10 version 2004 and newer, 64-bit. The installer and the app are in Indonesian.</p>
+      <p class="kecil"><b>Windows:</b> version 1.7.2, test build, 9.3 MB. Windows 11, or Windows 10 version 2004 and newer, 64-bit. The installer and the app are in Indonesian.</p>
+      <p class="kecil"><b>Mac:</b> version 0.1.0, first test build, 0.5 MB. Macs with an Apple chip (M1 or newer), macOS 14 or newer. Music only for now, in Indonesian. So far it has only run on a virtual Mac with macOS 27, not yet on a Mac with a real notch.</p>
     </div>
     <div class="peraga">
       <div class="laptop">
@@ -72,7 +74,7 @@
 
   <!-- =============== FITUR =============== -->
   <section class="bagian" id="features">
-    <div class="kepala"><h2>What it shows</h2></div>
+    <div class="kepala"><h2>What it shows</h2><p>This is the Windows version. The Mac version shows the song that is playing, with its cover, and lets you pause or skip. The rest is not there yet.</p></div>
     <dl class="fitur">
       <div><dt>Music and lyrics</dt><dd>The song that is playing, with lyrics that follow along. Japanese lyrics can show romaji.</dd></div>
       <div><dt>Notifications</dt><dd>Messages from WhatsApp, email and other apps.</dd></div>
@@ -88,6 +90,7 @@
   <!-- =============== PASANG =============== -->
   <section class="bagian" id="install">
     <div class="kepala"><h2>Install</h2></div>
+    <h3 class="sub" id="install-windows">Windows</h3>
     <ol class="langkah">
       <li><h3>Download and open Kurage-Setup</h3><p>Your browser may warn you about the file; choose to keep it. If Windows then says “Windows protected your PC”, choose “More info”, then “Run anyway”. These appear because the installer is not signed with a certificate Microsoft recognizes. You can <a href="#check">check the file</a> first, and you do not need to turn off Windows Security.</p></li>
       <li><h3>Let it fetch .NET 10</h3><p>Kurage runs on .NET 10. If your laptop does not have it, the installer downloads it from Microsoft. About 60 MB, only once.</p></li>
@@ -102,11 +105,27 @@
       <p>The SHA-256 should be:</p>
       <pre><code>8C0D20191D561C4A7481291FB4E0A7A8EE45B4DA926B467C0F0513FD00C33B3D</code></pre>
     </details>
+
+    <h3 class="sub pisah" id="install-mac">Mac</h3>
+    <ol class="langkah">
+      <li><h3>Open the file and drag Kurage to Applications</h3><p>The file is called Kurage-Mac-0.1.0.dmg. You can <a href="#check-mac">check it</a> first.</p></li>
+      <li><h3>Open Kurage once, then choose “Done”</h3><p>macOS will refuse the first time, because the app has not been checked by Apple. Do not choose “Move to Trash”.</p></li>
+      <li><h3>Choose “Open Anyway”</h3><p>Open System Settings, Privacy &amp; Security, and scroll down to Security. The button stays for about an hour after step 2, and asks for your password. If it is not there, leave your other security settings alone and email me.</p></li>
+      <li><h3>Play a song</h3><p>The cover appears to the left of the notch. Move the pointer to the notch to open the player.</p></li>
+    </ol>
+    <p class="catatan">If the song does not appear, click the capsule icon in the menu bar, choose <span lang="id">“Salin laporan”</span> (copy report), and email it to me. The report has no song titles or names.</p>
+    <details class="sidik" id="check-mac">
+      <summary>Check the file before you open it</summary>
+      <p>Run this in Terminal:</p>
+      <pre><code>shasum -a 256 ~/Downloads/Kurage-Mac-0.1.0.dmg</code></pre>
+      <p>The SHA-256 should be:</p>
+      <pre><code>5a4d541bda7795571bfd3242df61905bcaf4f107578915e4a91ec6252d37dbc6</code></pre>
+    </details>
   </section>
 
   <!-- =============== PAKAI =============== -->
   <section class="bagian" id="use">
-    <div class="kepala"><h2>Use</h2></div>
+    <div class="kepala"><h2>Use</h2><p>On Windows.</p></div>
     <dl class="gerakan">
       <div><dt>Hover</dt><dd>See a little more.</dd></div>
       <div><dt>Click</dt><dd>Open the large panel: clock, music, weather, Bluetooth, timer.</dd></div>
@@ -129,7 +148,7 @@
 
   <!-- =============== PRIVASI =============== -->
   <section class="bagian" id="privacy">
-    <div class="kepala"><h2>Privacy</h2></div>
+    <div class="kepala"><h2>Privacy</h2><p>On Windows. The Mac version only reads the song that is playing and does not connect to the internet. Apple has no official way for apps to read that, so a macOS update can break it.</p></div>
     <div class="dua">
       <div>
         <h3>What it can read</h3>
@@ -156,8 +175,9 @@
   <!-- =============== COPOT =============== -->
   <section class="bagian" id="uninstall">
     <div class="kepala"><h2>Uninstall</h2></div>
-    <p class="lebar">Open Settings, Apps, Installed apps, find Kurage, then choose Uninstall.</p>
+    <p class="lebar">Windows: open Settings, Apps, Installed apps, find Kurage, then choose Uninstall.</p>
     <p class="lebar">To remove the certificate too, press Win+R, type <code>certlm.msc</code>, open Trusted People, Certificates, and delete “Kurageliya”.</p>
+    <p class="lebar">Mac: click the capsule icon in the menu bar, choose <span lang="id">“Keluar”</span> (quit), then move Kurage from Applications to the Trash.</p>
   </section>
 </main>
 

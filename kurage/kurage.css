@@ -45,6 +45,10 @@ dd{color:var(--redup)}
 .gerakan{border-top:1px solid var(--garis)}
 .gerakan>div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;padding:13px 0;border-bottom:1px solid var(--garis)}
 .sub{margin:44px 0 12px}
+.kepala+.sub{margin-top:0}
+.sub.pisah{margin-top:64px}
+.bagian .sub:is(#install-windows,#install-mac){font-size:24px;margin-bottom:24px}
+.kecil+.kecil{margin-top:10px}
 .butir li{position:relative;padding-left:20px;max-width:44em}
 .butir li+li{margin-top:9px}
 .butir li::before{content:"";position:absolute;left:2px;top:.66em;width:6px;height:6px;border-radius:50%;background:var(--lampu)}

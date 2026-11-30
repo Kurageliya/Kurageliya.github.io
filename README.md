@@ -22,3 +22,5 @@ The Kurage installer lives in GitHub Releases. For a new version, upload it as `
 Font: Mona Sans (SIL Open Font License).
 
 Technology logos from Devicon (MIT), contact icons from Simple Icons (CC0); the MyBatis bird and the REST icon are drawn by hand.
+
+The Mac build is a file in `kurage/`, not a release: the Windows button uses `releases/latest`, so the newest release must always contain `Kurage-Setup.exe`. For a new Mac version, add the new `.dmg`, delete the old one, then update the file name, version, size and SHA-256 in `kurage/index.html`.
