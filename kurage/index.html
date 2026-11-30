@@ -12,8 +12,8 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="ikon.png" type="image/png">
 <link rel="preload" href="../font/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../gaya.css?v=7">
-<link rel="stylesheet" href="kurage.css?v=1">
+<link rel="stylesheet" href="../gaya.css?v=8">
+<link rel="stylesheet" href="kurage.css?v=2">
 </head>
 <body class="hal-kurage">
 
@@ -46,8 +46,8 @@
       <div class="laptop">
         <div class="layar">
           <div class="pil" data-keadaan="jam" aria-live="polite">
-            <div data-isi="jam"><b data-jam>09:41</b></div>
-            <div data-isi="musik"><span class="sampul"></span><span class="lagu"><b>Blue Bird</b><small>Ikimonogakari</small></span><span class="eq"><i></i><i></i><i></i><i></i></span></div>
+            <div data-isi="jam"><b data-jam>09:41</b><span class="cuaca"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="9" cy="9" r="4.6" fill="#ffc766"/><path d="M8 20a4.2 4.2 0 0 1-.3-8.4 5.6 5.6 0 0 1 10.7 1.2A3.7 3.7 0 0 1 18 20Z" fill="#e8eef2"/></svg><b>29°</b></span></div>
+            <div data-isi="musik"><div class="putar"><span class="sampul"></span><span class="lagu"><b>Kurage no Akari</b><small>Demo song</small></span><span class="eq"><i></i><i></i><i></i><i></i></span></div><div class="lirik" lang="ja" aria-live="off"><b data-lirik></b><small data-romaji></small></div></div>
             <div data-isi="earbud">
               <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M7 3a4 4 0 0 0-4 4v2a4 4 0 0 0 4 4v7a1.5 1.5 0 0 0 3 0V6a3 3 0 0 0-3-3Zm10 0a4 4 0 0 1 4 4v2a4 4 0 0 1-4 4v7a1.5 1.5 0 0 1-3 0V6a3 3 0 0 1 3-3Z" fill="currentColor"/></svg>
               <span class="lagu"><b>Earbuds</b><small>Connected</small></span><b class="angka">80%</b></div>
@@ -55,16 +55,18 @@
             <div data-isi="mik"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><b>Microphone in use</b><span class="titik"></span></div>
             <div data-isi="timer"><svg viewBox="0 0 36 36" width="26" height="26" aria-hidden="true"><circle cx="18" cy="18" r="14" fill="none" stroke="#4a4a4a" stroke-width="4"/><circle class="cincin" cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="100" transform="rotate(-90 18 18)"/></svg><b class="angka" data-timer>5:00</b></div>
           </div>
+          <div class="bilah" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
         </div>
       </div>
       <div class="coba" role="group" aria-label="Try the island">
+        <button type="button" data-pil="jam">Clock and weather</button>
         <button type="button" data-pil="musik">Play a song</button>
         <button type="button" data-pil="earbud">Connect earbuds</button>
         <button type="button" data-pil="volume">Change volume</button>
         <button type="button" data-pil="mik">Use microphone</button>
         <button type="button" data-pil="timer">Set a timer</button>
       </div>
-      <p class="kecil">A drawing of the island made for this page, not a screenshot.</p>
+      <p class="kecil">A drawing of the island made for this page, not a screenshot. The song is made up.</p>
     </div>
   </section>
 
@@ -164,6 +166,6 @@
   <p><a href="../">Back to Muhtarur Rijal</a></p>
 </footer>
 
-<script src="../js/utama.js?v=7" defer></script>
+<script src="../js/utama.js?v=8" defer></script>
 </body>
 </html>

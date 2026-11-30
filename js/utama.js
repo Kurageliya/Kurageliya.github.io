@@ -9,7 +9,21 @@
   (function kurage() {
     const pil = $('.pil');
     const semua = $$('.kurage [data-pil]');
-    let detik = 300, denyut = 0;
+    let detik = 300, denyut = 0, nyanyi = 0;
+
+    // lagu contoh, ditulis sendiri untuk halaman ini
+    const LIRIK = [
+      ['夜の海に 灯りひとつ', 'Yoru no umi ni akari hitotsu'],
+      ['ゆらり ゆらり 空へのぼる', 'Yurari yurari sora e noboru'],
+      ['なくしたものは 何もない', 'Nakushita mono wa nani mo nai'],
+      ['順番を 待っているだけ', 'Junban o matte iru dake'],
+    ];
+    function baris(i) {
+      const kotak = $('.lirik');
+      [$('[data-lirik]').textContent, $('[data-romaji]').textContent] = LIRIK[i % LIRIK.length];
+      kotak.classList.remove('masuk');
+      if (!tenang) { void kotak.offsetWidth; kotak.classList.add('masuk'); }
+    }
 
     function jam() {
       const d = new Date();
@@ -28,6 +42,12 @@
       pil.dataset.keadaan = k;
       semua.forEach((b) => b.setAttribute('aria-pressed', String(tombol ? b === tombol : b.dataset.pil === k)));
       clearInterval(denyut);
+      clearInterval(nyanyi);
+      if (k === 'musik') {
+        let n = 0;
+        baris(0);
+        nyanyi = setInterval(() => baris(++n), 3200);
+      }
       const eq = $$('.eq i');
       if (k === 'musik' && !tenang) {
         // batangnya digerakkan campuran gelombang, bukan animasi ulang-alik
@@ -49,10 +69,7 @@
       }
     }
     semua.forEach((b) => b.addEventListener('click', () => pilih(b.dataset.pil, b)));
-    new IntersectionObserver((e, o) => {
-      if (!e[0].isIntersecting) return;
-      o.disconnect();
-      setTimeout(() => { if (pil.dataset.keadaan === 'jam') pilih('musik'); }, 900);
-    }, { threshold: 1 }).observe(pil);
+    baris(0);
+    pilih('jam');
   })();
 })();

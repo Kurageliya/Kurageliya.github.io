@@ -114,33 +114,46 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .lintasan{height:310px}
 .lintasan canvas{width:100%;height:100%;display:block}
 .jalur figcaption{padding:20px clamp(20px,3.4vw,42px) clamp(26px,3vw,36px)}
-.jalur .tbl{min-width:8.6em}
-.kabar{font-weight:600}
+.jalur .tbl{min-width:11.6em}
+.kabar{font-weight:600;font-variant-numeric:tabular-nums}
 
 .kurage{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,5vw,68px);align-items:center;margin-top:clamp(56px,9vh,92px)}
 .laptop{background:#232a2c;border-radius:14px 14px 4px 4px;padding:12px 12px 16px;position:relative}
 .laptop::after{content:"";position:absolute;left:-3.5%;right:-3.5%;bottom:-12px;height:13px;background:#39423f;border-radius:2px 2px 14px 14px}
-.layar{position:relative;aspect-ratio:16/10;border-radius:5px;overflow:hidden;background:#333 url(img/senja.jpg) 0 48.6%/192% auto}
+.layar{position:relative;aspect-ratio:16/10;border-radius:5px;overflow:hidden;background:#9cc6f2 url(img/latar.svg) center/cover}
+.bilah{position:absolute;left:0;right:0;bottom:0;height:8.6%;min-height:22px;display:flex;justify-content:center;align-items:center;gap:clamp(6px,1.4%,10px);background:rgba(238,245,252,.82)}
+.bilah i{height:56%;aspect-ratio:1;border-radius:4px;background:#2f7df0}
+.bilah i:nth-child(1){background:url(kurage/ikon.png) center/116%}
+.bilah i:nth-child(2){background:#f2b54a}
+.bilah i:nth-child(3){background:#2f8f74}
+.bilah i:nth-child(5){background:#4a5360}
 .coba{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .coba button{background:none;border:1px solid #4a5456;border-radius:3px;padding:7px 12px;font-size:15px;font-weight:500;transition:background-color .15s,color .15s,border-color .15s}
 .ajak{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:24px}
 .coba button:hover{border-color:var(--teks)}
 .coba button[aria-pressed=true]{background:var(--lampu);border-color:var(--lampu);color:#17120a}
 
-.pil{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:#000;color:#fff;border-radius:24px;width:var(--pw,108px);height:var(--ph,36px);overflow:hidden;transition:width .42s var(--gerak),height .42s var(--gerak);font-size:14.5px;line-height:1.2}
-.pil[data-keadaan=musik]{--pw:252px;--ph:50px}
+.pil{position:absolute;z-index:1;left:50%;top:10px;transform:translateX(-50%);background:#000;color:#fff;border-radius:24px;max-width:calc(100% - 16px);width:var(--pw,148px);height:var(--ph,38px);overflow:hidden;transition:width .42s var(--gerak),height .42s var(--gerak);font-size:14.5px;line-height:1.2}
+.pil[data-keadaan=musik]{--pw:306px;--ph:108px}
 .pil[data-keadaan=earbud]{--pw:240px;--ph:52px}
 .pil[data-keadaan=volume]{--pw:224px;--ph:40px}
 .pil[data-keadaan=mik]{--pw:198px;--ph:40px}
 .pil[data-keadaan=timer]{--pw:132px;--ph:44px}
 .pil>div{position:absolute;inset:0;display:flex;align-items:center;gap:10px;padding:0 14px;opacity:0;visibility:hidden;transition:opacity .14s,visibility 0s .14s;white-space:nowrap}
 .pil[data-keadaan=jam] [data-isi=jam],.pil[data-keadaan=musik] [data-isi=musik],.pil[data-keadaan=earbud] [data-isi=earbud],.pil[data-keadaan=volume] [data-isi=volume],.pil[data-keadaan=mik] [data-isi=mik],.pil[data-keadaan=timer] [data-isi=timer]{opacity:1;visibility:visible;transition:opacity .26s .16s,visibility 0s}
-.pil [data-isi=jam]{justify-content:center}
+.pil [data-isi=jam]{justify-content:space-between}
+.cuaca{display:flex;align-items:center;gap:6px}
+.pil .cuaca b{font-weight:500}
+.pil [data-isi=musik]{flex-direction:column;align-items:stretch;justify-content:center;gap:9px}
+.putar{display:flex;align-items:center;gap:10px}
+.lirik{display:grid;gap:2px;text-align:center;border-top:1px solid #2a2a2a;padding-top:8px;font-family:"Mona Sans","Yu Gothic UI","Hiragino Sans","Noto Sans JP",sans-serif}
+.lirik b{font-weight:600;font-size:15px;line-height:1.3;color:#ffd28f}
+.lirik.masuk{animation:masuk .4s var(--gerak)}
+@keyframes masuk{from{opacity:0;transform:translateY(6px)}}
 .pil [data-isi=jam] b,.angka{font-variant-numeric:tabular-nums}
 .pil .lagu{flex:1;min-width:0;display:grid}
 .pil small{font-size:13px;color:#b9c0c2}
-.sampul{width:34px;height:34px;border-radius:8px;background:#3d7fb8;position:relative;overflow:hidden;flex:none}
-.sampul::before{content:"";position:absolute;left:7px;top:11px;width:20px;height:8px;background:#fff;clip-path:polygon(0 30%,42% 55%,60% 0,66% 52%,100% 70%,58% 100%,38% 90%)}
+.sampul{width:34px;height:34px;border-radius:8px;background:url(kurage/ikon.png) center/112%;flex:none}
 .eq{display:flex;align-items:flex-end;gap:3px;height:18px}
 .eq i{width:3px;height:100%;background:#fff;will-change:transform;transform:scaleY(.25);transform-origin:50% 100%}
 .batang{flex:1;height:5px;border-radius:3px;background:#4a4a4a;overflow:hidden}

@@ -1,6 +1,6 @@
 /* Ban berjalan yang menempel pita cukai.
-   Pitanya ditarik dari gulungan, menempel di atas kemasan, dipotong, lalu ujungnya terlipat.
-   Kemasan tanpa pita menahan seluruh antrean, dan ngengat hinggap di atasnya sampai diperbaiki. */
+   Satu pesanan berisi enam kemasan, dan gulungannya pas untuk jumlah pita yang dipesan.
+   Kalau jumlah pitanya salah, gulungannya habis dan ban berhenti sampai jumlahnya dibetulkan. */
 (function () {
   'use strict';
   const wadah = document.querySelector('.lintasan');
@@ -12,31 +12,47 @@
   const tenang = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const TINTA = '#0b0d0e', BESI = '#79847f', PITA = '#c2352a', PITA_GELAP = '#93241c', PITA_PUCAT = '#f0c0b8';
+  const PAKET = 6, KURANG = 4;
   const UKURAN = [[92, 76], [70, 108], [120, 58], [84, 92]];
   // [depan, atas, samping]
   const RUPA = [['#c79d6d', '#e3c295', '#8e6b46'], ['#d9d2c2', '#efe9dc', '#a39c8c'], ['#5d6f74', '#7a8d92', '#3f4d51']];
   const Z0 = 0.27, Z1 = 0.73;
   const SIKU = Math.PI / 2;
 
-  let W = 0, H = 0, S = 1, DX = 0, DY = 0, LANTAI = 0, X = 0, G = 0, R = 0, r = 0, VMAX = 0, A = 0;
-  let kotak = [], v = 0, jalan = 0, gulung = 0, umpan = 0, urut = 0, sisipan = 0, menujuBug = 0;
+  let W = 0, H = 0, S = 1, DX = 0, DY = 0, LANTAI = 0, X = 0, HENTI = 0, R = 0, r = 0, VMAX = 0, A = 0;
+  let kotak = [], v = 0, jalan = 0, gulung = 0, umpan = 0, urut = 0;
   let rol = { y: 0, v: 0 }, ekor = 0, ayun = { a: 0, v: 0 };
-  let macet = null, sejakMacet = 0, nLolos = 0, nBeres = 0;
-  let ngengat = { keadaan: 'tiada' };
+  // isi: sisa gulungan 0..1. Pita tegak tergambar dari lepas sampai turun (0 di gulungan, 1 di rol)
+  let isi = 1, turun = 1, lepas = 0, kilat = 0;
+  let pesanan = null, sasaran = null, salahBerikut = false;
+  let macet = null, sejakMacet = 0, selesai = null;
   let tampak = false, raf = 0, lalu = 0, kini = 0;
 
   /* ---------- susunan ---------- */
   function baru() {
-    const i = urut++;
+    const i = urut++, ke = (i % PAKET) + 1;
+    if (ke === 1) {
+      const n = i / PAKET;
+      // sesekali jumlahnya salah sendiri, supaya ceritanya kelihatan tanpa diklik
+      pesanan = { no: 12 + n, pita: n % 3 === 1 || salahBerikut ? KURANG : PAKET, pakai: 0, sudah: 0, tambah: 0 };
+      if (salahBerikut) { sasaran = pesanan; salahBerikut = false; }
+    }
     const [w, h] = UKURAN[(i * 3 + (i >> 2)) % UKURAN.length];
-    const b = { id: 1040 + i, w: w * S, h: h * S, rupa: RUPA[[0, 1, 0, 2, 1, 0, 2][i % 7]], x: 0,
-      jarak: (74 + ((i * 53) % 40)) * S, polos: false, potong: false, lipat: 0, vl: 0,
-      miring: 0, vm: 0, tambal: null, sah: false };
+    const b = { o: pesanan, id: pesanan.no + '-' + ke, w: w * S, h: h * S, rupa: RUPA[[0, 1, 0, 2, 1, 0, 2][i % 7]], x: 0,
+      // antar pesanan renggang, waktu untuk memasang gulungan baru
+      jarak: (74 + ((i * 53) % 40) + (ke === PAKET ? 60 : 0)) * S,
+      mulai: false, potong: false, lipat: 0, vl: 0, miring: 0, vm: 0 };
     b.ujung = Math.min(34 * S, b.h * 0.44);
-    if (sisipan > 0) { polosi(b); sisipan--; }
-    else if (--menujuBug < 0) { polosi(b); menujuBug = 6 + Math.floor(Math.random() * 4); }
     return b;
   }
+
+  // pesanan yang sedang dikerjakan mesin
+  const kerja = () => (kotak.find((b) => !b.potong) || { o: pesanan }).o;
+  const salahnya = () => {
+    const o = kerja();
+    if (o.pita < PAKET) return o;
+    return sasaran && sasaran.pita < PAKET ? sasaran : null;
+  };
 
   function susun() {
     const dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -48,23 +64,28 @@
     DX = -34 * S; DY = -25 * S;
     LANTAI = H - 46 * S;
     X = W * (W < 700 ? 0.36 : 0.31);
-    G = W * (W < 700 ? 0.8 : 0.7);
+    HENTI = X - 12 * S;
     R = 40 * S; r = 13 * S;
     VMAX = 128 * S; A = 300 * S;
-    kotak = []; macet = null; v = 0; urut = 0; sisipan = 0; menujuBug = 99;
-    ngengat = { keadaan: 'tiada' };
+    kotak = []; v = 0; urut = 0; pesanan = null; sasaran = null; salahBerikut = false;
+    macet = null; selesai = null; turun = 1; lepas = 0; kilat = 0;
     let x = W * 0.97;
     while (x > -260) { const b = baru(); x -= b.w; b.x = x; x -= b.jarak; kotak.push(b); }
+    if (tenang) {
+      const depan = kotak.find((b) => b.x + b.w <= HENTI);
+      const geser = depan ? HENTI - depan.x - depan.w : 0;
+      for (const b of kotak) b.x += geser;
+    }
     // yang sudah lewat rol dianggap sudah berpita
-    for (const b of kotak) if (b.x > X + b.ujung) { b.potong = true; b.lipat = SIKU; }
-    // yang sudah di kanan penjaga tidak ikut dihitung
-    for (const b of kotak) if (b.x + b.w > G) b.hitung = true;
-    const hulu = kotak.filter((b) => b.x + b.w < X - 60 * S);
-    if (hulu[0]) polosi(hulu[0]);
-    menujuBug = 6;
-    const pas = kotak.find((b) => !b.potong);
+    for (const b of kotak) {
+      if (b.x + b.w > X) { b.mulai = true; b.o.pakai++; }
+      if (b.x >= X + b.ujung) { b.potong = true; b.lipat = SIKU; b.o.sudah++; }
+    }
+    for (const b of kotak) if (b.o.pakai > b.o.pita) b.o.pita = PAKET;
+    const o = kerja(), pas = kotak.find((b) => !b.potong);
+    isi = (o.pita - o.pakai) / PAKET;
     rol = { y: LANTAI - (pas ? pas.h : 80 * S) - r, v: 0 }; ekor = 24 * S;
-    if (tenang) diamkan();
+    if (tenang) kosongkan(o);
     tulis();
     lukis();
   }
@@ -107,14 +128,6 @@
 
   function gambarKotak(b) {
     const [depan, atas, samping] = b.rupa;
-    const tb = b.tambal;
-    const berpita = tb ? tb.y === 0 : (!b.polos && b.x + b.w > X);
-    const lipat = tb ? tb.lipat : b.lipat;
-
-    // ujung kanan tambalan hanya terlihat sebelum terlipat ke balik kemasan
-    if (tb && tb.y === 0 && lipat < SIKU - 0.02) {
-      pita((u, k) => { const p = P(b, b.w, b.h, melintang(k)); return [p[0] + u * Math.cos(lipat), p[1] + u * Math.sin(lipat)]; }, 0, b.ujung, PITA, b.w);
-    }
     bidang([P(b, 0, 0, 0), P(b, 0, b.h, 0), P(b, 0, b.h, 1), P(b, 0, 0, 1)], samping, 2);
     bidang([P(b, 0, b.h, 0), P(b, b.w, b.h, 0), P(b, b.w, b.h, 1), P(b, 0, b.h, 1)], atas, 2);
     bidang([P(b, 0, 0, 0), P(b, b.w, 0, 0), P(b, b.w, b.h, 0), P(b, 0, b.h, 0)], depan, 2);
@@ -128,24 +141,13 @@
     c.fillText(b.id, 0, 0);
     c.restore();
 
-    if (!berpita) return;
-    pita((u, k) => P(b, u, b.h, melintang(k)), tb ? 0 : Math.max(0, X - b.x), b.w, PITA, 0);
-    const panjang = tb || b.potong ? b.ujung : Math.min(b.ujung, b.x - X);
+    if (b.x + b.w <= X) return;
+    pita((u, k) => P(b, u, b.h, melintang(k)), Math.max(0, X - b.x), b.w, PITA, 0);
+    const panjang = b.potong ? b.ujung : Math.min(b.ujung, b.x - X);
     if (panjang > 0.6) {
-      pita((u, k) => { const p = P(b, 0, b.h, melintang(k)); return [p[0] - u * Math.cos(lipat), p[1] + u * Math.sin(lipat)]; },
-        0, panjang, lipat > 0.5 ? PITA_GELAP : PITA, 0);
+      pita((u, k) => { const p = P(b, 0, b.h, melintang(k)); return [p[0] - u * Math.cos(b.lipat), p[1] + u * Math.sin(b.lipat)]; },
+        0, panjang, b.lipat > 0.5 ? PITA_GELAP : PITA, 0);
     }
-  }
-
-  function gambarTambal(b) {
-    const tb = b.tambal;
-    if (!tb || tb.y === 0) return;
-    pita((u, k) => {
-      const p = P(b, u, b.h, melintang(k));
-      const n = (u + b.ujung) / (b.w + 2 * b.ujung);
-      // ujungnya tertinggal di udara waktu jatuh
-      return [p[0], p[1] - tb.y - 10 * S * Math.pow(n * 2 - 1, 2) * Math.min(1, tb.y / 40)];
-    }, -b.ujung, b.w + b.ujung, PITA, 0);
   }
 
   function gambarBan() {
@@ -185,10 +187,12 @@
     return [ax, ay];
   }
 
+  const gulunganX = () => X - r - R;
   const gulunganY = () => R + 22 * S;
+  const jari = () => R * (0.44 + 0.56 * Math.max(0, Math.min(1, isi)));
 
   function gambarMesinBelakang() {
-    const gx = X - r - R, gy = gulunganY();
+    const gx = gulunganX(), gy = gulunganY();
     c.strokeStyle = BESI; c.lineWidth = 4 * S; c.lineJoin = 'round';
     c.beginPath();
     // satu tiang di belakang ban: lengan atas memegang gulungan, lengan bawah memegang rol
@@ -196,14 +200,19 @@
     c.moveTo(tx, LANTAI + DY - 5 * S); c.lineTo(tx, ay); c.lineTo(gx + 0.8 * DX, ay);
     c.moveTo(tx, by); c.lineTo(X + 0.5 * DX, rol.y + 0.5 * DY);
     c.stroke();
-    // pita tegak dari gulungan ke rol
-    pita((u, k) => [X - r + melintang(k) * DX, gy + u + melintang(k) * DY], 0, Math.max(0, rol.y - gy), PITA, -umpan);
+    // pita dari tepi gulungan ke rol; gulungannya mengecil, jadi pitanya makin miring
+    const t = Math.max(1, rol.y - gy), xa = gx + jari(), xb = X - r;
+    pita((u, k) => [xa + (xb - xa) * (u / t) + melintang(k) * DX, gy + u + melintang(k) * DY], t * lepas, t * turun, PITA, -umpan);
   }
 
   function gambarMesinDepan() {
-    const [mx, my] = silinder(X - r - R, gulunganY(), R, Z0, Z1, PITA, PITA_GELAP);
+    const rd = jari(), ada = isi > 0.015;
+    const [mx, my] = silinder(gulunganX(), gulunganY(), rd, Z0, Z1, ada ? PITA : '#b9a58a', ada ? PITA_GELAP : '#8b785d');
     c.strokeStyle = PITA_PUCAT; c.lineWidth = 1;
-    for (let i = 1; i < 5; i++) { c.beginPath(); c.arc(mx, my, R * (0.42 + i * 0.12), gulung + i, gulung + i + 4.6); c.stroke(); }
+    for (let i = 1; i < 5; i++) {
+      const q = R * (0.42 + i * 0.12);
+      if (ada && q < rd - 2) { c.beginPath(); c.arc(mx, my, q, gulung + i, gulung + i + 4.6); c.stroke(); }
+    }
     c.fillStyle = '#f6f7f6'; c.strokeStyle = TINTA; c.lineWidth = 2;
     c.beginPath(); c.arc(mx, my, R * 0.4, 0, 7); c.fill(); c.stroke();
     c.beginPath();
@@ -220,120 +229,90 @@
     pita((u, k) => [X - r * 0.2 + u * sn + melintang(k) * DX, rol.y + r * 0.6 + u * cs + melintang(k) * DY], 0, ekor, PITA, -umpan);
   }
 
-  function gambarPenjaga() {
-    const x = G + 22 * S, ya = LANTAI - 176 * S;
-    c.strokeStyle = BESI; c.lineWidth = 4 * S; c.lineJoin = 'round';
-    c.beginPath(); c.moveTo(x, LANTAI + DY - 5 * S); c.lineTo(x, ya); c.lineTo(x - 26 * S, ya); c.stroke();
-    c.fillStyle = macet && !macet.sah ? '#e2503f' : '#58b487';
-    c.lineWidth = 2;
-    c.beginPath(); c.arc(x - 34 * S, ya, 9 * S, 0, 7); c.fill(); c.stroke();
-  }
+  /* papan pesanan: satu petak per kemasan dan per pita */
+  function gambarPapan() {
+    const o = kerja(), kurang = o.pita < PAKET;
+    const f = Math.max(12.5, 14 * S), baris = f * 1.42, tepi = 11 * S;
+    const pw = 9 * S, pj = 4 * S;
+    c.textBaseline = 'alphabetic';
+    c.font = `500 ${f}px "Mona Sans", sans-serif`;
+    const lw = c.measureText('Packages').width + 11 * S, nw = c.measureText('6').width;
+    const w = tepi * 2 + lw + PAKET * (pw + pj) + 7 * S + nw, h = tepi * 2 + baris * 2 + f;
+    const tx = X + 36 * S, x = Math.min(tx + 16 * S, W - w - 4), y = 12 * S;
+    c.strokeStyle = BESI; c.lineWidth = 4 * S;
+    c.beginPath(); c.moveTo(tx, y + h * 0.55); c.lineTo(x, y + h * 0.55); c.stroke();
+    c.fillStyle = '#0e1112'; c.lineWidth = 2; c.strokeStyle = macet ? '#e2503f' : BESI;
+    c.beginPath(); c.rect(x, y, w, h); c.fill(); c.stroke();
 
-  const tenggeran = (b) => P(b, b.w * 0.5, b.h, 0.5);
-
-  // ngengat dilihat dari atas; buka 1 = sayap terentang, 0 = terlipat
-  function bentukNgengat(s, buka) {
-    c.lineJoin = 'round';
-    c.lineWidth = 1.4;
-    c.strokeStyle = TINTA;
-    for (const sisi of [-1, 1]) {
-      c.save();
-      c.scale(sisi * (0.34 + 0.66 * buka), 1);
-      c.rotate(0.5 * (1 - buka));
-      c.fillStyle = '#d9cfbb';
-      c.beginPath();
-      c.moveTo(0, 0);
-      c.bezierCurveTo(s * 0.3, s * 0.02, s * 0.44, s * 0.2, s * 0.32, s * 0.4);
-      c.bezierCurveTo(s * 0.2, s * 0.46, s * 0.08, s * 0.34, 0, s * 0.14);
-      c.closePath(); c.fill(); c.stroke();
-      c.fillStyle = '#a3937a';
-      c.beginPath();
-      c.moveTo(0, -s * 0.12);
-      c.bezierCurveTo(s * 0.18, -s * 0.4, s * 0.46, -s * 0.42, s * 0.56, -s * 0.3);
-      c.bezierCurveTo(s * 0.56, -s * 0.06, s * 0.36, s * 0.1, 0, s * 0.06);
-      c.closePath(); c.fill(); c.stroke();
-      c.fillStyle = '#5d5040';
-      c.beginPath(); c.arc(s * 0.35, -s * 0.2, s * 0.055, 0, 7); c.fill();
-      c.strokeStyle = '#5d5040';
-      c.beginPath();
-      c.moveTo(s * 0.2, -s * 0.34); c.quadraticCurveTo(s * 0.24, -s * 0.12, s * 0.16, s * 0.02);
-      c.moveTo(s * 0.48, -s * 0.36); c.quadraticCurveTo(s * 0.5, -s * 0.16, s * 0.42, -s * 0.04);
-      c.stroke();
-      c.strokeStyle = TINTA;
-      c.restore();
+    let ty = y + tepi + f * 0.82;
+    c.textAlign = 'left';
+    c.fillStyle = '#ebe7dd';
+    c.font = `600 ${f}px "Mona Sans", sans-serif`;
+    c.fillText('Order ' + o.no, x + tepi, ty);
+    c.textAlign = 'right';
+    c.fillStyle = macet ? '#ef8371' : '#a7aca5';
+    c.fillText(macet ? 'stopped' : `${o.sudah}/${PAKET}`, x + w - tepi, ty);
+    for (const [nama, jumlah, pita] of [['Packages', PAKET, false], ['Stamps', o.pita, true]]) {
+      ty += baris;
+      c.textAlign = 'left';
+      c.font = `500 ${f}px "Mona Sans", sans-serif`;
+      c.fillStyle = '#a7aca5';
+      c.fillText(nama, x + tepi, ty);
+      for (let i = 0; i < PAKET; i++) {
+        const px = x + tepi + lw + i * (pw + pj), py = ty - f * 0.72, ph = f * 0.72;
+        if (pita && i >= o.pita) {
+          c.strokeStyle = '#ef8371'; c.lineWidth = 1.2; c.setLineDash([2, 2]);
+          c.strokeRect(px + 0.6, py + 0.6, pw - 1.2, ph - 1.2);
+          c.setLineDash([]);
+          continue;
+        }
+        c.fillStyle = pita ? (i < o.pakai ? '#5c2420' : '#d8463a') : (i < o.sudah ? '#e3c295' : '#5a503f');
+        c.fillRect(px, py, pw, ph);
+      }
+      c.textAlign = 'right';
+      c.font = `600 ${f}px "Mona Sans", sans-serif`;
+      c.fillStyle = pita && kilat > 0 ? '#f2ab4e' : pita && kurang ? '#ef8371' : '#ebe7dd';
+      c.fillText(String(jumlah), x + w - tepi, ty);
     }
-    c.fillStyle = '#4a4034';
-    c.beginPath(); c.ellipse(0, s * 0.04, s * 0.07, s * 0.24, 0, 0, 7); c.fill();
-    c.beginPath(); c.arc(0, -s * 0.2, s * 0.075, 0, 7); c.fill();
-    c.beginPath();
-    c.moveTo(-s * 0.03, -s * 0.26); c.quadraticCurveTo(-s * 0.08, -s * 0.4, -s * 0.2, -s * 0.44);
-    c.moveTo(s * 0.03, -s * 0.26); c.quadraticCurveTo(s * 0.08, -s * 0.4, s * 0.2, -s * 0.44);
-    c.stroke();
-  }
-
-  function gambarNgengat() {
-    if (ngengat.keadaan === 'tiada') return;
-    const s = 50 * S;
-    c.save();
-    if (ngengat.keadaan === 'hinggap') {
-      const p = tenggeran(macet);
-      c.translate(p[0], p[1]);
-      c.scale(1, 0.72); // rebah di bidang atas kemasan
-      c.rotate(ngengat.hadap * 0.5);
-      bentukNgengat(s, 0.55 + 0.45 * Math.cos(ngengat.lompat * Math.PI * 2));
-    } else {
-      // terbangnya tidak lurus, seperti ngengat di dekat lampu
-      const g = kini * 0.001;
-      const liar = ngengat.keadaan === 'datang' ? 1 - ngengat.t : Math.min(1, ngengat.t * 3);
-      const gx = (Math.sin(g * 9.1) + Math.sin(g * 14.3 + 1)) * 11 * S * liar;
-      const gy = (Math.sin(g * 11.7 + 2) + Math.sin(g * 17.9)) * 9 * S * liar;
-      c.translate(ngengat.x + gx, ngengat.y + gy);
-      c.rotate((ngengat.sx < 0 ? -0.5 : 0.5) + gx * 0.02);
-      bentukNgengat(s, 0.5 + 0.5 * Math.sin(kini * 0.05));
-    }
-    c.restore();
   }
 
   function lukis() {
     c.clearRect(0, 0, W, H);
     gambarBan();
-    gambarPenjaga();
     gambarMesinBelakang();
-    const dibawah = kotak.some((b) => !b.polos && !b.potong && b.x + b.w > X);
-    if (!dibawah) gambarEkor();
+    if (!kotak.some((b) => b.mulai && !b.potong)) gambarEkor();
     // dari kanan ke kiri: sisi kiri kemasan yang terlihat, jadi yang kiri menutupi
     for (const b of kotak) gambarKotak(b);
     gambarMesinDepan();
-    for (const b of kotak) gambarTambal(b);
-    gambarNgengat();
+    gambarPapan();
   }
 
-  /* ---------- ngengat ---------- */
-  const bez = (p, t) => {
-    const q = 1 - t;
-    return [0, 1].map((i) => q * q * q * p[0][i] + 3 * q * q * t * p[1][i] + 3 * q * t * t * p[2][i] + t * t * t * p[3][i]);
-  };
-  function datang(b) {
-    const p = tenggeran(b);
-    ngengat = { keadaan: 'datang', t: 0, lama: 1.7, lompat: 0, hadap: -1, x: W + 80, y: -40, sx: -1, sy: 0.2,
-      jalur: [[W + 90, -50], [p[0] + (W - p[0]) * 0.55, 10], [p[0] + 120 * S, p[1] - 70 * S], p] };
+  /* ---------- jumlah pita ---------- */
+  function salahkan() {
+    const o = kerja();
+    selesai = null; kilat = 1;
+    if (o.pakai < PAKET) { o.pita = Math.max(KURANG, o.pakai); o.tambah = 0; return; }
+    // pesanan ini sudah terlanjur lengkap, jadi yang salah pesanan berikutnya
+    const b = kotak.find((q) => q.o !== o && !q.mulai);
+    if (b) { b.o.pita = KURANG; sasaran = b.o; } else salahBerikut = true;
   }
-  function kabur() {
-    if (ngengat.keadaan === 'tiada' || ngengat.keadaan === 'pergi') return;
-    const a = ngengat.keadaan === 'hinggap' ? tenggeran(macet) : [ngengat.x, ngengat.y];
-    Object.assign(ngengat, { keadaan: 'pergi', t: 0, lama: 1.5, x: a[0], y: a[1], sx: 1, sy: -1,
-      jalur: [a, [a[0] + 50, a[1] - 90], [a[0] + 190, a[1] - 60], [W + 140, -110]] });
+
+  function betulkan() {
+    const o = macet || salahnya();
+    if (!o) return;
+    o.tambah = PAKET - o.pita;
+    o.pita = PAKET;
+    macet = null; selesai = null; kilat = 1;
+    if (o !== kerja()) o.tambah = 0;
+  }
+
+  // gambar diam: gulungan habis tepat di depan mesin
+  function kosongkan(o) {
+    o.pita = o.pakai; o.tambah = 0;
+    macet = o; isi = 0; turun = 0; lepas = 0; ekor = 0;
   }
 
   /* ---------- gerak ---------- */
-  function perbaiki() {
-    if (!macet || macet.tambal) return;
-    kabur();
-    macet.tambal = { y: LANTAI - macet.h + 30 * S, v: 0, lipat: 0, vl: 0, tunda: 0.2 };
-    nBeres++;
-    tulis();
-  }
-
   // pegas lipatan: berhenti di sisi kemasan, dengan satu pantulan kecil
   function lipatkan(o, dt) {
     o.vl += (46 * (SIKU - o.lipat) + 14) * dt;
@@ -346,57 +325,60 @@
     const v0 = v;
     v = Math.min(VMAX, v + A * 0.6 * dt);
     let dx = v * dt;
-    const depan = kotak.find((b) => b.polos && !b.sah && b.x + b.w <= G + 1);
-    if (depan) {
-      const sisa = Math.max(0, G - depan.x - depan.w);
+    const depan = kotak.find((b) => !b.mulai);
+    const habis = !!depan && depan.o.pakai >= depan.o.pita;
+    if (depan && (habis || turun < 1)) {
+      const sisa = Math.max(0, HENTI - depan.x - depan.w);
       v = Math.min(v, Math.sqrt(2 * A * sisa));
       dx = Math.min(v * dt, sisa);
       if (sisa < 0.6) {
         v = 0; dx = 0;
-        if (macet !== depan) { macet = depan; sejakMacet = kini; datang(depan); tulis(); }
+        if (habis && macet !== depan.o) { macet = depan.o; sejakMacet = kini; tulis(); }
       }
     }
     const gaya = dt ? (v - v0) / dt : 0;
     jalan += dx;
 
-    const dibawah = kotak.find((b) => !b.polos && !b.potong && b.x + b.w > X);
     for (const b of kotak) {
       b.x += dx;
       // goyang karena rem dan gas; yang tinggi lebih goyang
       b.vm += (-150 * b.miring - 7 * b.vm - gaya * 0.006 * (b.h / (80 * S)) / S) * dt;
       b.miring += b.vm * dt;
       if (b.potong && (b.lipat < SIKU || b.vl)) lipatkan(b, dt);
-      if (!b.polos && !b.potong && b.x - X >= b.ujung) { b.potong = true; ekor = 0; }
-      if (!b.hitung && b.x + b.w > G + 2) { b.hitung = true; nLolos++; tulis(); }
-      const tb = b.tambal;
-      if (!tb) continue;
-      if (tb.tunda > 0) tb.tunda -= dt;
-      else if (tb.y > 0) {
-        tb.v += 1500 * S * dt;
-        tb.y = Math.max(0, tb.y - tb.v * dt);
-        if (tb.y === 0) b.vm += 0.25;
-      } else if (tb.lipat < SIKU || tb.vl) {
-        lipatkan(tb, dt);
-        if (!b.sah && tb.lipat > 1.5) {
-          b.sah = true;
-          macet = null;
-          tulis();
-        }
+      if (!b.mulai && b.x + b.w > X) { b.mulai = true; b.o.pakai++; tulis(); }
+      if (!b.potong && b.x - X >= b.ujung) {
+        b.potong = true; ekor = 0; b.o.sudah++;
+        if (b.o.pakai >= b.o.pita) { turun = 0; lepas = 0; }
+        if (b.o.sudah === PAKET) selesai = { no: b.o.no, sampai: kini + 1300 };
+        tulis();
       }
     }
 
-    // rol naik turun mengikuti tinggi kemasan; diangkat kalau kemasannya terlewat
-    const berikut = dibawah || kotak.find((b) => b.x + b.w <= X + 2);
-    const lewati = kotak.find((b) => b.polos && b.x + b.w > X - 50 * S && b.x < X + 20 * S);
-    let tuju = berikut ? LANTAI - berikut.h - r : LANTAI - 100 * S;
-    if (lewati) tuju = Math.min(tuju, LANTAI - lewati.h - r - 20 * S);
+    // gulungan dan pita tegak
+    const dibawah = kotak.find((b) => b.mulai && !b.potong);
+    const o = kerja(), stok = o.pita - o.pakai;
+    const tujuIsi = Math.max(0, stok / PAKET);
+    isi += (tujuIsi - isi) * Math.min(1, dt * (tujuIsi > isi ? 7 : 2.2));
+    if (dibawah && stok <= 0) {
+      // pita terakhir: ujungnya lepas dari gulungan dan tertarik turun
+      const t = (dibawah.x + dibawah.w - X) / (dibawah.w + dibawah.ujung);
+      lepas = Math.max(lepas, Math.min(1, Math.max(0, (t - 0.35) / 0.65)));
+    } else {
+      lepas = Math.max(0, lepas - dt * 5);
+      if (!dibawah && stok <= 0) { turun = 0; ekor = 0; isi = Math.min(isi, 0.01); }
+      else if (turun < 1 && isi > 0.12) turun = Math.min(1, turun + dt * 2.6);
+    }
+
+    // rol naik turun mengikuti tinggi kemasan
+    const berikut = dibawah || kotak.find((b) => !b.mulai);
+    const tuju = berikut ? LANTAI - berikut.h - r : LANTAI - 100 * S;
     if (dibawah) { rol.y += (tuju - rol.y) * Math.min(1, dt * 30); rol.v = 0; }
     else { rol.v += (190 * (tuju - rol.y) - 24 * rol.v) * dt; rol.y += rol.v * dt; }
 
-    if (dibawah) { umpan += dx; gulung += dx / R; }
-    else if (berikut && !lewati) {
+    if (dibawah) { umpan += dx; gulung += dx / Math.max(1, jari()); }
+    else if (berikut && turun >= 1 && stok > 0) {
       const p = Math.min(berikut.ujung - ekor, 120 * S * dt);
-      if (p > 0) { ekor += p; umpan += p; gulung += p / R; ayun.v += p * 0.012; }
+      if (p > 0) { ekor += p; umpan += p; gulung += p / Math.max(1, jari()); ayun.v += p * 0.012; }
     }
     ayun.v += (-60 * ayun.a - 5 * ayun.v - rol.v * 0.01) * dt;
     ayun.a += ayun.v * dt;
@@ -410,65 +392,46 @@
       kotak.push(b);
     }
 
-    if (ngengat.keadaan === 'datang' || ngengat.keadaan === 'pergi') {
-      ngengat.t = Math.min(1, ngengat.t + dt / ngengat.lama);
-      const u = ngengat.keadaan === 'pergi' ? Math.pow(ngengat.t, 1.3) : 1 - Math.pow(1 - ngengat.t, 1.7);
-      const a = bez(ngengat.jalur, u), z = bez(ngengat.jalur, Math.min(1, u + 0.01));
-      ngengat.x = a[0]; ngengat.y = a[1];
-      if (u < 0.99) { ngengat.sx = z[0] - a[0]; ngengat.sy = z[1] - a[1]; }
-      if (ngengat.t >= 1) {
-        if (ngengat.keadaan === 'datang' && macet) { ngengat.keadaan = 'hinggap'; ngengat.lompat = 0.6; macet.vm -= 0.2; }
-        else ngengat.keadaan = 'tiada';
-      }
-    } else if (ngengat.keadaan === 'hinggap') {
-      ngengat.lompat = Math.max(0, ngengat.lompat - dt * 1.6);
-      if (Math.random() < dt * 0.5) { ngengat.lompat = 1; if (Math.random() < 0.5) ngengat.hadap *= -1; }
-    }
+    kilat = Math.max(0, kilat - dt * 0.8);
+    if (selesai && kini > selesai.sampai) { selesai = null; tulis(); }
     // kalau tidak ada yang menolong, jangan macet selamanya
-    if (macet && !macet.tambal && kini - sejakMacet > 11000) perbaiki();
+    if (macet && kini - sejakMacet > 11000) { betulkan(); tulis(); }
   }
 
+  const jamak = (n, satu, banyak) => `${n} ${n === 1 ? satu : banyak}`;
   function tulis() {
-    const butuh = !!macet && !macet.tambal;
-    tombol.textContent = butuh ? 'Fix it' : 'Insert a bug';
-    tombol.classList.toggle('genting', butuh);
-    kabar.textContent = butuh
-      ? `The queue stopped. Package ${macet.id} has no excise stamp.`
-      : `${nLolos} passed, ${nBeres} fixed.`;
-  }
-
-  // supaya ngengatnya jelas, kemasan polos selalu yang terang
-  function polosi(b) { b.polos = true; if (b.rupa === RUPA[2]) b.rupa = RUPA[0]; }
-
-  function selipkan() {
-    const calon = kotak.find((b) => !b.polos && b.x + b.w < X - 60 * S);
-    if (calon) polosi(calon); else sisipan = Math.min(2, sisipan + 1);
-  }
-
-  /* gerak dikurangi: satu gambar diam, tombolnya tetap mengubah isinya */
-  function diamkan() {
-    const b = kotak.find((q) => q.x + q.w < G);
-    if (!b) return;
-    polosi(b);
-    Object.assign(b, { potong: false, tambal: null, sah: false });
-    macet = b;
-    ngengat = { keadaan: 'hinggap', lompat: 0, hadap: -1 };
+    const s = salahnya(), o = kerja();
+    let t = `Order ${o.no}: ${o.sudah} of ${PAKET} stamped.`;
+    if (macet) t = `Out of stamps: ${macet.pita} for ${PAKET} packages, ${jamak(PAKET - macet.pakai, 'is', 'are')} waiting.`;
+    else if (selesai) t = `Order ${selesai.no} done: ${PAKET} of ${PAKET} stamped.`;
+    else if (s) t = `Order ${s.no} has ${PAKET} packages but only ${jamak(s.pita, 'stamp', 'stamps')}.`;
+    else if (o.tambah) t = `Count corrected, ${jamak(o.tambah, 'stamp', 'stamps')} added.`;
+    const n = s || salahBerikut ? 'Correct the count' : 'Miscount the order';
+    if (kabar.textContent !== t) kabar.textContent = t;
+    if (tombol.textContent !== n) tombol.textContent = n;
+    tombol.classList.toggle('genting', !!macet);
   }
 
   tombol.addEventListener('click', () => {
-    if (!tenang) { if (macet && !macet.tambal) perbaiki(); else selipkan(); return; }
-    if (!macet) return;
-    if (!macet.tambal) { ngengat.keadaan = 'tiada'; macet.tambal = { y: 0, lipat: SIKU }; macet.sah = true; nBeres++; }
-    else { macet.tambal = null; macet.sah = false; ngengat.keadaan = 'hinggap'; }
+    if (tenang) {
+      if (macet) {
+        betulkan();
+        isi = (kerja().pita - kerja().pakai) / PAKET; turun = 1; ekor = 24 * S;
+      } else kosongkan(kerja());
+      kilat = 0;
+      lukis();
+    } else if (salahBerikut) salahBerikut = false;
+    else if (salahnya()) betulkan();
+    else salahkan();
     tulis();
-    lukis();
   });
 
+  // waktu macet, mesinnya juga bisa diklik
   const kena = (e) => {
-    if (!macet || macet.tambal) return false;
+    if (!macet) return false;
     const q = kanvas.getBoundingClientRect();
     const x = e.clientX - q.left, y = e.clientY - q.top;
-    return x > macet.x + DX - 14 && x < macet.x + macet.w + 14 && y > LANTAI - macet.h + DY - 60 * S && y < LANTAI + 14;
+    return x > gulunganX() - R + DX && x < X + 250 * S && y < LANTAI;
   };
   kanvas.addEventListener('pointermove', (e) => { kanvas.style.cursor = kena(e) ? 'pointer' : ''; });
   kanvas.addEventListener('click', (e) => { if (kena(e)) tombol.click(); });
