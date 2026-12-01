@@ -1,7 +1,8 @@
 /* Kafka sebagai dapur restoran.
    Pelayan menjepit satu kertas pesanan di rel lalu pergi. Koki, barista, dan kasir bekerja dari kertas
    yang sama; tiap kertas punya tiga kotak yang terisi begitu orangnya selesai. Yang istirahat kotaknya
-   kosong berderet, yang lain tetap jalan, lalu ia melanjutkan dari kertas pertama yang belum dikerjakan. */
+   kosong berderet, yang lain tetap jalan, lalu ia melanjutkan dari kertas pertama yang belum dikerjakan.
+   Pelayan tidak pernah berhenti, seperti producer. Kalau relnya penuh, kertas terlama ditumpuk di ujung kiri. */
 (function () {
   'use strict';
   const wadah = document.querySelector('.dapur');
@@ -46,20 +47,28 @@
   const tujuan = (i) => kanan() - (kertas.length - 1 - i) * jarak;
   const belum = (o) => kertas.reduce((n, k) => n + (k.kotak[o.i] < 1 ? 1 : 0), 0);
 
+  // kertas selesai selalu di depan barisan, karena tiap orang bekerja urut
+  let pertama = 0, lebih = 0; // kertas pertama yang belum lengkap, dan berapa yang tidak muat di rel
+  const ujung = () => 12 * S;
   function aturJarak() {
-    const pertama = kertas.findIndex((k) => k.kotak.some((v) => v < 1));
-    const rentang = pertama < 0 ? 1 : kertas.length - pertama;
-    const luas = kanan() - 10 * S;
+    pertama = kertas.findIndex((k) => k.kotak.some((v) => v < 1));
+    if (pertama < 0) pertama = kertas.length;
+    const rentang = kertas.length - pertama, luas = kanan() - ujung();
+    lebih = Math.max(0, rentang - 1 - Math.max(0, Math.floor(luas / (34 * S))));
     return Math.max(34 * S, Math.min(TW + 13 * S, luas / Math.max(1, rentang - 1)));
+  }
+  // yang belum lengkap tidak pernah hilang dari rel; yang di tumpukan tepinya mengintip sedikit
+  function tempat(i) {
+    if (i >= pertama) return Math.max(tujuan(i), ujung() - Math.min(2, i <= pertama + lebih ? i - pertama : 0) * 4 * S);
+    return lebih ? -TW - 60 * S : tujuan(i);
   }
 
   function maju(dt) {
     waktu += dt;
-    // pesanan baru; berhenti dulu kalau relnya sudah penuh kertas yang belum selesai
-    const penuh = Math.max(...ORANG.map(belum)) >= Math.floor((kanan() - 10 * S) / (34 * S));
+    // pesanan baru datang terus, siapa pun yang sedang istirahat
     tunda -= dt;
-    if (tunda < 0 && !penuh && !antre) { tunda = 1.9 + Math.random() * 0.9; pasang(); }
-    if (antre > 0) { tundaRamai -= dt; if (tundaRamai < 0) { tundaRamai = 0.34; antre = penuh ? 0 : antre - 1; if (!penuh) pasang(); } }
+    if (tunda < 0 && !antre) { tunda = 1.9 + Math.random() * 0.9; pasang(); }
+    if (antre > 0) { tundaRamai -= dt; if (tundaRamai < 0) { tundaRamai = 0.34; antre--; pasang(); } }
 
     for (const o of ORANG) {
       o.tanda += ((o.ada ? 0 : 1) - o.tanda) * Math.min(1, dt * 9);
@@ -75,7 +84,8 @@
       }
       if (o.sekarang) {
         o.kerja = Math.min(1, o.kerja + dt * 6);
-        o.t += dt / (o.mengejar && belum(o) > 1 ? o.kejar : o.lama);
+        const sisa = o.mengejar ? belum(o) : 0;
+        o.t += dt / (sisa > 1 ? o.kejar / Math.min(2, 1 + sisa / 30) : o.lama);
         o.sekarang.kotak[o.i] = Math.min(1, o.t);
         if (o.t >= 1) { o.sajian.push({ t: 0 }); o.sekarang = null; }
       }
@@ -86,14 +96,14 @@
     kertas.forEach((k, i) => {
       k.muncul = Math.min(1, k.muncul + dt * 2.6);
       const v0 = k.vx;
-      k.vx += ((tujuan(i) - k.x) * 95 - k.vx * 17) * dt;
+      k.vx += ((tempat(i) - k.x) * 95 - k.vx * 17) * dt;
       k.x += k.vx * dt;
       // kertasnya berayun karena digeser
       const g = (k.vx - v0) / Math.max(dt, 0.001);
       k.va += (-g * 0.0035 - k.a * 70 - k.va * 3.6) * dt;
       k.a += k.va * dt;
     });
-    while (kertas.length && kertas[0].x < -TW - 40) kertas.shift();
+    while (pertama > 0 && kertas[0].x < -TW - 40 * S) { kertas.shift(); pertama--; }
     lengan.t = Math.min(1, lengan.t + dt * 2.3);
   }
 
@@ -165,10 +175,32 @@
     c.fillRect(0, REL - 9 * S, W, 3 * S);
   }
 
+  function semuaKertas() {
+    let i = 0;
+    for (; i < pertama && i < kertas.length; i++) gambarKertas(kertas[i], i);
+    if (lebih) {
+      // tumpukan: yang paling lama di atas, jadi kelihatan kertas mana yang dikerjakan berikutnya
+      const akhir = pertama + lebih;
+      for (let j = akhir; j >= pertama; j--) if (j < pertama + 3 || kertas[j].x > ujung() + 1) gambarKertas(kertas[j], j);
+      i = akhir + 1;
+    }
+    for (; i < kertas.length; i++) gambarKertas(kertas[i], i);
+    if (lebih) label();
+  }
+  function label() {
+    const t = `+${lebih} more`, x = ujung() - 4 * S, y = REL + TT - 3 * S, h = Math.max(20, 23 * S);
+    c.font = `640 ${Math.max(12.5, 14 * S)}px "Mona Sans", sans-serif`;
+    const w = c.measureText(t).width + 16;
+    kotakBulat(x, y, w, h, 3); isi('#f2ab4e');
+    c.fillStyle = TINTA; c.textAlign = 'left'; c.textBaseline = 'middle';
+    c.fillText(t, x + 8, y + h / 2 + 1);
+  }
+
   function gambarKertas(k, i) {
     const w = TW, h = TT;
     // tulisannya pudar kalau tertimpa kertas berikutnya
-    const jelas = i === kertas.length - 1 ? 1 : Math.max(0, Math.min(1, (kertas[i + 1].x - k.x - 58 * S) / (30 * S)));
+    const atas = kertas[lebih && i >= pertama && i <= pertama + lebih ? pertama + lebih + 1 : i + 1];
+    const jelas = atas ? Math.max(0, Math.min(1, (atas.x - k.x - 58 * S) / (30 * S))) : 1;
     c.save();
     c.translate(k.x + w / 2, REL);
     c.rotate(k.a);
@@ -287,7 +319,7 @@
       kotakBulat(x - lebar / 2, y - s / 2, s, s, 3); isi(o.ada ? o.warna : '#4c5658');
       c.fillStyle = o.ada ? '#ebe7dd' : '#8d9794';
       c.fillText(t, x - lebar / 2 + s + 10, y + 1);
-      const n = belum(o), tertinggal = n > 1 && (!o.ada || o.mengejar);
+      const n = belum(o), tertinggal = n > 1 && (!o.ada || o.mengejar || n > 3);
       c.font = kecil(); c.textAlign = 'center'; c.fillStyle = tertinggal ? '#f2ab4e' : '#a7aca5';
       c.fillText(tertinggal ? `lag: ${n} tickets` : 'consumer group', x, y + t2 * 0.4);
       c.textAlign = 'left';
@@ -304,7 +336,7 @@
     meja();
     rel();
     // yang lama di bawah, yang baru menimpa, jadi kolom kotaknya selalu kelihatan
-    kertas.forEach(gambarKertas);
+    semuaKertas();
     tanganPelayan();
   }
 
@@ -316,8 +348,9 @@
     let t = 'One ticket on the rail, three people working from it.';
     if (pergi.length === 1) {
       const n = belum(pergi[0]);
-      t = n < 2 ? `The ${pergi[0].nama} is out. New tickets still go up on the rail.` : `The ${pergi[0].nama} is out. ${n} tickets still need ${pergi[0].isi}, and the other two carry on.`;
-    } else if (pergi.length > 1) t = `The ${pergi.map((o) => o.nama).join(' and the ')} are out. Their tickets stay on the rail.`;
+      t = n < 2 ? `The ${pergi[0].nama} is out. New tickets still go up on the rail.` : `The ${pergi[0].nama} is out. ${n} orders are still missing ${pergi[0].isi}, but the other two carry on.`;
+    } else if (pergi.length > 2) t = 'All three are out. The waiter still clips up every new ticket.';
+    else if (pergi.length > 1) t = `The ${pergi.map((o) => o.nama).join(' and the ')} are out. Their tickets wait on the rail, and new ones keep coming.`;
     else if (antre > 0) t = 'Orders pile up. The waiter still does not wait for anyone.';
     else if (kejar) t = `The ${kejar.nama} is back, starting from the first ticket without ${kejar.isi}.`;
     if (t !== lama) { lama = t; cerita.textContent = t; }
@@ -346,7 +379,8 @@
   // tanpa animasi: waktunya langsung dilompati
   function loncat(detik) {
     for (let i = 0; i < detik * 25; i++) maju(0.04);
-    kertas.forEach((k, i) => { k.x = tujuan(i); k.vx = k.a = k.va = 0; k.muncul = 1; });
+    jarak = aturJarak();
+    kertas.forEach((k, i) => { k.x = tempat(i); k.vx = k.a = k.va = 0; k.muncul = 1; });
     lengan.t = 1;
     tulis();
     lukis();
@@ -368,7 +402,8 @@
     // layar melebar: relnya diisi lagi dengan kertas lama yang sudah beres
     if (kertas.length) jarak = aturJarak();
     while (kertas.length && tujuan(0) > 10 * S) kertas.unshift({ ...menu(kertas[0].id - 1), kotak: [1, 1, 1], x: 0, vx: 0, a: 0, va: 0, muncul: 1 });
-    kertas.forEach((k, i) => { k.x = tujuan(i); k.vx = 0; });
+    if (kertas.length) jarak = aturJarak();
+    kertas.forEach((k, i) => { k.x = tempat(i); k.vx = 0; });
     lukis();
   }
 

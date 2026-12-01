@@ -130,7 +130,7 @@
   <section class="alur" id="alur">
     <div class="kepala">
       <h2>Kafka, as a restaurant kitchen</h2>
-      <p>Kafka is software that carries messages between programs. It works like the ticket rail in a restaurant: the waiter clips up an order and goes back to the tables, and the cook, the barista and the cashier each read it and tick their own box.</p>
+      <p>Kafka keeps messages so that other programs can read them. Think of the ticket rail in a restaurant: the waiter hangs up an order once, and the cook, the barista and the cashier each read it and do their own part.</p>
     </div>
     <div class="dapur">
       <div class="kendali">
@@ -146,28 +146,31 @@
       <div class="arti">
         <div>
           <h3>Why a rail?</h3>
-          <p>Without it, the waiter has to tell all three people in turn and wait for each of them. If the cook is away, the order gets stuck there, and the drink and the bill are late too. With the rail, the waiter is done once the ticket is up, and one person being away holds nobody else up.</p>
+          <p>The waiter hangs up the ticket and is done. Nobody has to be told in person, so nobody has to wait for anyone else.</p>
+          <h3>What if the cook is away?</h3>
+          <p>The ticket still arrives. It waits on the rail while the barista and the cashier keep working, and the cook starts from the first unread ticket when they come back.</p>
+          <p>The guest's order is complete only when all three boxes are ticked. Kafka does not check that. The program that needs to know does.</p>
           <h3>Try it</h3>
           <ol>
-            <li>Send the cook on a break. The orange boxes stay empty while the blue and green ones keep filling.</li>
-            <li>Press Dinner rush. Six orders come in at once and wait on the rail.</li>
-            <li>Call the cook back. They start from the first ticket without food, so no order is lost or skipped.</li>
+            <li>Send the cook on a break. Only the orange boxes stay empty.</li>
+            <li>Press Dinner rush a few times. New tickets keep coming.</li>
+            <li>Call the cook back and watch them catch up.</li>
           </ol>
         </div>
         <table>
           <thead><tr><th scope="col">Kitchen</th><th scope="col">Kafka</th><th scope="col">What it does</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Waiter</th><td>Producer</td><td>Sends a message, then carries on without waiting for whoever reads it.</td></tr>
+            <tr><th scope="row">Waiter</th><td>Producer</td><td>Sends a message and moves on.</td></tr>
             <tr><th scope="row">Ticket</th><td>Message</td><td>One thing that happened, such as a new order.</td></tr>
-            <tr><th scope="row">Rail</th><td>Topic</td><td>Keeps the messages in the order they came in.</td></tr>
-            <tr><th scope="row">Cook, barista, cashier</th><td>Consumer groups</td><td>Programs with different jobs. Every group gets every message.</td></tr>
-            <tr><th scope="row">Last ticked box</th><td>Offset</td><td>How far a group has read. Each group has its own, so a slow one does not hold up the rest.</td></tr>
-            <tr><th scope="row">Empty boxes</th><td>Lag</td><td>How many messages a group still has to handle.</td></tr>
-            <tr><th scope="row">Finished tickets</th><td>Retention</td><td>A message is not removed once it is read. It stays for a set time and can be read again.</td></tr>
+            <tr><th scope="row">Rail</th><td>Topic</td><td>Keeps the messages in order.</td></tr>
+            <tr><th scope="row">Cook, barista, cashier</th><td>Consumer groups</td><td>Read the messages. Every group gets all of them.</td></tr>
+            <tr><th scope="row">Last ticked box</th><td>Offset</td><td>How far a group has read.</td></tr>
+            <tr><th scope="row">Empty boxes</th><td>Lag</td><td>Messages a group has not handled yet.</td></tr>
+            <tr><th scope="row">Old tickets</th><td>Retention</td><td>Messages stay for a set time, read or not, and are then deleted.</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="kecil">Simplified: a real topic is usually split into several rails, called partitions, and the order is only kept within each one. A generic example I made myself, not my employer's architecture.</p>
+      <p class="kecil">Simplified: a real topic is split into partitions, and messages are in order only within each one. Two consumers in the same group share the partitions, so if one stops, the other takes over. The boxes are not part of a real message: Kafka stores each group's offset separately. A generic example I made myself, not my employer's architecture.</p>
     </div>
   </section>
 
@@ -248,7 +251,7 @@
 <script src="js/lampu.js?v=8" defer></script>
 <script src="js/senja.js?v=8" defer></script>
 <script src="js/wayang.js?v=4" defer></script>
-<script src="js/dapur.js?v=15" defer></script>
+<script src="js/dapur.js?v=16" defer></script>
 <script src="js/pita.js?v=8" defer></script>
 <script src="js/jejak.js?v=8" defer></script>
 <script src="js/balon.js?v=8" defer></script>
