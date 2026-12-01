@@ -9,7 +9,9 @@ Muhtarur Rijal's profile website. Plain HTML, CSS, and JavaScript — no build s
 | `kurage/` | the Kurage page: guide, download button, its own `kurage.css` |
 | `js/senja.js` | the dusk photo turning to night, village lights |
 | `js/lampu.js` | light positions, in pixels of `img/senja.jpg` |
-| `js/kampung.js` | the example back end flow, including the Kafka queue |
+| `js/dapur.js` | the Kafka kitchen: tickets on the rail, boxes, breaks |
+| `js/wayang.js` | the cook, barista and cashier: puppet meshes drawn with WebGL, faces drawn in code |
+| `img/dapur/wayang.webp` | puppet parts; their positions are in `BAGIAN` in `js/wayang.js` |
 | `js/balon.js` | contact balloons, skill logos lighting up |
 | `js/pita.js` | the excise-stamp conveyor belt |
 | `js/jejak.js` | the timeline rendered as a trace |

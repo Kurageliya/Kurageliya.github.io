@@ -12,7 +12,7 @@
 <meta property="og:type" content="profile">
 <link rel="icon" href="img/ikon.svg" type="image/svg+xml">
 <link rel="preload" href="font/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="gaya.css?v=8">
+<link rel="stylesheet" href="gaya.css?v=12">
 </head>
 <body>
 
@@ -126,23 +126,50 @@
     </article>
   </section>
 
-  <!-- =============== CONTOH ALUR =============== -->
+  <!-- =============== KAFKA SEBAGAI DAPUR =============== -->
   <section class="alur" id="alur">
     <div class="kepala">
-      <h2>Example back end flow</h2>
-      <p>Requests come in from the left, the data ends up on the right. Try stopping the processor: nothing is lost, it just queues in Kafka until the processor is back up.</p>
+      <h2>Kafka, as a restaurant kitchen</h2>
+      <p>Kafka is software that carries messages between programs. It works like the ticket rail in a restaurant: the waiter clips up an order and goes back to the tables, and the cook, the barista and the cashier each read it and tick their own box.</p>
     </div>
-    <div class="kampung">
+    <div class="dapur">
       <div class="kendali">
-        <button type="button" class="tbl" data-kirim>Send 30 requests</button>
-        <button type="button" class="tbl garis" data-mati>Stop the processor</button>
-        <output data-angka></output>
+        <button type="button" class="tbl" data-ramai>Dinner rush</button>
+        <p class="cerita" data-cerita aria-live="polite"></p>
       </div>
-      <p class="cerita" data-cerita aria-live="polite"></p>
-      <div class="gulir"><canvas role="img" aria-label="Village map: requests come in through a REST API to Spring Boot, queue in Kafka, get picked up by a consumer, then pass through MyBatis to PostgreSQL."></canvas></div>
+      <div class="panggung"><canvas role="img" aria-label="Order tickets hang on a rail above a cook, a barista and a cashier. Each ticket has three boxes: food, drink and bill."></canvas></div>
+      <div class="tombol-dapur">
+        <button type="button" class="tbl garis" data-orang="koki" aria-label="Cook">Send on a break</button>
+        <button type="button" class="tbl garis" data-orang="barista" aria-label="Barista">Send on a break</button>
+        <button type="button" class="tbl garis" data-orang="kasir" aria-label="Cashier">Send on a break</button>
+      </div>
+      <div class="arti">
+        <div>
+          <h3>Why a rail?</h3>
+          <p>Without it, the waiter has to tell all three people in turn and wait for each of them. If the cook is away, the order gets stuck there, and the drink and the bill are late too. With the rail, the waiter is done once the ticket is up, and one person being away holds nobody else up.</p>
+          <h3>Try it</h3>
+          <ol>
+            <li>Send the cook on a break. The orange boxes stay empty while the blue and green ones keep filling.</li>
+            <li>Press Dinner rush. Six orders come in at once and wait on the rail.</li>
+            <li>Call the cook back. They start from the first ticket without food, so no order is lost or skipped.</li>
+          </ol>
+        </div>
+        <table>
+          <thead><tr><th scope="col">Kitchen</th><th scope="col">Kafka</th><th scope="col">What it does</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Waiter</th><td>Producer</td><td>Sends a message, then carries on without waiting for whoever reads it.</td></tr>
+            <tr><th scope="row">Ticket</th><td>Message</td><td>One thing that happened, such as a new order.</td></tr>
+            <tr><th scope="row">Rail</th><td>Topic</td><td>Keeps the messages in the order they came in.</td></tr>
+            <tr><th scope="row">Cook, barista, cashier</th><td>Consumer groups</td><td>Programs with different jobs. Every group gets every message.</td></tr>
+            <tr><th scope="row">Last ticked box</th><td>Offset</td><td>How far a group has read. Each group has its own, so a slow one does not hold up the rest.</td></tr>
+            <tr><th scope="row">Empty boxes</th><td>Lag</td><td>How many messages a group still has to handle.</td></tr>
+            <tr><th scope="row">Finished tickets</th><td>Retention</td><td>A message is not removed once it is read. It stays for a set time and can be read again.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="kecil">Simplified: a real topic is usually split into several rails, called partitions, and the order is only kept within each one. A generic example I made myself, not my employer's architecture.</p>
     </div>
-  <p class="kecil">A generic example I made myself, not my employer's architecture.</p>
-</section>
+  </section>
 
 <!-- =============== RIWAYAT =============== -->
   <section class="riwayat" id="riwayat">
@@ -220,7 +247,8 @@
 
 <script src="js/lampu.js?v=8" defer></script>
 <script src="js/senja.js?v=8" defer></script>
-<script src="js/kampung.js?v=8" defer></script>
+<script src="js/wayang.js?v=4" defer></script>
+<script src="js/dapur.js?v=15" defer></script>
 <script src="js/pita.js?v=8" defer></script>
 <script src="js/jejak.js?v=8" defer></script>
 <script src="js/balon.js?v=8" defer></script>

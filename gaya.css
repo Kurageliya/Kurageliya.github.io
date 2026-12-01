@@ -93,12 +93,29 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 
 /* ------------------------------------------------ contoh alur */
 .alur{padding-top:clamp(80px,13vh,140px)}
-.alur>.kecil{margin-top:6px}
-.gulir{overflow-x:auto;overflow-y:hidden;margin-inline:calc(50% - 50vw);scrollbar-width:thin;scrollbar-color:#3a4446 transparent}
-.gulir canvas{display:block;max-width:none;margin:0 auto;touch-action:pan-x pan-y;-webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 5%,#000 90%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 5%,#000 90%,transparent);mask-composite:intersect}
-.kampung .kendali{margin-top:0}
-.kampung output{font-weight:600;font-variant-numeric:tabular-nums}
-.cerita{margin-top:12px;min-height:1.6em;color:var(--lampu);max-width:48em}
+.panggung{position:relative;margin-top:18px}
+.panggung canvas{position:relative;display:block;width:100%;border-radius:6px;touch-action:pan-y}
+.panggung .lapis{position:absolute;left:0;top:0;border-radius:0;pointer-events:none}
+.panggung .lapis:first-child{border-radius:6px}
+.dapur .kendali{flex-wrap:nowrap}
+.dapur .kendali .tbl{flex:none}
+.cerita{font-weight:600;font-size:17px;line-height:1.4}
+.tombol-dapur{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px;justify-items:center}
+.tombol-dapur .tbl{min-width:9.6em}
+.arti{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:26px clamp(32px,5vw,72px);margin-top:38px;align-items:start}
+.arti h3{font-size:19px}
+.arti h3~h3{margin-top:24px}
+.arti p,.arti ol{margin-top:9px;color:var(--redup);max-width:34em}
+.arti ol{list-style:decimal;padding-left:1.35em}
+.arti li+li{margin-top:6px}
+.arti li::marker{color:var(--teks);font-weight:600}
+.arti table{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.45;text-align:left}
+.arti th,.arti td{padding:9px 20px 9px 0;vertical-align:top;border-top:1px solid var(--garis);font-weight:400}
+.arti thead th{border:0;padding-top:0;color:var(--redup);font-size:14.5px}
+.arti tbody th{width:27%}
+.arti td:nth-child(2){width:21%;font-weight:640}
+.arti td:last-child{color:var(--redup);padding-right:0}
+.dapur .kecil{margin-top:24px;max-width:52em}
 
 /* ------------------------------------------------ kerjaan */
 .kerjaan{padding-top:clamp(80px,13vh,140px)}
@@ -211,6 +228,11 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
   .utama{grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 14px}
 }
 @media (max-width:900px){
+  .arti{grid-template-columns:minmax(0,1fr)}
+  .arti thead{display:none}
+  .arti tr{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--garis);padding:9px 0}
+  .arti tbody th,.arti td,.arti td:nth-child(2){width:auto;border:0;padding:0 12px 0 0}
+  .arti td:last-child{grid-column:1/-1;padding-top:3px}
   .ceisa .teks{grid-template-columns:minmax(0,1fr);row-gap:10px}
   .ceisa .teks h3{grid-row:auto}
   .kurage{grid-template-columns:minmax(0,1fr);gap:40px}
@@ -223,12 +245,15 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
   .kata p{margin-top:12px;font-size:16.5px;max-width:23em}
 }
 @media (max-width:700px){
+  .dapur .kendali{flex-wrap:wrap}
+  .cerita{flex-basis:100%;min-height:4.2em;font-size:16.5px}
+  .panggung{width:calc(100% + var(--tepi)*2);margin-inline:calc(var(--tepi)*-1)}
+  .panggung canvas,.panggung .lapis:first-child{border-radius:0}
+  .tombol-dapur .tbl{min-width:0;width:100%;padding-inline:4px;font-size:14px}
   body{font-size:16px}
   .ceisa{margin-inline:calc(var(--tepi)*-1)}
   .lintasan{height:244px}
   .jalur .kabar{flex-basis:100%;min-height:3.2em}
-  .kampung output{flex-basis:100%}
-  .cerita{min-height:3.2em}
   .utama{grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 10px}
   .utama b{font-size:16px}
   .utama img{width:54px;height:54px}
