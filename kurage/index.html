@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="ikon.png?v=2" type="image/png">
 <link rel="preload" href="../font/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../gaya.css?v=15">
+<link rel="stylesheet" href="../gaya.css?v=16">
 <link rel="stylesheet" href="kurage.css?v=4">
 </head>
 <body class="hal-kurage">
@@ -47,18 +47,56 @@
     <div class="peraga">
       <div class="laptop">
         <div class="layar">
-          <div class="pil" data-keadaan="jam" aria-live="polite">
-            <div data-isi="jam"><b data-jam>09:41</b><span class="cuaca"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="9" cy="9" r="4.6" fill="#ffc766"/><path d="M8 20a4.2 4.2 0 0 1-.3-8.4 5.6 5.6 0 0 1 10.7 1.2A3.7 3.7 0 0 1 18 20Z" fill="#e8eef2"/></svg><b>29°</b></span></div>
-            <div data-isi="musik"><div class="putar"><span class="sampul"></span><span class="lagu"><b>Kurage no Akari</b><small>Demo song</small></span><span class="eq"><i></i><i></i><i></i><i></i></span></div><div class="lirik" lang="ja" aria-live="off"><b data-lirik></b><small data-romaji></small></div></div>
-            <div data-isi="earbud">
-              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M7 3a4 4 0 0 0-4 4v2a4 4 0 0 0 4 4v7a1.5 1.5 0 0 0 3 0V6a3 3 0 0 0-3-3Zm10 0a4 4 0 0 1 4 4v2a4 4 0 0 1-4 4v7a1.5 1.5 0 0 1-3 0V6a3 3 0 0 1 3-3Z" fill="currentColor"/></svg>
-              <span class="lagu"><b>Earbuds</b><small>Connected</small></span><b class="angka">80%</b></div>
-            <div data-isi="volume"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="batang"><i></i></span><b class="angka" data-vol>62</b></div>
-            <div data-isi="mik"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><b>Microphone in use</b><span class="titik"></span></div>
-            <div data-isi="timer"><svg viewBox="0 0 36 36" width="26" height="26" aria-hidden="true"><circle cx="18" cy="18" r="14" fill="none" stroke="#4a4a4a" stroke-width="4"/><circle class="cincin" cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="100" transform="rotate(-90 18 18)"/></svg><b class="angka" data-timer>5:00</b></div>
+          <div class="pil" data-keadaan="jam">
+            <button type="button" class="pil-kepala" aria-expanded="false" aria-controls="panel-kurage" aria-label="Kurage island">
+              <span class="isi" data-isi="jam" aria-hidden="true"><span class="ubur diam"><i></i><i></i><i></i><i></i><i></i><svg viewBox="0 0 25 14"><path d="M0 9.8V7.2A7.2 7.2 0 0 1 7.2 0h10.6A7.2 7.2 0 0 1 25 7.2v2.6q0 2-1.8 2-2.7 1.8-5.4 0-2.6 1.8-5.3 0-2.7 1.8-5.3 0-2.6 1.8-5.4 0Q0 11.8 0 9.8Z"/><ellipse cx="9.35" cy="6.3" rx="1.15" ry="1.6"/><ellipse cx="15.75" cy="6.3" rx="1.15" ry="1.6"/></svg></span><b class="angka" data-jam>09:41</b><span class="cuaca"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="4.6" fill="#ffc766"/><path d="M8 20a4.2 4.2 0 0 1-.3-8.4 5.6 5.6 0 0 1 10.7 1.2A3.7 3.7 0 0 1 18 20Z" fill="#e8eef2"/></svg><b class="angka">29°</b></span></span>
+              <span class="isi" data-isi="musik" aria-hidden="true"><span class="sampul"></span><span class="lagu-kecil"><span class="baris-kecil" data-baris-kecil></span><span class="judul-kecil"><b data-judul>Kurage no Akari</b><small>Demo song</small></span></span><span class="ubur diam" data-ikut-lagu><i></i><i></i><i></i><i></i><i></i><svg viewBox="0 0 25 14"><path d="M0 9.8V7.2A7.2 7.2 0 0 1 7.2 0h10.6A7.2 7.2 0 0 1 25 7.2v2.6q0 2-1.8 2-2.7 1.8-5.4 0-2.6 1.8-5.3 0-2.7 1.8-5.3 0-2.6 1.8-5.4 0Q0 11.8 0 9.8Z"/><ellipse cx="9.35" cy="6.3" rx="1.15" ry="1.6"/><ellipse cx="15.75" cy="6.3" rx="1.15" ry="1.6"/></svg></span></span>
+              <span class="isi" data-isi="earbud" aria-hidden="true"><svg class="ikon-notif" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6m0 1a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3ZM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3Z"/></svg><span class="dua-baris"><b>Earbuds</b><small>Connected</small></span><b class="angka persen">80%</b></span>
+              <span class="isi" data-isi="volume" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4ZM15.54 8.46a5 5 0 0 1 0 7.08m3.53-10.61a10 10 0 0 1 0 14.14"/></svg><span class="batang"><i></i></span><b class="angka" data-vol>62</b></span>
+              <span class="isi" data-isi="mik" aria-hidden="true"><svg class="ikon-notif putih" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Zm7 8v2a7 7 0 0 1-14 0v-2m7 9v3"/></svg><span class="dua-baris"><b>Microphone in use</b><small>Sound Recorder is using it</small></span><span class="titik"></span></span>
+              <span class="isi" data-isi="timer" aria-hidden="true"><b class="angka" data-timer>5:00</b><small data-timer-kata>left</small></span>
+            </button>
+            <svg class="tepi" aria-hidden="true"><path class="tepi-jalur"/><path class="tepi-isi" pathLength="100"/></svg>
+            <div class="panel" id="panel-kurage" role="group" aria-label="Kurage panel" tabindex="-1">
+              <span class="judul-halaman" data-judul-halaman aria-hidden="true"></span>
+              <div class="titik-halaman" role="group" aria-label="Panel pages">
+                <button type="button" data-ke="jam" aria-label="Clock and weather"></button>
+                <button type="button" data-ke="musik" aria-label="Music"></button>
+                <button type="button" data-ke="bluetooth" aria-label="Bluetooth"></button>
+                <button type="button" data-ke="timer" aria-label="Timer"></button>
+              </div>
+              <section class="halaman" data-halaman="jam" aria-label="Clock and weather">
+                <p class="jam-besar"><b class="angka jam-j" data-jam-j>09</b><b class="angka" data-jam-m>41</b><small data-tanggal></small></p>
+                <div class="kanan">
+                  <p class="cuaca-besar"><b class="angka">29°</b><span><b>Partly cloudy</b><small>Rain after 4 pm</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="4.6" fill="#ffc766"/><path d="M8 20a4.2 4.2 0 0 1-.3-8.4 5.6 5.6 0 0 1 10.7 1.2A3.7 3.7 0 0 1 18 20Z" fill="#e8eef2"/></svg></p>
+                  <p class="pengingat"><b class="angka">07:30</b><span><b>Water the plants</b><small>Tomorrow</small></span></p>
+                </div>
+              </section>
+              <section class="halaman" data-halaman="musik" aria-label="Music">
+                <p class="lagu-besar"><span class="sampul besar"></span><b data-judul>Kurage no Akari</b><small>Demo song</small></p>
+                <div class="lirik-besar" lang="ja"><p data-lirik-lalu></p><p class="kini"><b data-lirik></b><small lang="ja-Latn" data-romaji></small></p><p data-lirik-nanti></p></div>
+                <p class="tanpa-lirik"><b data-judul>Kurage no Akari</b><small>Demo song</small><small data-waktu-lagu>0:00 / 3:24</small></p>
+                <div class="kendali-lagu">
+                  <span class="ubur diam" data-ikut-lagu aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><svg viewBox="0 0 25 14"><path d="M0 9.8V7.2A7.2 7.2 0 0 1 7.2 0h10.6A7.2 7.2 0 0 1 25 7.2v2.6q0 2-1.8 2-2.7 1.8-5.4 0-2.6 1.8-5.3 0-2.7 1.8-5.3 0-2.6 1.8-5.4 0Q0 11.8 0 9.8Z"/><ellipse cx="9.35" cy="6.3" rx="1.15" ry="1.6"/><ellipse cx="15.75" cy="6.3" rx="1.15" ry="1.6"/></svg></span>
+                  <button type="button" data-lagu="mundur" aria-label="Previous song"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6.5v11c0 .8-.9 1.3-1.6.8l-7.6-5.5a1 1 0 0 1 0-1.6l7.6-5.5c.7-.5 1.6 0 1.6.8ZM5 6a1 1 0 0 1 2 0v12a1 1 0 0 1-2 0Z"/></svg></button>
+                  <button type="button" data-lagu="putar" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5c0-.8.9-1.3 1.6-.8l9.4 6.4c.6.4.6 1.4 0 1.8l-9.4 6.4c-.7.5-1.6 0-1.6-.8Z"/></svg></button>
+                  <button type="button" data-lagu="maju" aria-label="Next song"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6.5v11c0 .8.9 1.3 1.6.8l7.6-5.5a1 1 0 0 0 0-1.6L7.6 5.7C6.9 5.2 6 5.7 6 6.5ZM17 6a1 1 0 0 1 2 0v12a1 1 0 0 1-2 0Z"/></svg></button>
+                </div>
+                <span class="progres" aria-hidden="true"><i></i></span>
+              </section>
+              <section class="halaman" data-halaman="bluetooth" aria-label="Bluetooth">
+                <ul class="perangkat">
+                  <li class="sambung"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6m0 1a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3ZM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3Z"/></svg><span><b>Earbuds</b><small>Connected, 80% battery</small></span></li>
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Zm2 4h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg><span><b>Keyboard</b><small>Not connected</small></span></li>
+                </ul>
+              </section>
+              <section class="halaman" data-halaman="timer" aria-label="Timer">
+                <div class="cincin-besar"><svg viewBox="0 0 112 112" aria-hidden="true"><circle class="alas" cx="56" cy="56" r="52.5"/><circle class="cincin" cx="56" cy="56" r="52.5" pathLength="100"/></svg><b class="angka" data-timer>5:00</b></div>
+                <div class="atur-timer"><small data-timer-status>Ready</small><div><button type="button" class="chip chip-kuning" data-timer-tombol>Start</button><button type="button" class="chip" data-timer-reset>Reset</button></div></div>
+              </section>
+            </div>
           </div>
           <div class="bilah" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-          <button type="button" class="ketuk" aria-label="Try the next thing Kurage shows"></button>
         </div>
       </div>
       <div class="coba" role="group" aria-label="Try the island">
@@ -68,9 +106,10 @@
         <button type="button" data-pil="volume" aria-label="Change volume"></button>
         <button type="button" data-pil="mik" aria-label="Use microphone"></button>
         <button type="button" data-pil="timer" aria-label="Set a timer"></button>
-        <span class="kecil" data-petunjuk hidden>Click the screen to try it.</span>
+        <span class="kecil" data-petunjuk hidden>Hover over the island and click it.</span>
       </div>
-      <p class="kecil">A drawing of the island made for this page, not a screenshot. The song is made up.</p>
+      <p class="senyap" aria-live="polite" data-kabar-kurage></p>
+      <p class="kecil">A drawing of the island made for this page, not a screenshot. The songs are made up. Moving the island and the settings only work in the real app.</p>
     </div>
   </section>
 
@@ -188,6 +227,6 @@
   <p><a href="../">Back to Muhtarur Rijal</a></p>
 </footer>
 
-<script src="../js/utama.js?v=9" defer></script>
+<script src="../js/utama.js?v=10" defer></script>
 </body>
 </html>
