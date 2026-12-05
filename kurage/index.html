@@ -12,8 +12,8 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="ikon.png" type="image/png">
 <link rel="preload" href="../font/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../gaya.css?v=8">
-<link rel="stylesheet" href="kurage.css?v=3">
+<link rel="stylesheet" href="../gaya.css?v=13">
+<link rel="stylesheet" href="kurage.css?v=4">
 </head>
 <body class="hal-kurage">
 
@@ -41,7 +41,7 @@
         <a class="tbl garis" href="Kurage-Mac-0.1.0.dmg" download>Download for Mac</a>
         <a href="#install">How to install</a>
       </div>
-      <p class="kecil"><b>Windows:</b> version 1.7.2, test build, 9.3 MB. Windows 11, or Windows 10 version 2004 and newer, 64-bit. The installer and the app are in Indonesian.</p>
+      <p class="kecil"><b>Windows:</b> version 1.8.2, test build, 8.9 MB. Windows 11, or Windows 10 version 2004 and newer, 64-bit. The installer and the app are in Indonesian.</p>
       <p class="kecil"><b>Mac:</b> version 0.1.0, first test build, 0.5 MB. Macs with an Apple chip (M1 or newer), macOS 14 or newer. Music only for now, in Indonesian. So far it has only run on a virtual Mac with macOS 27, not yet on a Mac with a real notch.</p>
     </div>
     <div class="peraga">
@@ -58,15 +58,17 @@
             <div data-isi="timer"><svg viewBox="0 0 36 36" width="26" height="26" aria-hidden="true"><circle cx="18" cy="18" r="14" fill="none" stroke="#4a4a4a" stroke-width="4"/><circle class="cincin" cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="100" transform="rotate(-90 18 18)"/></svg><b class="angka" data-timer>5:00</b></div>
           </div>
           <div class="bilah" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <button type="button" class="ketuk" aria-label="Try the next thing Kurage shows"></button>
         </div>
       </div>
       <div class="coba" role="group" aria-label="Try the island">
-        <button type="button" data-pil="jam">Clock and weather</button>
-        <button type="button" data-pil="musik">Play a song</button>
-        <button type="button" data-pil="earbud">Connect earbuds</button>
-        <button type="button" data-pil="volume">Change volume</button>
-        <button type="button" data-pil="mik">Use microphone</button>
-        <button type="button" data-pil="timer">Set a timer</button>
+        <button type="button" data-pil="jam" aria-label="Clock and weather"></button>
+        <button type="button" data-pil="musik" aria-label="Play a song"></button>
+        <button type="button" data-pil="earbud" aria-label="Connect earbuds"></button>
+        <button type="button" data-pil="volume" aria-label="Change volume"></button>
+        <button type="button" data-pil="mik" aria-label="Use microphone"></button>
+        <button type="button" data-pil="timer" aria-label="Set a timer"></button>
+        <span class="kecil" data-petunjuk hidden>Click the screen to try it.</span>
       </div>
       <p class="kecil">A drawing of the island made for this page, not a screenshot. The song is made up.</p>
     </div>
@@ -103,7 +105,7 @@
       <p>Run this in PowerShell, in the folder where you saved it:</p>
       <pre><code>Get-FileHash .\Kurage-Setup.exe</code></pre>
       <p>The SHA-256 should be:</p>
-      <pre><code>8C0D20191D561C4A7481291FB4E0A7A8EE45B4DA926B467C0F0513FD00C33B3D</code></pre>
+      <pre><code>BD969F6116099E80622262EB359B362A49378434E80B4B24A818F073E0DFCDB2</code></pre>
     </details>
 
     <h3 class="sub pisah" id="install-mac">Mac</h3>
@@ -186,6 +188,6 @@
   <p><a href="../">Back to Muhtarur Rijal</a></p>
 </footer>
 
-<script src="../js/utama.js?v=8" defer></script>
+<script src="../js/utama.js?v=9" defer></script>
 </body>
 </html>

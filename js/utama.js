@@ -9,6 +9,8 @@
   (function kurage() {
     const pil = $('.pil');
     const semua = $$('.kurage [data-pil]');
+    const ketuk = $('.ketuk');
+    const URUTAN = ['jam', 'musik', 'earbud', 'volume', 'mik', 'timer'];
     let detik = 300, denyut = 0, nyanyi = 0;
 
     // lagu contoh, ditulis sendiri untuk halaman ini
@@ -69,6 +71,27 @@
       }
     }
     semua.forEach((b) => b.addEventListener('click', () => pilih(b.dataset.pil, b)));
+    // klik layarnya: keadaan berikutnya, sesudah timer balik ke jam
+    ketuk.addEventListener('click', () => pilih(URUTAN[(URUTAN.indexOf(pil.dataset.keadaan) + 1) % URUTAN.length]));
+
+    // petunjuk muncul sekali per browser, mulai dihitung waktu laptopnya kelihatan
+    const petunjuk = $('[data-petunjuk]');
+    let sudah = false;
+    try { sudah = localStorage.getItem('kurage-petunjuk') === '1'; } catch (e) { /* penyimpanan diblokir */ }
+    if (petunjuk && !sudah) {
+      const ingat = () => { try { localStorage.setItem('kurage-petunjuk', '1'); } catch (e) { /* tidak tersimpan, tidak apa-apa */ } };
+      const tutup = () => { pantau.disconnect(); petunjuk.classList.add('hilang'); ingat(); };
+      const pantau = new IntersectionObserver(([m]) => {
+        if (!m.isIntersecting) return;
+        pantau.disconnect();
+        ingat();
+        setTimeout(tutup, 6000);
+      }, { threshold: 0.6 });
+      petunjuk.hidden = false;
+      pantau.observe(ketuk);
+      ketuk.addEventListener('click', tutup, { once: true });
+    }
+
     baris(0);
     pilih('jam');
   })();

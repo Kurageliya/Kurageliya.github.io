@@ -14,8 +14,8 @@
 .unduh{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin:26px 0 18px}
 .unduh .tbl{font-size:16.5px;padding:13px 22px}
 .buka .kecil{max-width:30em}
-.peraga .coba{margin-top:34px}
-.peraga .kecil{margin-top:14px}
+.peraga .coba{margin-top:24px}
+.peraga>.kecil{margin-top:14px}
 
 .bagian{padding-top:clamp(72px,11vh,120px);scroll-margin-top:-24px}
 .bagian h3{font-size:19px}
