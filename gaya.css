@@ -141,7 +141,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .layar{position:relative;aspect-ratio:16/10;border-radius:5px;overflow:hidden;background:#9cc6f2 url(img/latar.svg) center/cover;transition:filter .15s}
 .bilah{position:absolute;left:0;right:0;bottom:0;height:8.6%;min-height:22px;display:flex;justify-content:center;align-items:center;gap:clamp(6px,1.4%,10px);background:rgba(238,245,252,.82)}
 .bilah i{height:56%;aspect-ratio:1;border-radius:4px;background:#2f7df0}
-.bilah i:nth-child(1){background:url(kurage/ikon.png) center/116%}
+.bilah i:nth-child(1){background:url(kurage/ikon.png?v=2) center/116%}
 .bilah i:nth-child(2){background:#f2b54a}
 .bilah i:nth-child(3){background:#2f8f74}
 .bilah i:nth-child(5){background:#4a5360}
@@ -182,7 +182,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .pil [data-isi=jam] b,.angka{font-variant-numeric:tabular-nums}
 .pil .lagu{flex:1;min-width:0;display:grid}
 .pil small{font-size:13px;color:#b9c0c2}
-.sampul{width:34px;height:34px;border-radius:8px;background:url(kurage/ikon.png) center/112%;flex:none}
+.sampul{width:34px;height:34px;border-radius:8px;background:url(kurage/ikon.png?v=2) center/112%;flex:none}
 .eq{display:flex;align-items:flex-end;gap:3px;height:18px}
 .eq i{width:3px;height:100%;background:#fff;will-change:transform;transform:scaleY(.25);transform-origin:50% 100%}
 .batang{flex:1;height:5px;border-radius:3px;background:#4a4a4a;overflow:hidden}
