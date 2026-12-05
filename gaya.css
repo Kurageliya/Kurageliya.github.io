@@ -55,6 +55,7 @@ main,.kontak{max-width:1200px;margin:0 auto;padding-inline:var(--tepi)}
 .pembuka nav a{text-decoration:none;padding:6px 0}
 .pembuka nav a:hover{text-decoration:underline;color:inherit}
 .kata{position:absolute;left:var(--tepi);top:50%;transform:translateY(-58%);width:min(42vw,500px);pointer-events:none}
+.kata h1,.kata p{pointer-events:auto;user-select:text;-webkit-user-select:text;cursor:text}
 .kata h1{font-size:clamp(40px,4.9vw,70px);font-stretch:116%;font-weight:680;line-height:1.02;letter-spacing:-.022em}
 .kata p{margin-top:20px;font-size:18px;line-height:1.5;max-width:26em}
 .kata .moto{margin-top:14px;font-weight:600;color:#ffd28f}

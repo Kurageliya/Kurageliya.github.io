@@ -351,8 +351,14 @@
     tujuan = Number(geser.value);
     if (tenang) { T = tujuan; tulis(); lukis(); }
   });
+  // tulisan di pembuka bisa dipilih dan disalin: klik di tulisan, atau seret pilih yang lepas di kanvas, tidak menyalakan lampu.
+  // pilihan lama dicatat dulu, karena menekan kanvas tidak menghapus pilihan, jadi desanya tetap bisa diklik.
+  let pilihAwal = '';
+  hero.addEventListener('pointerdown', () => { pilihAwal = getSelection().toString(); });
   hero.addEventListener('click', (e) => {
     if (e.target.closest('a,input,button,label') || tenang || !N) return;
+    const pilih = getSelection().toString();
+    if (e.target.closest('.kata h1, .kata p') || (pilih && pilih !== pilihAwal)) return;
     const r = hero.getBoundingClientRect();
     const x = (e.clientX - r.left - letak[0]) / letak[2] * FW, y = (e.clientY - r.top - letak[1]) / letak[3] * FH;
     let baik = 0, d0 = 1e9;
