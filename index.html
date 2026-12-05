@@ -164,17 +164,19 @@
         <table>
           <thead><tr><th scope="col">Kitchen</th><th scope="col">Kafka</th><th scope="col">What it does</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Waiter</th><td>Producer</td><td>Sends a message and moves on.</td></tr>
+            <tr><th scope="row">Waiter</th><td>Producer</td><td>Sends a message and moves on once Kafka confirms it is stored.</td></tr>
             <tr><th scope="row">Ticket</th><td>Message</td><td>One thing that happened, such as a new order.</td></tr>
-            <tr><th scope="row">Rail</th><td>Topic</td><td>Keeps the messages in order.</td></tr>
+            <tr><th scope="row">Rail</th><td>Topic</td><td>Holds one kind of message, such as orders.</td></tr>
+            <tr><th scope="row">Sections of the rail</th><td>Partitions</td><td>A topic is split into parts. Order holds only within a part. Consumers in a group share the parts. If one stops, another takes over.</td></tr>
             <tr><th scope="row">Cook, barista, cashier</th><td>Consumer groups</td><td>Read the messages. Every group gets all of them.</td></tr>
             <tr><th scope="row">Last ticked box</th><td>Offset</td><td>How far a group has read.</td></tr>
             <tr><th scope="row">Empty boxes</th><td>Lag</td><td>Messages a group has not handled yet.</td></tr>
+            <tr><th scope="row">A ticket read twice</th><td>At-least-once</td><td>After a crash, a message can be handled twice. The program reading it must cope with that.</td></tr>
             <tr><th scope="row">Old tickets</th><td>Retention</td><td>Messages stay for a set time, read or not, and are then deleted.</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="kecil">Simplified: a real topic is split into partitions, and messages are in order only within each one. Two consumers in the same group share the partitions, so if one stops, the other takes over. The boxes are not part of a real message: Kafka stores each group's offset separately. A generic example I made myself, not my employer's architecture.</p>
+      <p class="kecil">Simplified. The boxes are not part of a real message: Kafka stores each group's offset separately. A generic example I made myself, not my employer's architecture.</p>
     </div>
   </section>
 
