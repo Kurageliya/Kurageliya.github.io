@@ -160,7 +160,10 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 /* Pil Kurage, digambar seperti app-nya (versi 1.8): hitam rata, menempel di tepi atas layar, ukuran dalam px sama
    dengan ukuran DIP di app. Klik = panel besar, hover = sedikit lebih lebar, scroll = volume (js/utama.js). */
 .pil{--ubur:#f26a3d;--putih:#f3f3f1;--samar:rgba(255,255,255,.72);--pudar:rgba(255,255,255,.56);--sekat:rgba(255,255,255,.16);
-  --pw:136px;--ph:34px;--pr:13px;--panel-l:min(468px,100cqw - 16px);--panel-t:min(204px,62.5cqw - 32px);--atas:34px;--titik:92px;
+  --pw:136px;--ph:34px;--pr:13px;
+  /* panel besar ditata pada ukuran app (468 x 204), lalu dikecilkan sebesar --s supaya tetap terbaca sebagai island kecil
+     di layar laptop. --ketuk = 32px di layar, untuk tombol yang harus tetap enak diketuk. */
+  --s:.7;--ketuk:calc(32px / var(--s));--panel-l:468px;--panel-t:204px;--atas:34px;--titik:calc(10px + 4 * var(--ketuk));
   position:absolute;z-index:1;left:50%;top:0;transform:translateX(-50%);width:var(--pw);height:var(--ph);max-width:calc(100% - 16px);
   border-radius:0 0 var(--pr) var(--pr);background:#0b0b0b;color:var(--putih);overflow:hidden;font-size:14px;line-height:1.2;
   transition:width .42s var(--gerak),height .42s var(--gerak),border-radius .42s var(--gerak)}
@@ -171,7 +174,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .pil[data-keadaan=volume]{--pw:290px}
 .pil[data-keadaan=mik]{--pw:286px;--ph:58px;--pr:17px}
 .pil[data-keadaan=timer]{--pw:164px}
-.pil.terbuka[data-keadaan]{--pw:var(--panel-l);--ph:var(--panel-t);--pr:26px;touch-action:pan-y}
+.pil.terbuka[data-keadaan]{--pw:calc(var(--panel-l) * var(--s));--ph:calc(var(--panel-t) * var(--s));--pr:calc(26px * var(--s));touch-action:pan-y}
 .pil .angka{font-variant-numeric:tabular-nums;font-stretch:75%;font-weight:600}
 .pil small{font-size:12px;font-weight:500;color:var(--samar)}
 .pil :is(b,small){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -179,7 +182,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 /* tombolnya: seluruh pil kecil; saat panel terbuka tinggal baris atas (klik lagi = tutup) */
 .pil-kepala{position:absolute;left:0;top:0;z-index:2;width:100%;height:100%;padding:0;border:0;border-radius:inherit;background:none}
 .pil-kepala:focus-visible{outline-offset:-3px}
-.terbuka .pil-kepala{width:calc(100% - var(--titik));height:var(--atas);border-radius:0}
+.terbuka .pil-kepala{width:calc(100% - var(--titik) * var(--s));height:calc(var(--atas) * var(--s));border-radius:0}
 .isi{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 16px;opacity:0;visibility:hidden;transition:opacity .09s,visibility 0s .09s;white-space:nowrap;text-align:left}
 .pil:not(.terbuka)[data-keadaan=jam] [data-isi=jam],.pil:not(.terbuka)[data-keadaan=musik] [data-isi=musik],.pil:not(.terbuka)[data-keadaan=earbud] [data-isi=earbud],.pil:not(.terbuka)[data-keadaan=volume] [data-isi=volume],.pil:not(.terbuka)[data-keadaan=mik] [data-isi=mik],.pil:not(.terbuka)[data-keadaan=timer] [data-isi=timer]{opacity:1;visibility:visible;transition:opacity .22s .07s,visibility 0s}
 
@@ -241,16 +244,19 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .pil[data-keadaan=timer] .tepi-jalur{visibility:visible}
 .pil[data-keadaan=timer] .tepi-isi{stroke:var(--kuning)}
 
-/* panel besar: ukurannya tetap selama pil membesar, jadi isinya hanya terpotong, tidak gepeng */
-.panel{position:absolute;left:50%;top:0;z-index:1;width:var(--panel-l);height:var(--panel-t);transform:translateX(-50%) scale(.94);transform-origin:50% 0;opacity:0;visibility:hidden;transition:opacity .09s,transform .09s,visibility 0s .09s;user-select:none;-webkit-user-select:none;font-size:13.5px}
-.terbuka .panel{opacity:1;visibility:visible;transform:translateX(-50%);transition:opacity .22s .07s,transform .3s .07s var(--gerak),visibility 0s}
-.panel{border-radius:0 0 26px 26px}
-.panel:focus-visible{outline-offset:-3px}
-.titik-halaman{position:absolute;top:0;right:10px;z-index:2;display:flex;align-items:center;height:var(--atas)}
-.titik-halaman button{display:grid;place-items:center;width:20px;height:28px;padding:0;border:0;background:none}
+/* panel besar: ditata pada ukuran app lalu diskalakan --s; ukurannya tetap selama pil membesar, jadi isinya hanya
+   terpotong, tidak gepeng */
+.panel{position:absolute;left:50%;top:0;z-index:1;width:var(--panel-l);height:var(--panel-t);border-radius:0 0 26px 26px;transform:translateX(-50%) scale(calc(var(--s) * .94));transform-origin:50% 0;opacity:0;visibility:hidden;transition:opacity .09s,transform .09s,visibility 0s .09s;user-select:none;-webkit-user-select:none;font-size:13.5px}
+.terbuka .panel{opacity:1;visibility:visible;transform:translateX(-50%) scale(var(--s));transition:opacity .22s .07s,transform .3s .07s var(--gerak),visibility 0s}
+.panel small{font-size:13px}
+.panel:focus-visible,.panel :focus-visible{outline-width:calc(2px / var(--s))}
+.panel:focus-visible{outline-offset:calc(-3px / var(--s))}
+/* titik halaman: titiknya kecil, bidang ketuknya 32 x 32 px di layar (mulai dari tepi atas, titik tetap di tengah baris atas) */
+.titik-halaman{position:absolute;top:0;right:10px;z-index:2;display:flex;align-items:flex-start;height:var(--atas)}
+.titik-halaman button{display:grid;justify-items:center;align-content:start;width:var(--ketuk);height:var(--ketuk);padding:calc(var(--atas) / 2 - 3.5px) 0 0;border:0;background:none}
 .titik-halaman button::before{content:"";width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.3);transition:background-color .15s}
 .titik-halaman [aria-current=true]::before{background:var(--putih)}
-.titik-halaman button:focus-visible{outline-offset:-3px}
+.titik-halaman button:focus-visible{outline-offset:calc(-3px / var(--s))}
 .judul-halaman{position:absolute;left:18px;top:3px;font-size:22px;line-height:28px;font-stretch:75%;font-weight:700}
 .halaman{position:absolute;inset:0;opacity:0;visibility:hidden;pointer-events:none;transform:translateX(var(--geser,0px));transition:opacity .09s,transform .3s var(--gerak),visibility 0s .3s}
 .halaman.aktif{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition:opacity .3s,transform .3s var(--gerak),visibility 0s}
@@ -277,12 +283,12 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .lagu-besar{grid-row:1/3;align-self:center;display:grid;justify-items:start;min-width:0;padding-bottom:4px}
 .sampul.besar{width:112px;height:112px;border-radius:5px}
 .lagu-besar b{max-width:100%;margin-top:9px;font-weight:700}
-.lagu-besar small{max-width:100%;margin-top:1px;font-size:12.5px}
+.lagu-besar small{max-width:100%;margin-top:1px}
 .lirik-besar{align-self:center;display:grid;gap:4px;min-width:0;padding-top:30px;font-family:"Mona Sans","Yu Gothic UI","Hiragino Sans","Noto Sans JP",sans-serif}
 .lirik-besar p{min-height:1.25em;font-size:14px;font-weight:600;line-height:1.25;opacity:.42;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lirik-besar .kini{display:grid;opacity:1}
 .lirik-besar .kini b{font-size:17px;line-height:1.25;white-space:normal}
-.lirik-besar .kini small{margin-top:1px;font-size:12.5px;color:rgba(255,255,255,.87);white-space:normal}
+.lirik-besar .kini small{margin-top:1px;color:rgba(255,255,255,.87);white-space:normal}
 :is(.lirik-besar,.baris-kecil).masuk{animation:masuk .4s var(--gerak)}
 @keyframes masuk{from{opacity:0;transform:translateY(6px)}}
 .tanpa-lirik{display:none}
@@ -290,11 +296,11 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .tanpa .tanpa-lirik{display:grid;justify-items:start;align-content:start;min-width:0;padding-top:44px}
 .tanpa-lirik b{max-width:100%;font-size:19px;line-height:23px}
 .tanpa-lirik small{max-width:100%;margin-top:3px;font-size:14px}
-.tanpa-lirik small+small{margin-top:5px;font-size:12px;color:var(--pudar)}
+.tanpa-lirik small+small{margin-top:5px;font-size:13px;color:var(--pudar)}
 .kendali-lagu{grid-column:2;display:flex;align-items:center;justify-content:flex-end;min-width:0}
 .kendali-lagu .ubur{margin-right:auto}
-.kendali-lagu button{display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:none}
-.kendali-lagu [data-lagu=putar]{width:40px;height:40px}
+.kendali-lagu button{display:grid;place-items:center;width:var(--ketuk);height:var(--ketuk);padding:0;border:0;border-radius:50%;background:none}
+.kendali-lagu [data-lagu=putar]{width:calc(36px / var(--s));height:calc(36px / var(--s))}
 .kendali-lagu svg{width:18px;height:18px;fill:currentColor}
 .kendali-lagu [data-lagu=putar] svg{width:24px;height:24px}
 .kendali-lagu button:active{background:rgba(255,255,255,.2)}
@@ -321,7 +327,8 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .atur-timer{display:grid;justify-items:start;gap:12px;min-width:0}
 .atur-timer small{font-size:13px}
 .atur-timer div{display:flex;flex-wrap:wrap;gap:6px}
-.chip{padding:9px 18px;border:0;border-radius:5px;background:rgba(255,255,255,.2);font-size:12px;font-weight:600;line-height:1.2}
+.chip{position:relative;padding:9px 18px;border:0;border-radius:5px;background:rgba(255,255,255,.2);font-size:13px;font-weight:600;line-height:1.2}
+.chip::after{content:"";position:absolute;left:0;right:0;top:50%;height:max(100%,var(--ketuk));transform:translateY(-50%)}
 .chip-kuning{background:var(--kuning);color:#0b0b0b}
 @media (hover:hover){
   .titik-halaman button:hover::before{background:rgba(255,255,255,.62)}
@@ -330,9 +337,11 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
   .chip:hover{opacity:.85}
 }
 
-/* layar laptop yang sempit (ponsel): panel lebih pendek, huruf lebih kecil */
+/* layar laptop yang sempit (ponsel): tata letak yang lebih rapat, dikecilkan lebih sedikit supaya huruf terkecil
+   tetap sekitar 9,5 px di layar */
 @container (max-width:439px){
-  .pil{--atas:30px;--titik:86px}
+  .pil{--s:.84;--panel-l:min(310px,80cqw / var(--s));--panel-t:156px;--atas:30px;--titik:calc(6px + 4 * var(--ketuk))}
+  .panel small{font-size:11.5px}
   .titik-halaman{right:6px}
   .judul-halaman{left:14px;font-size:18px;line-height:24px}
   [data-halaman=jam]{grid-template-columns:38% minmax(0,1fr);column-gap:8px;padding-right:14px}
@@ -341,7 +350,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
   .kanan{padding-top:38px}
   .kanan p{gap:9px}
   .kanan span b{font-size:12.5px}
-  .kanan span small{font-size:11px}
+  .kanan span small{font-size:11.5px}
   .cuaca-besar>.angka{font-size:30px;line-height:30px}
   .cuaca-besar svg{width:22px;height:22px}
   .pengingat{margin-top:7px;padding-top:7px}
@@ -349,28 +358,26 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
   [data-halaman=musik]{grid-template-columns:72px minmax(0,1fr);column-gap:12px;padding:0 6px 4px 14px}
   .sampul.besar{width:64px;height:64px}
   .lagu-besar b{display:-webkit-box;margin-top:6px;font-size:12px;white-space:normal;-webkit-box-orient:vertical;-webkit-line-clamp:2}
-  .lagu-besar small{font-size:11px}
+  .lagu-besar small{font-size:11.5px}
   .lirik-besar{gap:3px;padding-top:28px}
   .lirik-besar p{font-size:12px}
   .lirik-besar .kini b{font-size:14px}
-  .lirik-besar .kini small{font-size:11px}
+  .lirik-besar .kini small{font-size:11.5px}
   .tanpa .tanpa-lirik{padding-top:34px}
   .tanpa-lirik b{font-size:15px;line-height:19px}
   .tanpa-lirik small{font-size:12px}
-  .tanpa-lirik small+small{font-size:11px}
-  .kendali-lagu button{width:32px;height:32px}
-  .kendali-lagu [data-lagu=putar]{width:36px;height:36px}
+  .tanpa-lirik small+small{font-size:11.5px}
   .kendali-lagu svg{width:16px;height:16px}
   .kendali-lagu [data-lagu=putar] svg{width:21px;height:21px}
   .perangkat{left:14px;right:14px;top:34px}
   .perangkat li{gap:11px;padding:7px 0}
   .perangkat svg{width:22px;height:22px}
   .perangkat b{font-size:13px}
-  .perangkat small{font-size:11px}
+  .perangkat small{font-size:11.5px}
   [data-halaman=timer]{gap:16px;padding:var(--atas) 12px 0 16px}
   .cincin-besar{width:86px;height:86px}
   .cincin-besar .angka{font-size:27px}
-  .chip{padding:8px 13px}
+  .chip{padding:8px 13px;font-size:12px}
 }
 @container (max-width:300px){
   .lirik-besar p:not(.kini){display:none}
