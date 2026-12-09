@@ -39,6 +39,16 @@ a.tbl:hover{color:#14181a}
 .kendali{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
 .kecil{font-size:14.5px;color:var(--redup)}
 
+/* pilihan bahasa di ujung baris navigasi (js/bahasa.js); tanpa JavaScript halamannya Inggris saja */
+html[data-bahasa=tunggu] body{opacity:0}
+html:not([data-bahasa]) .bahasa{display:none}
+.bahasa{display:flex;align-items:center;margin-inline:-6px}
+.bahasa::before{content:"";order:1;width:1px;height:.9em;background:currentColor;opacity:.45}
+.bahasa button{min-width:34px;padding:6px 4px;border:0;background:none;opacity:.62}
+.bahasa button+button{order:2}
+.bahasa [aria-pressed=true]{opacity:1;font-weight:640;cursor:default}
+.bahasa button:hover{opacity:1;text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}
+
 main,.kontak{max-width:1200px;margin:0 auto;padding-inline:var(--tepi)}
 .kepala{padding-bottom:22px}
 .kepala h2,.kontak h2{font-size:clamp(28px,2.7vw,36px)}
@@ -477,6 +487,14 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
   .jejak li>i{height:42px}
   .batang-jejak{top:8px;height:24px}
   .jejak small{top:10px;font-size:13px}
+}
+@media (max-width:420px){
+  /* tautan dan pilihan bahasa dibagi rata selebar layar, supaya bahasa Indonesia yang lebih panjang tetap muat */
+  .pembuka nav{right:var(--tepi);justify-content:space-between;gap:8px}
+}
+@media (max-width:374px){
+  .pembuka nav{font-size:14.5px}
+  .bahasa button{min-width:30px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

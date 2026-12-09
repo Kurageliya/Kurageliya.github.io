@@ -16,8 +16,9 @@ Muhtarur Rijal's profile website. Plain HTML, CSS, and JavaScript — no build s
 | `js/pita.js` | the excise-stamp conveyor belt |
 | `js/jejak.js` | the timeline rendered as a trace |
 | `js/utama.js` | the Kurage pill |
+| `js/bahasa.js` | EN/ID switch: the Indonesian text sits next to the English in `data-id` (content) and `data-id-<attribute>` attributes; text written by scripts uses `bahasa.t('English', 'Indonesia')` |
 
-The Kurage installer lives in GitHub Releases. For a new version, upload it as `Kurage-Setup.exe` in a new release, then update the version, size and SHA-256 in `kurage/index.html`.
+The Kurage installer lives in GitHub Releases. For a new version, upload it as `Kurage-Setup.exe` in a new release, then update the version, size and SHA-256 in `kurage/index.html` (the version and size appear twice: in the English text and in its `data-id`).
 
 `img/topeng.png`: red = sky, green = the person. If the photo is replaced, the mask and the light positions have to be rebuilt too.
 

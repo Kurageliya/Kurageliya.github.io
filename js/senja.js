@@ -135,7 +135,7 @@
   }
   for (let i = 0; i < N; i++) for (const j of tetangga[i]) if (!tetangga[j].includes(i)) tetangga[j].push(i);
   const kurir = [];
-  let tunggu = 0, siar = null;
+  let tunggu = 0, siar = null, pesan = null;
   const mobil = [0.1, 0.52, 0.83].map((s, i) => ({ s, v: (i % 2 ? -1 : 1) * (0.045 + i * 0.012) }));
 
   function kirim(dari) {
@@ -180,13 +180,21 @@
       siar.t += dt;
       const sampai = siar.t / 0.062;
       while (siar.di < siar.urut.length && siar.urut[siar.di][0] <= sampai) sinar[siar.urut[siar.di++][1]] = 1.9;
-      const lompat = Math.min(siar.n, Math.floor(sampai) + 1);
-      kabar.textContent = `Your message reached ${siar.di} ${siar.di === 1 ? 'house' : 'houses'}, ${lompat} ${lompat === 1 ? 'hop' : 'hops'}.`;
+      pesan = { di: siar.di, lompat: Math.min(siar.n, Math.floor(sampai) + 1) };
+      tulisPesan();
       if (siar.di >= siar.urut.length) siar = null;
     }
     for (let i = 0; i < N; i++) sinar[i] *= Math.exp(-dt * 2.4);
     for (const m of mobil) m.s = (m.s + m.v * dt + 1) % 1;
   }
+
+  function tulisPesan() {
+    const { di, lompat } = pesan;
+    kabar.textContent = bahasa.t(`Your message reached ${di} ${di === 1 ? 'house' : 'houses'}, ${lompat} ${lompat === 1 ? 'hop' : 'hops'}.`,
+      `Pesannya sampai ke ${di} rumah dalam ${lompat} lompatan.`);
+  }
+  // ganti bahasa: kalimat petunjuknya sudah diganti js/bahasa.js, pesan yang sudah tampil ditulis ulang
+  bahasa.ikut(() => { if (pesan) tulisPesan(); });
 
   function susunTitik() {
     const skala = letak[2] / FW;

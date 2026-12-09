@@ -18,15 +18,17 @@
   const cerita = wadah.querySelector('[data-cerita]');
   const tblRamai = wadah.querySelector('[data-ramai]');
   const tenang = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const T = bahasa.t;
 
   const TINTA = '#101516', KERTAS = '#f3ede0', KULIT = '#fdecd2', GARIS = '#43081f';
-  const MAKANAN = ['Burger', 'Fried rice', 'Noodles', 'Satay', 'Steak'];
-  const MINUMAN = ['Iced tea', 'Coffee', 'Juice', 'Latte', 'Cola'];
-  // [kunci, nama, warna, detik per kertas, detik saat mengejar]
+  // menunya di-Indonesiakan, bukan diterjemahkan kata per kata: "Nasi goreng" tidak muat di kertasnya
+  const MAKANAN = ['Burger', 'Fried rice', 'Noodles', 'Satay', 'Steak'], MAKANAN_ID = ['Burger', 'Bakso', 'Mie', 'Sate', 'Steak'];
+  const MINUMAN = ['Iced tea', 'Coffee', 'Juice', 'Latte', 'Cola'], MINUMAN_ID = ['Es teh', 'Kopi', 'Jus', 'Latte', 'Cola'];
+  // [kunci, nama, warna, detik per kertas, detik saat mengejar]; indo: nama dan isinya dalam bahasa Indonesia
   const ORANG = [
-    { kunci: 'koki', nama: 'cook', Nama: 'Cook', isi: 'food', warna: '#e07a43', tua: '#a9532a', lama: 1.45, kejar: 0.55 },
-    { kunci: 'barista', nama: 'barista', Nama: 'Barista', isi: 'a drink', warna: '#5fa8cc', tua: '#3b7694', lama: 1.0, kejar: 0.5 },
-    { kunci: 'kasir', nama: 'cashier', Nama: 'Cashier', isi: 'a bill', warna: '#63b384', tua: '#3d7f5a', lama: 0.7, kejar: 0.4 },
+    { kunci: 'koki', nama: 'cook', Nama: 'Cook', isi: 'food', indo: { nama: 'koki', Nama: 'Koki', isi: 'makanan' }, warna: '#e07a43', tua: '#a9532a', lama: 1.45, kejar: 0.55 },
+    { kunci: 'barista', nama: 'barista', Nama: 'Barista', isi: 'a drink', indo: { nama: 'barista', Nama: 'Barista', isi: 'minuman' }, warna: '#5fa8cc', tua: '#3b7694', lama: 1.0, kejar: 0.5 },
+    { kunci: 'kasir', nama: 'cashier', Nama: 'Cashier', isi: 'a bill', indo: { nama: 'kasir', Nama: 'Kasir', isi: 'bon' }, warna: '#63b384', tua: '#3d7f5a', lama: 0.7, kejar: 0.4 },
   ].map((o, i) => ({ ...o, i, ada: true, hadir: 1, vh: 0, sekarang: null, t: 0, mengejar: false, kerja: 0, tanda: 0, lihat: 0, sajian: [], tombol: wadah.querySelector(`[data-orang="${o.kunci}"]`) }));
 
   let W = 0, H = 0, S = 1, dpr = 1, REL = 0, MEJA = 0, TINGGI = 0, TW = 0, TT = 0, latar = null;
@@ -35,7 +37,8 @@
   let raf = 0, lalu = 0, tampak = false;
 
   /* ---------- kertas ---------- */
-  const menu = (id) => ({ id, makan: MAKANAN[(id * 7) % 5], minum: MINUMAN[(id * 3 + (id >> 2)) % 5] });
+  // makan dan minum disimpan sebagai nomor menu, supaya namanya ikut bahasa yang sedang dipakai
+  const menu = (id) => ({ id, makan: (id * 7) % 5, minum: (id * 3 + (id >> 2)) % 5 });
   function pasang(langsung) {
     const k = { ...menu(++nomor), kotak: [0, 0, 0], x: 0, vx: 0, a: 0, va: 0, muncul: langsung ? 1 : 0 };
     kertas.push(k);
@@ -165,9 +168,9 @@
   function rel() {
     // nama Kafka-nya ditulis langsung di bendanya
     c.font = kecil(); c.fillStyle = '#a7aca5'; c.textBaseline = 'alphabetic';
-    c.textAlign = 'left'; c.fillText('Rail = topic', 14 * S, REL - 17 * S);
-    c.textAlign = 'right'; c.fillText('Waiter = producer', W - 14 * S, REL - 17 * S);
-    c.textAlign = 'center'; c.fillText('Ticket = message', W * 0.475, REL - 17 * S);
+    c.textAlign = 'left'; c.fillText(T('Rail = topic', 'Rel = topic'), 14 * S, REL - 17 * S);
+    c.textAlign = 'right'; c.fillText(T('Waiter = producer', 'Pelayan = producer'), W - 14 * S, REL - 17 * S);
+    c.textAlign = 'center'; c.fillText(T('Ticket = message', 'Tiket = message'), W * 0.475, REL - 17 * S);
     c.textAlign = 'left';
     c.fillStyle = '#5f6a69';
     c.fillRect(0, REL - 9 * S, W, 12 * S);
@@ -188,7 +191,7 @@
     if (lebih) label();
   }
   function label() {
-    const t = `+${lebih} more`, x = ujung() - 4 * S, y = REL + TT - 3 * S, h = Math.max(20, 23 * S);
+    const t = T(`+${lebih} more`, `+${lebih} lagi`), x = ujung() - 4 * S, y = REL + TT - 3 * S, h = Math.max(20, 23 * S);
     c.font = `640 ${Math.max(12.5, 14 * S)}px "Mona Sans", sans-serif`;
     const w = c.measureText(t).width + 16;
     kotakBulat(x, y, w, h, 3); isi('#f2ab4e');
@@ -221,7 +224,7 @@
     c.font = `700 ${17 * S}px "Mona Sans", sans-serif`;
     c.fillText(k.id, 8 * S, 25 * S);
     c.font = `500 ${12.5 * S}px "Mona Sans", sans-serif`;
-    const teks = [k.makan, k.minum, 'Bill'];
+    const teks = [T(MAKANAN, MAKANAN_ID)[k.makan], T(MINUMAN, MINUMAN_ID)[k.minum], T('Bill', 'Bon')];
     ORANG.forEach((o, i) => {
       const s = 20 * S, x = 8 * S, y = (34 + i * 26) * S, n = k.kotak[i];
       kotakBulat(x, y, s, s, 3 * S);
@@ -302,7 +305,7 @@
       c.beginPath(); c.rect(0, 0, W, MEJA); c.clip();
       c.beginPath(); c.moveTo(x - w / 2, y + h); c.lineTo(x - w / 2 + 6 * S, y); c.lineTo(x + w / 2 - 6 * S, y); c.lineTo(x + w / 2, y + h); c.closePath(); isi(KERTAS);
       c.fillStyle = TINTA; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `600 ${15 * S}px "Mona Sans", sans-serif`;
-      c.fillText('on a break', x, y + h / 2 + 1);
+      c.fillText(T('on a break', 'istirahat'), x, y + h / 2 + 1);
       c.restore();
     }
   }
@@ -315,13 +318,13 @@
       const x = xOrang(o), t2 = H - MEJA - 12 * S, y = MEJA + 12 * S + t2 * 0.36;
       if (o.i) { c.fillStyle = '#161c1d'; c.fillRect(W * o.i / 3 - 1.5, MEJA + 12 * S, 3, H); }
       c.font = `640 ${Math.max(15, 18 * S)}px "Mona Sans", sans-serif`;
-      const t = o.Nama, s = Math.max(13, 18 * S), lebar = s + 10 + c.measureText(t).width;
+      const t = T(o.Nama, o.indo.Nama), s = Math.max(13, 18 * S), lebar = s + 10 + c.measureText(t).width;
       kotakBulat(x - lebar / 2, y - s / 2, s, s, 3); isi(o.ada ? o.warna : '#4c5658');
       c.fillStyle = o.ada ? '#ebe7dd' : '#8d9794';
       c.fillText(t, x - lebar / 2 + s + 10, y + 1);
       const n = belum(o), tertinggal = n > 1 && (!o.ada || o.mengejar || n > 3);
       c.font = kecil(); c.textAlign = 'center'; c.fillStyle = tertinggal ? '#f2ab4e' : '#a7aca5';
-      c.fillText(tertinggal ? `lag: ${n} tickets` : 'consumer group', x, y + t2 * 0.4);
+      c.fillText(tertinggal ? T(`lag: ${n} tickets`, `lag: ${n} tiket`) : 'consumer group', x, y + t2 * 0.4);
       c.textAlign = 'left';
     }
   }
@@ -345,16 +348,19 @@
   function tulis() {
     const pergi = ORANG.filter((o) => !o.ada);
     const kejar = ORANG.find((o) => o.ada && o.mengejar && belum(o) > 1);
-    let t = 'One ticket on the rail, three people working from it.';
+    let t = T('One ticket on the rail, three people working from it.', 'Satu tiket di rel, dikerjakan tiga orang.');
     if (pergi.length === 1) {
-      const n = belum(pergi[0]);
-      t = n < 2 ? `The ${pergi[0].nama} is out. New tickets still go up on the rail.` : `The ${pergi[0].nama} is out. ${n} orders are still missing ${pergi[0].isi}, but the other two carry on.`;
-    } else if (pergi.length > 2) t = 'All three are out. The waiter still clips up every new ticket.';
-    else if (pergi.length > 1) t = `The ${pergi.map((o) => o.nama).join(' and the ')} are out. Their tickets wait on the rail, and new ones keep coming.`;
-    else if (antre > 0) t = 'Orders pile up. The waiter still does not wait for anyone.';
-    else if (kejar) t = `The ${kejar.nama} is back, starting from the first ticket without ${kejar.isi}.`;
+      const n = belum(pergi[0]), id = pergi[0].indo;
+      t = n < 2 ? T(`The ${pergi[0].nama} is out. New tickets still go up on the rail.`, `${id.Nama} sedang istirahat. Tiket baru tetap naik ke rel.`)
+        : T(`The ${pergi[0].nama} is out. ${n} orders are still missing ${pergi[0].isi}, but the other two carry on.`, `${id.Nama} sedang istirahat. ${n} pesanan masih belum dapat ${id.isi}, tapi dua lainnya tetap jalan.`);
+    } else if (pergi.length > 2) t = T('All three are out. The waiter still clips up every new ticket.', 'Ketiganya sedang istirahat. Pelayan tetap menjepit setiap tiket baru.');
+    else if (pergi.length > 1) {
+      t = T(`The ${pergi.map((o) => o.nama).join(' and the ')} are out. Their tickets wait on the rail, and new ones keep coming.`,
+        `${pergi.map((o, i) => (i ? o.indo.nama : o.indo.Nama)).join(' dan ')} sedang istirahat. Tiket mereka menunggu di rel, dan tiket baru terus berdatangan.`);
+    } else if (antre > 0) t = T('Orders pile up. The waiter still does not wait for anyone.', 'Pesanan menumpuk. Pelayan tetap tidak menunggu siapa pun.');
+    else if (kejar) t = T(`The ${kejar.nama} is back, starting from the first ticket without ${kejar.isi}.`, `${kejar.indo.Nama} sudah kembali, mulai dari tiket pertama yang belum dapat ${kejar.indo.isi}.`);
     if (t !== lama) { lama = t; cerita.textContent = t; }
-    for (const o of ORANG) o.tombol.textContent = o.ada ? 'Send on a break' : 'Call back';
+    for (const o of ORANG) o.tombol.textContent = o.ada ? T('Send on a break', 'Suruh istirahat') : T('Call back', 'Panggil kembali');
   }
   function ganti(o) {
     o.ada = !o.ada;
@@ -417,6 +423,7 @@
   lukis();
   new ResizeObserver(() => { if (kanvas.clientWidth !== W) susun(); }).observe(kanvas);
   if (document.fonts) document.fonts.ready.then(lukis);
+  bahasa.ikut(() => { tulis(); lukis(); });
 
   function langkah(t) {
     raf = 0;

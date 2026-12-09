@@ -3,8 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* bahasa dipilih sebelum halaman tergambar; teksnya dipasang js/bahasa.js */
+(function (h) {
+  var b;
+  try { b = localStorage.getItem('bahasa'); } catch (e) {}
+  if (b !== 'en' && b !== 'id') b = /^id\b/i.test(navigator.language || '') ? 'id' : 'en';
+  h.lang = b;
+  h.setAttribute('data-bahasa', b === 'id' ? 'tunggu' : 'siap');
+  if (b === 'id') setTimeout(function () { h.setAttribute('data-bahasa', 'siap'); }, 3000);
+})(document.documentElement);
+</script>
 <title>Muhtarur Rijal, back end developer</title>
-<meta name="description" content="Back end developer working mostly in Java and Spring Boot, on the APIs, queues and databases that keep an app running.">
+<meta name="description" content="Back end developer working mostly in Java and Spring Boot, on the APIs, queues and databases that keep an app running." data-id-content="Back end developer yang kebanyakan bekerja dengan Java dan Spring Boot, mengurus API, antrean pesan, dan database yang menjaga aplikasi tetap berjalan.">
 <meta name="theme-color" content="#0e1112">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="Muhtarur Rijal, back end developer">
@@ -14,35 +25,36 @@
 <meta property="og:image" content="https://kurageliya.github.io/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Muhtarur Rijal, back end developer, standing on a balcony at sunset">
+<meta property="og:image:alt" content="Muhtarur Rijal, back end developer, standing on a balcony at sunset" data-id-content="Muhtarur Rijal, back end developer, berdiri di balkon saat senja">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/ikon.svg" type="image/svg+xml">
 <link rel="preload" href="font/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="gaya.css?v=17">
+<link rel="stylesheet" href="gaya.css?v=18">
 </head>
 <body>
 
 <!-- =============== PEMBUKA =============== -->
 <header class="pembuka">
   <img class="cadangan" src="img/senja.jpg" alt="" width="888" height="1280">
-  <canvas class="langit" role="img" aria-label="Muhtarur Rijal on a balcony facing the valley, from dusk until the village lights come on" data-foto="img/senja.jpg" data-topeng="img/topeng.png"></canvas>
+  <canvas class="langit" role="img" aria-label="Muhtarur Rijal on a balcony facing the valley, from dusk until the village lights come on" data-id-aria-label="Muhtarur Rijal di balkon menghadap lembah, dari senja sampai lampu-lampu desa menyala" data-foto="img/senja.jpg" data-topeng="img/topeng.png"></canvas>
 
-  <nav aria-label="Page sections">
-    <a href="#keahlian">Skills</a>
-    <a href="#kerjaan">Work</a>
-    <a href="#riwayat">Timeline</a>
-    <a href="#kontak">Contact</a>
+  <nav aria-label="Page sections" data-id-aria-label="Bagian halaman">
+    <a href="#keahlian" data-id="Keahlian">Skills</a>
+    <a href="#kerjaan" data-id="Proyek">Work</a>
+    <a href="#riwayat" data-id="Riwayat">Timeline</a>
+    <a href="#kontak" data-id="Kontak">Contact</a>
+    <span class="bahasa" role="group" aria-label="Language" data-id-aria-label="Bahasa"><button type="button" value="en" lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" value="id" lang="id" aria-label="Bahasa Indonesia" aria-pressed="false">ID</button></span>
   </nav>
 
   <div class="kata">
     <h1>Muhtarur Rijal</h1>
-    <p>Back end developer. I work mostly in Java and Spring Boot, on the APIs, queues and databases that keep an app running.</p>
-    <p class="moto">Nothing lost, just queued until it's handled.</p>
+    <p data-id="Back end developer. Saya kebanyakan bekerja dengan Java dan Spring Boot, mengurus API, antrean pesan, dan database yang menjaga aplikasi tetap berjalan.">Back end developer. I work mostly in Java and Spring Boot, on the APIs, queues and databases that keep an app running.</p>
+    <p class="moto" data-id-lang="en">Nothing lost, just queued until it's handled.</p>
   </div>
 
   <div class="waktu">
-    <label><span class="senyap">Drag time from dusk to night</span><output data-jam-hero>17:35</output><input type="range" data-waktu min="0" max="1" step="0.005" value="0"></label>
-    <p data-kabar-hero aria-live="polite">Drag the slider, or click the village.</p>
+    <label><span class="senyap" data-id="Geser waktu dari senja ke malam">Drag time from dusk to night</span><output data-jam-hero>17:35</output><input type="range" data-waktu min="0" max="1" step="0.005" value="0"></label>
+    <p data-kabar-hero aria-live="polite" data-id="Geser waktunya, atau klik desanya.">Drag the slider, or click the village.</p>
   </div>
 </header>
 
@@ -50,17 +62,17 @@
 
   <!-- =============== KEAHLIAN =============== -->
   <section class="keahlian" id="keahlian">
-    <div class="kepala"><h2>Skills</h2></div>
+    <div class="kepala"><h2 data-id="Keahlian">Skills</h2></div>
     <ul class="logo utama">
-      <li><img src="img/logo/java.svg" alt="" width="64" height="64"><b>Java</b><small>main language</small></li>
-      <li><img src="img/logo/spring.svg" alt="" width="64" height="64"><b>Spring Boot</b><small>building services</small></li>
-      <li><img src="img/logo/rest.svg" alt="" width="64" height="64"><b>REST API</b><small>data gateway</small></li>
-      <li><img src="img/logo/mybatis.svg" alt="" width="64" height="64"><b>MyBatis</b><small>Java to SQL</small></li>
-      <li><img src="img/logo/kafka.svg" alt="" width="64" height="64"><b>Kafka</b><small>message queue</small></li>
+      <li><img src="img/logo/java.svg" alt="" width="64" height="64"><b>Java</b><small data-id="bahasa utama">main language</small></li>
+      <li><img src="img/logo/spring.svg" alt="" width="64" height="64"><b>Spring Boot</b><small data-id="membangun layanan">building services</small></li>
+      <li><img src="img/logo/rest.svg" alt="" width="64" height="64"><b>REST API</b><small data-id="gerbang data">data gateway</small></li>
+      <li><img src="img/logo/mybatis.svg" alt="" width="64" height="64"><b>MyBatis</b><small data-id="Java ke SQL">Java to SQL</small></li>
+      <li><img src="img/logo/kafka.svg" alt="" width="64" height="64"><b>Kafka</b><small data-id="antrean pesan">message queue</small></li>
       <li><img src="img/logo/postgresql.svg" alt="" width="64" height="64"><b>PostgreSQL</b><small>database</small></li>
-      <li><img src="img/logo/git.svg" alt="" width="64" height="64"><b>Git</b><small>code history</small></li>
+      <li><img src="img/logo/git.svg" alt="" width="64" height="64"><b>Git</b><small data-id="riwayat kode">code history</small></li>
     </ul>
-    <h3>Also used</h3>
+    <h3 data-id="Juga pernah dipakai">Also used</h3>
     <ul class="logo pernah">
       <li><img src="img/logo/nodejs.svg" alt="" width="34" height="34"><b>Node.js</b></li>
       <li><img src="img/logo/express.svg" alt="" width="34" height="34"><b>Express</b></li>
@@ -72,20 +84,20 @@
 
   <!-- =============== KERJAAN =============== -->
   <section class="kerjaan" id="kerjaan">
-    <div class="kepala"><h2>Work</h2></div>
+    <div class="kepala"><h2 data-id="Proyek">Work</h2></div>
 
     <article class="ceisa">
       <div class="teks">
         <h3>CEISA 4.0</h3>
-        <p>Bea Cukai's customs and excise system. I work for PT Nirantara Data Teknologi and have been placed there as a vendor since August 2025. Most of what I do is back end bug fixing, mostly on the excise side.</p>
+        <p data-id="Sistem kepabeanan dan cukai milik Bea Cukai. Saya bekerja di PT Nirantara Data Teknologi dan ditempatkan di sana sebagai vendor sejak Agustus 2025. Sebagian besar pekerjaan saya memperbaiki bug di back end, terutama di sisi cukai.">Bea Cukai's customs and excise system. I work for PT Nirantara Data Teknologi and have been placed there as a vendor since August 2025. Most of what I do is back end bug fixing, mostly on the excise side.</p>
         <p class="pakai">Java, Spring Boot</p>
       </div>
       <figure class="jalur">
-        <div class="lintasan"><canvas role="img" aria-label="A conveyor belt applying excise stamps to packages, six per order. When an order has fewer stamps than packages, the roll runs out and the belt stops."></canvas></div>
+        <div class="lintasan"><canvas role="img" aria-label="A conveyor belt applying excise stamps to packages, six per order. When an order has fewer stamps than packages, the roll runs out and the belt stops." data-id-aria-label="Ban berjalan yang menempelkan pita cukai ke kemasan, enam per pesanan. Kalau pita dalam satu pesanan lebih sedikit dari kemasannya, gulungannya habis dan ban berhenti."></canvas></div>
         <figcaption class="kendali">
           <button type="button" class="tbl" data-bug>Miscount the order</button>
           <span class="kabar" data-kabar></span>
-          <span class="kecil">Just an illustration, not the actual CEISA UI.</span>
+          <span class="kecil" data-id="Hanya ilustrasi, bukan tampilan CEISA yang sebenarnya.">Just an illustration, not the actual CEISA UI.</span>
         </figcaption>
       </figure>
     </article>
@@ -95,46 +107,46 @@
         <div class="laptop">
           <div class="layar">
             <div class="pil" data-keadaan="jam">
-              <button type="button" class="pil-kepala" aria-expanded="false" aria-controls="panel-kurage" aria-label="Kurage island">
+              <button type="button" class="pil-kepala" aria-expanded="false" aria-controls="panel-kurage" aria-label="Kurage island" data-id-aria-label="Island Kurage">
                 <span class="isi" data-isi="jam" aria-hidden="true"><span class="ubur diam"><i></i><i></i><i></i><i></i><i></i><svg viewBox="0 0 25 14"><path d="M0 9.8V7.2A7.2 7.2 0 0 1 7.2 0h10.6A7.2 7.2 0 0 1 25 7.2v2.6q0 2-1.8 2-2.7 1.8-5.4 0-2.6 1.8-5.3 0-2.7 1.8-5.3 0-2.6 1.8-5.4 0Q0 11.8 0 9.8Z"/><ellipse cx="9.35" cy="6.3" rx="1.15" ry="1.6"/><ellipse cx="15.75" cy="6.3" rx="1.15" ry="1.6"/></svg></span><b class="angka" data-jam>09:41</b><span class="cuaca"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="4.6" fill="#ffc766"/><path d="M8 20a4.2 4.2 0 0 1-.3-8.4 5.6 5.6 0 0 1 10.7 1.2A3.7 3.7 0 0 1 18 20Z" fill="#e8eef2"/></svg><b class="angka">29°</b></span></span>
-                <span class="isi" data-isi="musik" aria-hidden="true"><span class="sampul"></span><span class="lagu-kecil"><span class="baris-kecil" data-baris-kecil></span><span class="judul-kecil"><b data-judul>Kurage no Akari</b><small>Demo song</small></span></span><span class="ubur diam" data-ikut-lagu><i></i><i></i><i></i><i></i><i></i><svg viewBox="0 0 25 14"><path d="M0 9.8V7.2A7.2 7.2 0 0 1 7.2 0h10.6A7.2 7.2 0 0 1 25 7.2v2.6q0 2-1.8 2-2.7 1.8-5.4 0-2.6 1.8-5.3 0-2.7 1.8-5.3 0-2.6 1.8-5.4 0Q0 11.8 0 9.8Z"/><ellipse cx="9.35" cy="6.3" rx="1.15" ry="1.6"/><ellipse cx="15.75" cy="6.3" rx="1.15" ry="1.6"/></svg></span></span>
-                <span class="isi" data-isi="earbud" aria-hidden="true"><svg class="ikon-notif" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6m0 1a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3ZM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3Z"/></svg><span class="dua-baris"><b>Earbuds</b><small>Connected</small></span><b class="angka persen">80%</b></span>
+                <span class="isi" data-isi="musik" aria-hidden="true"><span class="sampul"></span><span class="lagu-kecil"><span class="baris-kecil" data-baris-kecil></span><span class="judul-kecil"><b data-judul>Kurage no Akari</b><small data-id="Lagu contoh">Demo song</small></span></span><span class="ubur diam" data-ikut-lagu><i></i><i></i><i></i><i></i><i></i><svg viewBox="0 0 25 14"><path d="M0 9.8V7.2A7.2 7.2 0 0 1 7.2 0h10.6A7.2 7.2 0 0 1 25 7.2v2.6q0 2-1.8 2-2.7 1.8-5.4 0-2.6 1.8-5.3 0-2.7 1.8-5.3 0-2.6 1.8-5.4 0Q0 11.8 0 9.8Z"/><ellipse cx="9.35" cy="6.3" rx="1.15" ry="1.6"/><ellipse cx="15.75" cy="6.3" rx="1.15" ry="1.6"/></svg></span></span>
+                <span class="isi" data-isi="earbud" aria-hidden="true"><svg class="ikon-notif" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6m0 1a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3ZM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3Z"/></svg><span class="dua-baris"><b>Earbuds</b><small data-id="Tersambung">Connected</small></span><b class="angka persen">80%</b></span>
                 <span class="isi" data-isi="volume" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4ZM15.54 8.46a5 5 0 0 1 0 7.08m3.53-10.61a10 10 0 0 1 0 14.14"/></svg><span class="batang"><i></i></span><b class="angka" data-vol>62</b></span>
-                <span class="isi" data-isi="mik" aria-hidden="true"><svg class="ikon-notif putih" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Zm7 8v2a7 7 0 0 1-14 0v-2m7 9v3"/></svg><span class="dua-baris"><b>Microphone in use</b><small>Sound Recorder is using it</small></span><span class="titik"></span></span>
+                <span class="isi" data-isi="mik" aria-hidden="true"><svg class="ikon-notif putih" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Zm7 8v2a7 7 0 0 1-14 0v-2m7 9v3"/></svg><span class="dua-baris"><b data-id="Mikrofon dipakai">Microphone in use</b><small data-id="Perekam Suara memakai mic">Sound Recorder is using it</small></span><span class="titik"></span></span>
                 <span class="isi" data-isi="timer" aria-hidden="true"><b class="angka" data-timer>5:00</b><small data-timer-kata>left</small></span>
               </button>
               <svg class="tepi" aria-hidden="true"><path class="tepi-jalur"/><path class="tepi-isi" pathLength="100"/></svg>
-              <div class="panel" id="panel-kurage" role="group" aria-label="Kurage panel" tabindex="-1">
+              <div class="panel" id="panel-kurage" role="group" aria-label="Kurage panel" data-id-aria-label="Panel Kurage" tabindex="-1">
                 <span class="judul-halaman" data-judul-halaman aria-hidden="true"></span>
-                <div class="titik-halaman" role="group" aria-label="Panel pages">
-                  <button type="button" data-ke="jam" aria-label="Clock and weather"></button>
-                  <button type="button" data-ke="musik" aria-label="Music"></button>
+                <div class="titik-halaman" role="group" aria-label="Panel pages" data-id-aria-label="Halaman panel">
+                  <button type="button" data-ke="jam" aria-label="Clock and weather" data-id-aria-label="Jam dan cuaca"></button>
+                  <button type="button" data-ke="musik" aria-label="Music" data-id-aria-label="Musik"></button>
                   <button type="button" data-ke="bluetooth" aria-label="Bluetooth"></button>
                   <button type="button" data-ke="timer" aria-label="Timer"></button>
                 </div>
-                <section class="halaman" data-halaman="jam" aria-label="Clock and weather">
+                <section class="halaman" data-halaman="jam" aria-label="Clock and weather" data-id-aria-label="Jam dan cuaca">
                   <p class="jam-besar"><b class="angka jam-j" data-jam-j>09</b><b class="angka" data-jam-m>41</b><small data-tanggal></small></p>
                   <div class="kanan">
-                    <p class="cuaca-besar"><b class="angka">29°</b><span><b>Partly cloudy</b><small>Rain after 4 pm</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="4.6" fill="#ffc766"/><path d="M8 20a4.2 4.2 0 0 1-.3-8.4 5.6 5.6 0 0 1 10.7 1.2A3.7 3.7 0 0 1 18 20Z" fill="#e8eef2"/></svg></p>
-                    <p class="pengingat"><b class="angka">07:30</b><span><b>Water the plants</b><small>Tomorrow</small></span></p>
+                    <p class="cuaca-besar"><b class="angka">29°</b><span><b data-id="Cerah berawan">Partly cloudy</b><small data-id="Hujan nanti sore">Rain after 4 pm</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="4.6" fill="#ffc766"/><path d="M8 20a4.2 4.2 0 0 1-.3-8.4 5.6 5.6 0 0 1 10.7 1.2A3.7 3.7 0 0 1 18 20Z" fill="#e8eef2"/></svg></p>
+                    <p class="pengingat"><b class="angka">07:30</b><span><b data-id="Siram tanaman">Water the plants</b><small data-id="Besok">Tomorrow</small></span></p>
                   </div>
                 </section>
-                <section class="halaman" data-halaman="musik" aria-label="Music">
-                  <p class="lagu-besar"><span class="sampul besar"></span><b data-judul>Kurage no Akari</b><small>Demo song</small></p>
+                <section class="halaman" data-halaman="musik" aria-label="Music" data-id-aria-label="Musik">
+                  <p class="lagu-besar"><span class="sampul besar"></span><b data-judul>Kurage no Akari</b><small data-id="Lagu contoh">Demo song</small></p>
                   <div class="lirik-besar" lang="ja"><p data-lirik-lalu></p><p class="kini"><b data-lirik></b><small lang="ja-Latn" data-romaji></small></p><p data-lirik-nanti></p></div>
-                  <p class="tanpa-lirik"><b data-judul>Kurage no Akari</b><small>Demo song</small><small data-waktu-lagu>0:00 / 3:24</small></p>
+                  <p class="tanpa-lirik"><b data-judul>Kurage no Akari</b><small data-id="Lagu contoh">Demo song</small><small data-waktu-lagu>0:00 / 3:24</small></p>
                   <div class="kendali-lagu">
                     <span class="ubur diam" data-ikut-lagu aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><svg viewBox="0 0 25 14"><path d="M0 9.8V7.2A7.2 7.2 0 0 1 7.2 0h10.6A7.2 7.2 0 0 1 25 7.2v2.6q0 2-1.8 2-2.7 1.8-5.4 0-2.6 1.8-5.3 0-2.7 1.8-5.3 0-2.6 1.8-5.4 0Q0 11.8 0 9.8Z"/><ellipse cx="9.35" cy="6.3" rx="1.15" ry="1.6"/><ellipse cx="15.75" cy="6.3" rx="1.15" ry="1.6"/></svg></span>
-                    <button type="button" data-lagu="mundur" aria-label="Previous song"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6.5v11c0 .8-.9 1.3-1.6.8l-7.6-5.5a1 1 0 0 1 0-1.6l7.6-5.5c.7-.5 1.6 0 1.6.8ZM5 6a1 1 0 0 1 2 0v12a1 1 0 0 1-2 0Z"/></svg></button>
+                    <button type="button" data-lagu="mundur" aria-label="Previous song" data-id-aria-label="Lagu sebelumnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6.5v11c0 .8-.9 1.3-1.6.8l-7.6-5.5a1 1 0 0 1 0-1.6l7.6-5.5c.7-.5 1.6 0 1.6.8ZM5 6a1 1 0 0 1 2 0v12a1 1 0 0 1-2 0Z"/></svg></button>
                     <button type="button" data-lagu="putar" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5c0-.8.9-1.3 1.6-.8l9.4 6.4c.6.4.6 1.4 0 1.8l-9.4 6.4c-.7.5-1.6 0-1.6-.8Z"/></svg></button>
-                    <button type="button" data-lagu="maju" aria-label="Next song"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6.5v11c0 .8.9 1.3 1.6.8l7.6-5.5a1 1 0 0 0 0-1.6L7.6 5.7C6.9 5.2 6 5.7 6 6.5ZM17 6a1 1 0 0 1 2 0v12a1 1 0 0 1-2 0Z"/></svg></button>
+                    <button type="button" data-lagu="maju" aria-label="Next song" data-id-aria-label="Lagu berikutnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6.5v11c0 .8.9 1.3 1.6.8l7.6-5.5a1 1 0 0 0 0-1.6L7.6 5.7C6.9 5.2 6 5.7 6 6.5ZM17 6a1 1 0 0 1 2 0v12a1 1 0 0 1-2 0Z"/></svg></button>
                   </div>
                   <span class="progres" aria-hidden="true"><i></i></span>
                 </section>
                 <section class="halaman" data-halaman="bluetooth" aria-label="Bluetooth">
                   <ul class="perangkat">
-                    <li class="sambung"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6m0 1a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3ZM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3Z"/></svg><span><b>Earbuds</b><small>Connected, 80% battery</small></span></li>
-                    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Zm2 4h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg><span><b>Keyboard</b><small>Not connected</small></span></li>
+                    <li class="sambung"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6m0 1a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3ZM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3Z"/></svg><span><b>Earbuds</b><small data-id="Tersambung, baterai 80%">Connected, 80% battery</small></span></li>
+                    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Zm2 4h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg><span><b>Keyboard</b><small data-id="Tidak tersambung">Not connected</small></span></li>
                   </ul>
                 </section>
                 <section class="halaman" data-halaman="timer" aria-label="Timer">
@@ -146,31 +158,31 @@
             <div class="bilah" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
           </div>
         </div>
-        <div class="coba" role="group" aria-label="Try the island">
-          <button type="button" data-pil="jam" aria-label="Clock and weather"></button>
-          <button type="button" data-pil="musik" aria-label="Play a song"></button>
-          <button type="button" data-pil="earbud" aria-label="Connect earbuds"></button>
-          <button type="button" data-pil="volume" aria-label="Change volume"></button>
-          <button type="button" data-pil="mik" aria-label="Use microphone"></button>
-          <button type="button" data-pil="timer" aria-label="Set a timer"></button>
-          <span class="kecil" data-petunjuk hidden>Hover over the island and click it.</span>
+        <div class="coba" role="group" aria-label="Try the island" data-id-aria-label="Coba island-nya">
+          <button type="button" data-pil="jam" aria-label="Clock and weather" data-id-aria-label="Jam dan cuaca"></button>
+          <button type="button" data-pil="musik" aria-label="Play a song" data-id-aria-label="Putar lagu"></button>
+          <button type="button" data-pil="earbud" aria-label="Connect earbuds" data-id-aria-label="Sambungkan earbuds"></button>
+          <button type="button" data-pil="volume" aria-label="Change volume" data-id-aria-label="Ubah volume"></button>
+          <button type="button" data-pil="mik" aria-label="Use microphone" data-id-aria-label="Pakai mikrofon"></button>
+          <button type="button" data-pil="timer" aria-label="Set a timer" data-id-aria-label="Pasang timer"></button>
+          <span class="kecil" data-petunjuk hidden data-id="Arahkan kursor ke island, lalu klik.">Hover over the island and click it.</span>
         </div>
         <p class="senyap" aria-live="polite" data-kabar-kurage></p>
       </div>
       <div class="teks">
         <h3>Kurage</h3>
-        <p>A small Windows app that sits on top of the screen. Its content follows whatever is happening on the laptop: music, earbuds, volume, timer. I started building it in October 2026 while learning C# from scratch.</p>
+        <p data-id="Aplikasi Windows kecil yang menempel di bagian atas layar. Isinya mengikuti apa pun yang sedang terjadi di laptop: musik, earbuds, volume, timer. Saya mulai membuatnya pada Oktober 2026 sambil belajar C# dari nol.">A small Windows app that sits on top of the screen. Its content follows whatever is happening on the laptop: music, earbuds, volume, timer. I started building it in October 2026 while learning C# from scratch.</p>
         <p class="pakai">C#, .NET 10, WPF</p>
         <div class="ajak">
-          <a class="tbl" href="kurage/">Get Kurage</a>
-          <span class="kecil">Download and guide, for Windows and Mac.</span>
+          <a class="tbl" href="kurage/" data-id="Unduh Kurage">Get Kurage</a>
+          <span class="kecil" data-id="Unduhan dan panduan, untuk Windows dan Mac.">Download and guide, for Windows and Mac.</span>
         </div>
       </div>
     </article>
 
     <article class="eproc">
       <h3>BM e-Proc</h3>
-      <p>A procurement app. I helped on its back end in June 2026, fixing a few bugs.</p>
+      <p data-id="Aplikasi pengadaan. Saya sempat membantu di back end-nya pada Juni 2026, memperbaiki beberapa bug.">A procurement app. I helped on its back end in June 2026, fixing a few bugs.</p>
       <p class="pakai">Node.js, Express, Prisma</p>
     </article>
   </section>
@@ -178,62 +190,62 @@
   <!-- =============== KAFKA SEBAGAI DAPUR =============== -->
   <section class="alur" id="alur">
     <div class="kepala">
-      <h2>Kafka, as a restaurant kitchen</h2>
-      <p>Kafka keeps messages so that other programs can read them. Think of the ticket rail in a restaurant: the waiter hangs up an order once, and the cook, the barista and the cashier each read it and do their own part.</p>
+      <h2 data-id="Kafka, ibarat dapur restoran">Kafka, as a restaurant kitchen</h2>
+      <p data-id="Kafka menyimpan pesan supaya program lain bisa membacanya. Bayangkan rel tiket di restoran: pelayan cukup sekali menggantung pesanan, lalu koki, barista, dan kasir masing-masing membacanya dan mengerjakan bagiannya sendiri.">Kafka keeps messages so that other programs can read them. Think of the ticket rail in a restaurant: the waiter hangs up an order once, and the cook, the barista and the cashier each read it and do their own part.</p>
     </div>
     <div class="dapur">
       <div class="kendali">
-        <button type="button" class="tbl" data-ramai>Dinner rush</button>
+        <button type="button" class="tbl" data-ramai data-id="Jam sibuk">Dinner rush</button>
         <p class="cerita" data-cerita aria-live="polite"></p>
       </div>
-      <div class="panggung"><canvas role="img" aria-label="Order tickets hang on a rail above a cook, a barista and a cashier. Each ticket has three boxes: food, drink and bill."></canvas></div>
+      <div class="panggung"><canvas role="img" aria-label="Order tickets hang on a rail above a cook, a barista and a cashier. Each ticket has three boxes: food, drink and bill." data-id-aria-label="Tiket pesanan tergantung di rel, di atas koki, barista, dan kasir. Tiap tiket punya tiga kotak: makanan, minuman, dan bon."></canvas></div>
       <div class="tombol-dapur">
-        <button type="button" class="tbl garis" data-orang="koki" aria-label="Cook">Send on a break</button>
+        <button type="button" class="tbl garis" data-orang="koki" aria-label="Cook" data-id-aria-label="Koki">Send on a break</button>
         <button type="button" class="tbl garis" data-orang="barista" aria-label="Barista">Send on a break</button>
-        <button type="button" class="tbl garis" data-orang="kasir" aria-label="Cashier">Send on a break</button>
+        <button type="button" class="tbl garis" data-orang="kasir" aria-label="Cashier" data-id-aria-label="Kasir">Send on a break</button>
       </div>
       <div class="arti">
         <div>
-          <h3>Why a rail?</h3>
-          <p>The waiter hangs up the ticket and is done. Nobody has to be told in person, so nobody has to wait for anyone else.</p>
-          <h3>What if the cook is away?</h3>
-          <p>The ticket still arrives. It waits on the rail while the barista and the cashier keep working, and the cook starts from the first unread ticket when they come back.</p>
-          <p>The guest's order is complete only when all three boxes are ticked. Kafka does not check that. The program that needs to know does.</p>
-          <h3>Try it</h3>
+          <h3 data-id="Kenapa pakai rel?">Why a rail?</h3>
+          <p data-id="Pelayan menggantung tiketnya, lalu selesai. Tidak ada yang perlu diberi tahu langsung, jadi tidak ada yang perlu menunggu orang lain.">The waiter hangs up the ticket and is done. Nobody has to be told in person, so nobody has to wait for anyone else.</p>
+          <h3 data-id="Bagaimana kalau kokinya pergi?">What if the cook is away?</h3>
+          <p data-id="Tiketnya tetap datang. Tiket itu menunggu di rel sementara barista dan kasir terus bekerja, dan begitu kembali, koki mulai dari tiket pertama yang belum ia baca.">The ticket still arrives. It waits on the rail while the barista and the cashier keep working, and the cook starts from the first unread ticket when they come back.</p>
+          <p data-id="Pesanan tamu baru lengkap kalau ketiga kotaknya sudah dicentang. Kafka tidak memeriksa itu. Yang memeriksa adalah program yang perlu tahu.">The guest's order is complete only when all three boxes are ticked. Kafka does not check that. The program that needs to know does.</p>
+          <h3 data-id="Coba sendiri">Try it</h3>
           <ol>
-            <li>Send the cook on a break. Only the orange boxes stay empty.</li>
-            <li>Press Dinner rush a few times. New tickets keep coming.</li>
-            <li>Call the cook back and watch them catch up.</li>
+            <li data-id="Suruh koki istirahat. Hanya kotak oranye yang tetap kosong.">Send the cook on a break. Only the orange boxes stay empty.</li>
+            <li data-id="Tekan Jam sibuk beberapa kali. Tiket baru terus berdatangan.">Press Dinner rush a few times. New tickets keep coming.</li>
+            <li data-id="Panggil koki kembali, lalu lihat ia mengejar ketinggalan.">Call the cook back and watch them catch up.</li>
           </ol>
         </div>
         <table>
-          <thead><tr><th scope="col">Kitchen</th><th scope="col">Kafka</th><th scope="col">What it does</th></tr></thead>
+          <thead><tr><th scope="col" data-id="Dapur">Kitchen</th><th scope="col">Kafka</th><th scope="col" data-id="Fungsinya">What it does</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Waiter</th><td>Producer</td><td>Sends a message and moves on once Kafka confirms it is stored.</td></tr>
-            <tr><th scope="row">Ticket</th><td>Message</td><td>One thing that happened, such as a new order.</td></tr>
-            <tr><th scope="row">Rail</th><td>Topic</td><td>Holds one kind of message, such as orders.</td></tr>
-            <tr><th scope="row">Sections of the rail</th><td>Partitions</td><td>A topic is split into parts. Order holds only within a part. Consumers in a group share the parts. If one stops, another takes over.</td></tr>
-            <tr><th scope="row">Cook, barista, cashier</th><td>Consumer groups</td><td>Read the messages. Every group gets all of them.</td></tr>
-            <tr><th scope="row">Last ticked box</th><td>Offset</td><td>How far a group has read.</td></tr>
-            <tr><th scope="row">Empty boxes</th><td>Lag</td><td>Messages a group has not handled yet.</td></tr>
-            <tr><th scope="row">A ticket read twice</th><td>At-least-once</td><td>After a crash, a message can be handled twice. The program reading it must cope with that.</td></tr>
-            <tr><th scope="row">Old tickets</th><td>Retention</td><td>Messages stay for a set time, read or not, and are then deleted.</td></tr>
+            <tr><th scope="row" data-id="Pelayan">Waiter</th><td>Producer</td><td data-id="Mengirim pesan, lalu lanjut begitu Kafka memastikan pesannya tersimpan.">Sends a message and moves on once Kafka confirms it is stored.</td></tr>
+            <tr><th scope="row" data-id="Tiket">Ticket</th><td>Message</td><td data-id="Satu kejadian, misalnya pesanan baru.">One thing that happened, such as a new order.</td></tr>
+            <tr><th scope="row" data-id="Rel">Rail</th><td>Topic</td><td data-id="Menampung satu jenis pesan, misalnya pesanan.">Holds one kind of message, such as orders.</td></tr>
+            <tr><th scope="row" data-id="Bagian-bagian rel">Sections of the rail</th><td>Partitions</td><td data-id="Satu topic dibagi menjadi beberapa bagian. Urutan hanya terjaga di dalam satu bagian. Consumer dalam satu grup berbagi bagian-bagian itu. Kalau satu berhenti, yang lain mengambil alih.">A topic is split into parts. Order holds only within a part. Consumers in a group share the parts. If one stops, another takes over.</td></tr>
+            <tr><th scope="row" data-id="Koki, barista, kasir">Cook, barista, cashier</th><td>Consumer groups</td><td data-id="Membaca pesan. Setiap grup mendapat semuanya.">Read the messages. Every group gets all of them.</td></tr>
+            <tr><th scope="row" data-id="Kotak terakhir yang dicentang">Last ticked box</th><td>Offset</td><td data-id="Sejauh mana sebuah grup sudah membaca.">How far a group has read.</td></tr>
+            <tr><th scope="row" data-id="Kotak kosong">Empty boxes</th><td>Lag</td><td data-id="Pesan yang belum diproses sebuah grup.">Messages a group has not handled yet.</td></tr>
+            <tr><th scope="row" data-id="Tiket yang dibaca dua kali">A ticket read twice</th><td>At-least-once</td><td data-id="Setelah crash, satu pesan bisa diproses dua kali. Program yang membacanya harus siap untuk itu.">After a crash, a message can be handled twice. The program reading it must cope with that.</td></tr>
+            <tr><th scope="row" data-id="Tiket lama">Old tickets</th><td>Retention</td><td data-id="Pesan disimpan selama waktu tertentu, sudah dibaca atau belum, lalu dihapus.">Messages stay for a set time, read or not, and are then deleted.</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="kecil">Simplified. The boxes are not part of a real message: Kafka stores each group's offset separately. A generic example I made myself, not my employer's architecture.</p>
+      <p class="kecil" data-id="Disederhanakan. Kotak-kotak itu bukan bagian dari pesan sungguhan: Kafka menyimpan offset tiap grup secara terpisah. Ini contoh umum buatan saya sendiri, bukan arsitektur tempat saya bekerja.">Simplified. The boxes are not part of a real message: Kafka stores each group's offset separately. A generic example I made myself, not my employer's architecture.</p>
     </div>
   </section>
 
 <!-- =============== RIWAYAT =============== -->
   <section class="riwayat" id="riwayat">
-    <div class="kepala"><h2>Timeline</h2></div>
+    <div class="kepala"><h2 data-id="Riwayat">Timeline</h2></div>
     <ol class="jejak">
-      <li data-dari="2020-09" data-sampai="2025-06" data-label="2020 to 2025" data-warna="abu"><span><b>Tiga Serangkai University</b> Bachelor's in Informatics</span><i></i></li>
+      <li data-dari="2020-09" data-sampai="2025-06" data-label="2020 to 2025" data-id-data-label="2020 sampai 2025" data-warna="abu"><span data-id="<b>Universitas Tiga Serangkai</b> S1 Informatika"><b>Tiga Serangkai University</b> Bachelor's in Informatics</span><i></i></li>
       <li data-dari="2025-07" data-warna="biru"><span><b>PT Nirantara Data Teknologi</b> back end developer</span><i></i></li>
       <li data-dari="2025-08" data-warna="merah" class="anak"><span><b>Bea Cukai, CEISA 4.0</b> vendor developer</span><i></i></li>
-      <li data-dari="2026-06" data-sampai="2026-07" data-label="June 2026" data-warna="kuning"><span><b>BM e-Proc</b> helped out</span><i></i></li>
-      <li data-dari="2026-10" data-warna="hijau"><span><b>Kurage</b> Windows app</span><i></i></li>
+      <li data-dari="2026-06" data-sampai="2026-07" data-label="June 2026" data-id-data-label="Juni 2026" data-warna="kuning"><span data-id="<b>BM e-Proc</b> ikut membantu"><b>BM e-Proc</b> helped out</span><i></i></li>
+      <li data-dari="2026-10" data-warna="hijau"><span data-id="<b>Kurage</b> aplikasi Windows"><b>Kurage</b> Windows app</span><i></i></li>
     </ol>
   </section>
 </main>
@@ -241,8 +253,8 @@
 <!-- =============== KONTAK =============== -->
 <footer class="fajar" id="kontak">
   <div class="kontak">
-    <h2>Contact</h2>
-    <p><a href="mailto:muhtarurrijal22@gmail.com">muhtarurrijal22@gmail.com</a> <button type="button" data-salin="muhtarurrijal22@gmail.com">Copy</button></p>
+    <h2 data-id="Kontak">Contact</h2>
+    <p><a href="mailto:muhtarurrijal22@gmail.com">muhtarurrijal22@gmail.com</a> <button type="button" data-salin="muhtarurrijal22@gmail.com" data-id="Salin">Copy</button></p>
   </div>
   <svg class="senyap" aria-hidden="true"><defs><linearGradient id="sinar" x1="0" x2="1" y1="0" y2=".9"><stop offset=".1" stop-color="#1a1420" stop-opacity=".34"/><stop offset=".55" stop-color="#1a1420" stop-opacity="0"/><stop offset="1" stop-color="#ffb877" stop-opacity=".42"/></linearGradient></defs></svg>
   <div class="balon-balon">
@@ -299,13 +311,14 @@
   </svg>
 </footer>
 
+<script src="js/bahasa.js?v=1" defer></script>
 <script src="js/lampu.js?v=8" defer></script>
-<script src="js/senja.js?v=9" defer></script>
+<script src="js/senja.js?v=10" defer></script>
 <script src="js/wayang.js?v=4" defer></script>
-<script src="js/dapur.js?v=16" defer></script>
-<script src="js/pita.js?v=8" defer></script>
-<script src="js/jejak.js?v=8" defer></script>
-<script src="js/balon.js?v=8" defer></script>
-<script src="js/utama.js?v=10" defer></script>
+<script src="js/dapur.js?v=17" defer></script>
+<script src="js/pita.js?v=9" defer></script>
+<script src="js/jejak.js?v=9" defer></script>
+<script src="js/balon.js?v=9" defer></script>
+<script src="js/utama.js?v=11" defer></script>
 </body>
 </html>

@@ -3,28 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kurage for Windows and Mac</title>
-<meta name="description" content="A small jellyfish at the top of your screen. Music, lyrics, notifications, weather and timers on Windows. Music on Mac. Download and guide.">
+<script>
+/* bahasa dipilih sebelum halaman tergambar; teksnya dipasang ../js/bahasa.js */
+(function (h) {
+  var b;
+  try { b = localStorage.getItem('bahasa'); } catch (e) {}
+  if (b !== 'en' && b !== 'id') b = /^id\b/i.test(navigator.language || '') ? 'id' : 'en';
+  h.lang = b;
+  h.setAttribute('data-bahasa', b === 'id' ? 'tunggu' : 'siap');
+  if (b === 'id') setTimeout(function () { h.setAttribute('data-bahasa', 'siap'); }, 3000);
+})(document.documentElement);
+</script>
+<title data-id="Kurage untuk Windows dan Mac">Kurage for Windows and Mac</title>
+<meta name="description" content="A small jellyfish at the top of your screen. Music, lyrics, notifications, weather and timers on Windows. Music on Mac. Download and guide." data-id-content="Ubur-ubur kecil di bagian atas layarmu. Musik, lirik, notifikasi, cuaca, dan timer di Windows. Musik di Mac. Unduhan dan panduan.">
 <meta name="theme-color" content="#0e1112">
 <meta name="color-scheme" content="dark">
-<meta property="og:title" content="Kurage for Windows and Mac">
-<meta property="og:description" content="A small jellyfish at the top of your screen. Music, lyrics, notifications, weather and timers.">
+<meta property="og:title" content="Kurage for Windows and Mac" data-id-content="Kurage untuk Windows dan Mac">
+<meta property="og:description" content="A small jellyfish at the top of your screen. Music, lyrics, notifications, weather and timers." data-id-content="Ubur-ubur kecil di bagian atas layarmu. Musik, lirik, notifikasi, cuaca, dan timer.">
 <meta property="og:type" content="website">
 <link rel="icon" href="ikon.png?v=2" type="image/png">
 <link rel="preload" href="../font/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../gaya.css?v=17">
+<link rel="stylesheet" href="../gaya.css?v=18">
 <link rel="stylesheet" href="kurage.css?v=4">
 </head>
 <body class="hal-kurage">
 
 <header class="atas">
   <a class="pulang" href="../">Muhtarur Rijal</a>
-  <nav aria-label="Page sections">
-    <a href="#features">Features</a>
-    <a href="#install">Install</a>
-    <a href="#use">Use</a>
-    <a href="#privacy">Privacy</a>
-    <a href="#uninstall">Uninstall</a>
+  <nav aria-label="Page sections" data-id-aria-label="Bagian halaman">
+    <a href="#features" data-id="Fitur">Features</a>
+    <a href="#install" data-id="Pasang">Install</a>
+    <a href="#use" data-id="Pakai">Use</a>
+    <a href="#privacy" data-id="Privasi">Privacy</a>
+    <a href="#uninstall" data-id="Copot">Uninstall</a>
+    <span class="bahasa" role="group" aria-label="Language" data-id-aria-label="Bahasa"><button type="button" value="en" lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" value="id" lang="id" aria-label="Bahasa Indonesia" aria-pressed="false">ID</button></span>
   </nav>
 </header>
 
@@ -35,59 +47,59 @@
     <div class="teks">
       <img class="ikon" src="ikon.png?v=2" alt="" width="88" height="88">
       <h1>Kurage</h1>
-      <p class="ringkas">A small jellyfish at the top of your screen. It shows what is happening on your laptop, then gets out of the way.</p>
+      <p class="ringkas" data-id="Ubur-ubur kecil di bagian atas layarmu. Ia menunjukkan apa yang sedang terjadi di laptopmu, lalu menyingkir.">A small jellyfish at the top of your screen. It shows what is happening on your laptop, then gets out of the way.</p>
       <div class="unduh">
-        <a class="tbl" href="https://github.com/Kurageliya/Kurageliya.github.io/releases/latest/download/Kurage-Setup.exe">Download for Windows</a>
-        <a class="tbl garis" href="Kurage-Mac-0.1.0.dmg" download>Download for Mac</a>
-        <a href="#install">How to install</a>
+        <a class="tbl" href="https://github.com/Kurageliya/Kurageliya.github.io/releases/latest/download/Kurage-Setup.exe" data-id="Unduh untuk Windows">Download for Windows</a>
+        <a class="tbl garis" href="Kurage-Mac-0.1.0.dmg" download data-id="Unduh untuk Mac">Download for Mac</a>
+        <a href="#install" data-id="Cara memasang">How to install</a>
       </div>
-      <p class="kecil"><b>Windows:</b> version 1.8.2, test build, 8.9 MB. Windows 11, or Windows 10 version 2004 and newer, 64-bit. The installer and the app are in Indonesian.</p>
-      <p class="kecil"><b>Mac:</b> version 0.1.0, first test build, 0.5 MB. Macs with an Apple chip (M1 or newer), macOS 14 or newer. Music only for now, in Indonesian. So far it has only run on a virtual Mac with macOS 27, not yet on a Mac with a real notch.</p>
+      <p class="kecil" data-id="<b>Windows:</b> versi 1.8.2, build uji coba, 8,9 MB. Windows 11, atau Windows 10 versi 2004 ke atas, 64-bit. Installer dan aplikasinya berbahasa Indonesia."><b>Windows:</b> version 1.8.2, test build, 8.9 MB. Windows 11, or Windows 10 version 2004 and newer, 64-bit. The installer and the app are in Indonesian.</p>
+      <p class="kecil" data-id="<b>Mac:</b> versi 0.1.0, build uji coba pertama, 0,5 MB. Mac dengan chip Apple (M1 atau lebih baru), macOS 14 atau lebih baru. Untuk sekarang baru musik, dalam bahasa Indonesia. Sejauh ini baru dijalankan di Mac virtual dengan macOS 27, belum di Mac yang benar-benar punya notch."><b>Mac:</b> version 0.1.0, first test build, 0.5 MB. Macs with an Apple chip (M1 or newer), macOS 14 or newer. Music only for now, in Indonesian. So far it has only run on a virtual Mac with macOS 27, not yet on a Mac with a real notch.</p>
     </div>
     <div class="peraga">
       <div class="laptop">
         <div class="layar">
           <div class="pil" data-keadaan="jam">
-            <button type="button" class="pil-kepala" aria-expanded="false" aria-controls="panel-kurage" aria-label="Kurage island">
+            <button type="button" class="pil-kepala" aria-expanded="false" aria-controls="panel-kurage" aria-label="Kurage island" data-id-aria-label="Island Kurage">
               <span class="isi" data-isi="jam" aria-hidden="true"><span class="ubur diam"><i></i><i></i><i></i><i></i><i></i><svg viewBox="0 0 25 14"><path d="M0 9.8V7.2A7.2 7.2 0 0 1 7.2 0h10.6A7.2 7.2 0 0 1 25 7.2v2.6q0 2-1.8 2-2.7 1.8-5.4 0-2.6 1.8-5.3 0-2.7 1.8-5.3 0-2.6 1.8-5.4 0Q0 11.8 0 9.8Z"/><ellipse cx="9.35" cy="6.3" rx="1.15" ry="1.6"/><ellipse cx="15.75" cy="6.3" rx="1.15" ry="1.6"/></svg></span><b class="angka" data-jam>09:41</b><span class="cuaca"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="4.6" fill="#ffc766"/><path d="M8 20a4.2 4.2 0 0 1-.3-8.4 5.6 5.6 0 0 1 10.7 1.2A3.7 3.7 0 0 1 18 20Z" fill="#e8eef2"/></svg><b class="angka">29°</b></span></span>
-              <span class="isi" data-isi="musik" aria-hidden="true"><span class="sampul"></span><span class="lagu-kecil"><span class="baris-kecil" data-baris-kecil></span><span class="judul-kecil"><b data-judul>Kurage no Akari</b><small>Demo song</small></span></span><span class="ubur diam" data-ikut-lagu><i></i><i></i><i></i><i></i><i></i><svg viewBox="0 0 25 14"><path d="M0 9.8V7.2A7.2 7.2 0 0 1 7.2 0h10.6A7.2 7.2 0 0 1 25 7.2v2.6q0 2-1.8 2-2.7 1.8-5.4 0-2.6 1.8-5.3 0-2.7 1.8-5.3 0-2.6 1.8-5.4 0Q0 11.8 0 9.8Z"/><ellipse cx="9.35" cy="6.3" rx="1.15" ry="1.6"/><ellipse cx="15.75" cy="6.3" rx="1.15" ry="1.6"/></svg></span></span>
-              <span class="isi" data-isi="earbud" aria-hidden="true"><svg class="ikon-notif" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6m0 1a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3ZM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3Z"/></svg><span class="dua-baris"><b>Earbuds</b><small>Connected</small></span><b class="angka persen">80%</b></span>
+              <span class="isi" data-isi="musik" aria-hidden="true"><span class="sampul"></span><span class="lagu-kecil"><span class="baris-kecil" data-baris-kecil></span><span class="judul-kecil"><b data-judul>Kurage no Akari</b><small data-id="Lagu contoh">Demo song</small></span></span><span class="ubur diam" data-ikut-lagu><i></i><i></i><i></i><i></i><i></i><svg viewBox="0 0 25 14"><path d="M0 9.8V7.2A7.2 7.2 0 0 1 7.2 0h10.6A7.2 7.2 0 0 1 25 7.2v2.6q0 2-1.8 2-2.7 1.8-5.4 0-2.6 1.8-5.3 0-2.7 1.8-5.3 0-2.6 1.8-5.4 0Q0 11.8 0 9.8Z"/><ellipse cx="9.35" cy="6.3" rx="1.15" ry="1.6"/><ellipse cx="15.75" cy="6.3" rx="1.15" ry="1.6"/></svg></span></span>
+              <span class="isi" data-isi="earbud" aria-hidden="true"><svg class="ikon-notif" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6m0 1a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3ZM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3Z"/></svg><span class="dua-baris"><b>Earbuds</b><small data-id="Tersambung">Connected</small></span><b class="angka persen">80%</b></span>
               <span class="isi" data-isi="volume" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4ZM15.54 8.46a5 5 0 0 1 0 7.08m3.53-10.61a10 10 0 0 1 0 14.14"/></svg><span class="batang"><i></i></span><b class="angka" data-vol>62</b></span>
-              <span class="isi" data-isi="mik" aria-hidden="true"><svg class="ikon-notif putih" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Zm7 8v2a7 7 0 0 1-14 0v-2m7 9v3"/></svg><span class="dua-baris"><b>Microphone in use</b><small>Sound Recorder is using it</small></span><span class="titik"></span></span>
+              <span class="isi" data-isi="mik" aria-hidden="true"><svg class="ikon-notif putih" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Zm7 8v2a7 7 0 0 1-14 0v-2m7 9v3"/></svg><span class="dua-baris"><b data-id="Mikrofon dipakai">Microphone in use</b><small data-id="Perekam Suara memakai mic">Sound Recorder is using it</small></span><span class="titik"></span></span>
               <span class="isi" data-isi="timer" aria-hidden="true"><b class="angka" data-timer>5:00</b><small data-timer-kata>left</small></span>
             </button>
             <svg class="tepi" aria-hidden="true"><path class="tepi-jalur"/><path class="tepi-isi" pathLength="100"/></svg>
-            <div class="panel" id="panel-kurage" role="group" aria-label="Kurage panel" tabindex="-1">
+            <div class="panel" id="panel-kurage" role="group" aria-label="Kurage panel" data-id-aria-label="Panel Kurage" tabindex="-1">
               <span class="judul-halaman" data-judul-halaman aria-hidden="true"></span>
-              <div class="titik-halaman" role="group" aria-label="Panel pages">
-                <button type="button" data-ke="jam" aria-label="Clock and weather"></button>
-                <button type="button" data-ke="musik" aria-label="Music"></button>
+              <div class="titik-halaman" role="group" aria-label="Panel pages" data-id-aria-label="Halaman panel">
+                <button type="button" data-ke="jam" aria-label="Clock and weather" data-id-aria-label="Jam dan cuaca"></button>
+                <button type="button" data-ke="musik" aria-label="Music" data-id-aria-label="Musik"></button>
                 <button type="button" data-ke="bluetooth" aria-label="Bluetooth"></button>
                 <button type="button" data-ke="timer" aria-label="Timer"></button>
               </div>
-              <section class="halaman" data-halaman="jam" aria-label="Clock and weather">
+              <section class="halaman" data-halaman="jam" aria-label="Clock and weather" data-id-aria-label="Jam dan cuaca">
                 <p class="jam-besar"><b class="angka jam-j" data-jam-j>09</b><b class="angka" data-jam-m>41</b><small data-tanggal></small></p>
                 <div class="kanan">
-                  <p class="cuaca-besar"><b class="angka">29°</b><span><b>Partly cloudy</b><small>Rain after 4 pm</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="4.6" fill="#ffc766"/><path d="M8 20a4.2 4.2 0 0 1-.3-8.4 5.6 5.6 0 0 1 10.7 1.2A3.7 3.7 0 0 1 18 20Z" fill="#e8eef2"/></svg></p>
-                  <p class="pengingat"><b class="angka">07:30</b><span><b>Water the plants</b><small>Tomorrow</small></span></p>
+                  <p class="cuaca-besar"><b class="angka">29°</b><span><b data-id="Cerah berawan">Partly cloudy</b><small data-id="Hujan nanti sore">Rain after 4 pm</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="4.6" fill="#ffc766"/><path d="M8 20a4.2 4.2 0 0 1-.3-8.4 5.6 5.6 0 0 1 10.7 1.2A3.7 3.7 0 0 1 18 20Z" fill="#e8eef2"/></svg></p>
+                  <p class="pengingat"><b class="angka">07:30</b><span><b data-id="Siram tanaman">Water the plants</b><small data-id="Besok">Tomorrow</small></span></p>
                 </div>
               </section>
-              <section class="halaman" data-halaman="musik" aria-label="Music">
-                <p class="lagu-besar"><span class="sampul besar"></span><b data-judul>Kurage no Akari</b><small>Demo song</small></p>
+              <section class="halaman" data-halaman="musik" aria-label="Music" data-id-aria-label="Musik">
+                <p class="lagu-besar"><span class="sampul besar"></span><b data-judul>Kurage no Akari</b><small data-id="Lagu contoh">Demo song</small></p>
                 <div class="lirik-besar" lang="ja"><p data-lirik-lalu></p><p class="kini"><b data-lirik></b><small lang="ja-Latn" data-romaji></small></p><p data-lirik-nanti></p></div>
-                <p class="tanpa-lirik"><b data-judul>Kurage no Akari</b><small>Demo song</small><small data-waktu-lagu>0:00 / 3:24</small></p>
+                <p class="tanpa-lirik"><b data-judul>Kurage no Akari</b><small data-id="Lagu contoh">Demo song</small><small data-waktu-lagu>0:00 / 3:24</small></p>
                 <div class="kendali-lagu">
                   <span class="ubur diam" data-ikut-lagu aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><svg viewBox="0 0 25 14"><path d="M0 9.8V7.2A7.2 7.2 0 0 1 7.2 0h10.6A7.2 7.2 0 0 1 25 7.2v2.6q0 2-1.8 2-2.7 1.8-5.4 0-2.6 1.8-5.3 0-2.7 1.8-5.3 0-2.6 1.8-5.4 0Q0 11.8 0 9.8Z"/><ellipse cx="9.35" cy="6.3" rx="1.15" ry="1.6"/><ellipse cx="15.75" cy="6.3" rx="1.15" ry="1.6"/></svg></span>
-                  <button type="button" data-lagu="mundur" aria-label="Previous song"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6.5v11c0 .8-.9 1.3-1.6.8l-7.6-5.5a1 1 0 0 1 0-1.6l7.6-5.5c.7-.5 1.6 0 1.6.8ZM5 6a1 1 0 0 1 2 0v12a1 1 0 0 1-2 0Z"/></svg></button>
+                  <button type="button" data-lagu="mundur" aria-label="Previous song" data-id-aria-label="Lagu sebelumnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6.5v11c0 .8-.9 1.3-1.6.8l-7.6-5.5a1 1 0 0 1 0-1.6l7.6-5.5c.7-.5 1.6 0 1.6.8ZM5 6a1 1 0 0 1 2 0v12a1 1 0 0 1-2 0Z"/></svg></button>
                   <button type="button" data-lagu="putar" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5c0-.8.9-1.3 1.6-.8l9.4 6.4c.6.4.6 1.4 0 1.8l-9.4 6.4c-.7.5-1.6 0-1.6-.8Z"/></svg></button>
-                  <button type="button" data-lagu="maju" aria-label="Next song"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6.5v11c0 .8.9 1.3 1.6.8l7.6-5.5a1 1 0 0 0 0-1.6L7.6 5.7C6.9 5.2 6 5.7 6 6.5ZM17 6a1 1 0 0 1 2 0v12a1 1 0 0 1-2 0Z"/></svg></button>
+                  <button type="button" data-lagu="maju" aria-label="Next song" data-id-aria-label="Lagu berikutnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6.5v11c0 .8.9 1.3 1.6.8l7.6-5.5a1 1 0 0 0 0-1.6L7.6 5.7C6.9 5.2 6 5.7 6 6.5ZM17 6a1 1 0 0 1 2 0v12a1 1 0 0 1-2 0Z"/></svg></button>
                 </div>
                 <span class="progres" aria-hidden="true"><i></i></span>
               </section>
               <section class="halaman" data-halaman="bluetooth" aria-label="Bluetooth">
                 <ul class="perangkat">
-                  <li class="sambung"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6m0 1a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3ZM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3Z"/></svg><span><b>Earbuds</b><small>Connected, 80% battery</small></span></li>
-                  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Zm2 4h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg><span><b>Keyboard</b><small>Not connected</small></span></li>
+                  <li class="sambung"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6m0 1a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3ZM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3Z"/></svg><span><b>Earbuds</b><small data-id="Tersambung, baterai 80%">Connected, 80% battery</small></span></li>
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Zm2 4h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg><span><b>Keyboard</b><small data-id="Tidak tersambung">Not connected</small></span></li>
                 </ul>
               </section>
               <section class="halaman" data-halaman="timer" aria-label="Timer">
@@ -99,115 +111,115 @@
           <div class="bilah" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
         </div>
       </div>
-      <div class="coba" role="group" aria-label="Try the island">
-        <button type="button" data-pil="jam" aria-label="Clock and weather"></button>
-        <button type="button" data-pil="musik" aria-label="Play a song"></button>
-        <button type="button" data-pil="earbud" aria-label="Connect earbuds"></button>
-        <button type="button" data-pil="volume" aria-label="Change volume"></button>
-        <button type="button" data-pil="mik" aria-label="Use microphone"></button>
-        <button type="button" data-pil="timer" aria-label="Set a timer"></button>
-        <span class="kecil" data-petunjuk hidden>Hover over the island and click it.</span>
+      <div class="coba" role="group" aria-label="Try the island" data-id-aria-label="Coba island-nya">
+        <button type="button" data-pil="jam" aria-label="Clock and weather" data-id-aria-label="Jam dan cuaca"></button>
+        <button type="button" data-pil="musik" aria-label="Play a song" data-id-aria-label="Putar lagu"></button>
+        <button type="button" data-pil="earbud" aria-label="Connect earbuds" data-id-aria-label="Sambungkan earbuds"></button>
+        <button type="button" data-pil="volume" aria-label="Change volume" data-id-aria-label="Ubah volume"></button>
+        <button type="button" data-pil="mik" aria-label="Use microphone" data-id-aria-label="Pakai mikrofon"></button>
+        <button type="button" data-pil="timer" aria-label="Set a timer" data-id-aria-label="Pasang timer"></button>
+        <span class="kecil" data-petunjuk hidden data-id="Arahkan kursor ke island, lalu klik.">Hover over the island and click it.</span>
       </div>
       <p class="senyap" aria-live="polite" data-kabar-kurage></p>
-      <p class="kecil">A drawing of the island made for this page, not a screenshot. The songs are made up. Moving the island and the settings only work in the real app.</p>
+      <p class="kecil" data-id="Gambar island ini dibuat untuk halaman ini, bukan tangkapan layar. Lagunya karangan sendiri. Memindahkan island dan membuka pengaturan hanya bisa di aplikasi aslinya.">A drawing of the island made for this page, not a screenshot. The songs are made up. Moving the island and the settings only work in the real app.</p>
     </div>
   </section>
 
   <!-- =============== FITUR =============== -->
   <section class="bagian" id="features">
-    <div class="kepala"><h2>What it shows</h2><p>This is the Windows version. The Mac version shows the song that is playing, with its cover, and lets you pause or skip. The rest is not there yet.</p></div>
+    <div class="kepala"><h2 data-id="Yang ditampilkan">What it shows</h2><p data-id="Ini versi Windows. Versi Mac menampilkan lagu yang sedang diputar beserta sampulnya, dan bisa menjeda atau melewati lagu. Sisanya belum ada.">This is the Windows version. The Mac version shows the song that is playing, with its cover, and lets you pause or skip. The rest is not there yet.</p></div>
     <dl class="fitur">
-      <div><dt>Music and lyrics</dt><dd>The song that is playing, with lyrics that follow along. Japanese lyrics can show romaji.</dd></div>
-      <div><dt>Notifications</dt><dd>Messages from WhatsApp, email and other apps.</dd></div>
-      <div><dt>Bluetooth</dt><dd>Which devices are connected, and how much battery they have left.</dd></div>
-      <div><dt>Weather</dt><dd>For where you are, or for a place you pick.</dd></div>
-      <div><dt>Timers and reminders</dt><dd>Once, every day, or only on the days you choose.</dd></div>
-      <div><dt>Screenshots and downloads</dt><dd>New ones appear for a moment. Drag them into a chat or folder, or click to open.</dd></div>
-      <div><dt>Volume</dt><dd>Scroll over the island to turn it up or down.</dd></div>
-      <div><dt>Laptop status</dt><dd>Charger, low battery, Caps Lock, and when an app is using the microphone.</dd></div>
+      <div><dt data-id="Musik dan lirik">Music and lyrics</dt><dd data-id="Lagu yang sedang diputar, dengan lirik yang ikut berjalan. Lirik Jepang bisa ditampilkan dengan romaji.">The song that is playing, with lyrics that follow along. Japanese lyrics can show romaji.</dd></div>
+      <div><dt data-id="Notifikasi">Notifications</dt><dd data-id="Pesan dari WhatsApp, email, dan aplikasi lain.">Messages from WhatsApp, email and other apps.</dd></div>
+      <div><dt>Bluetooth</dt><dd data-id="Perangkat mana yang tersambung, dan berapa sisa baterainya.">Which devices are connected, and how much battery they have left.</dd></div>
+      <div><dt data-id="Cuaca">Weather</dt><dd data-id="Untuk tempatmu sekarang, atau tempat yang kamu pilih.">For where you are, or for a place you pick.</dd></div>
+      <div><dt data-id="Timer dan pengingat">Timers and reminders</dt><dd data-id="Sekali, setiap hari, atau hanya di hari yang kamu pilih.">Once, every day, or only on the days you choose.</dd></div>
+      <div><dt data-id="Tangkapan layar dan unduhan">Screenshots and downloads</dt><dd data-id="Yang baru muncul sebentar. Tarik ke chat atau folder, atau klik untuk membukanya.">New ones appear for a moment. Drag them into a chat or folder, or click to open.</dd></div>
+      <div><dt>Volume</dt><dd data-id="Gulir di atas island untuk menaikkan atau menurunkannya.">Scroll over the island to turn it up or down.</dd></div>
+      <div><dt data-id="Status laptop">Laptop status</dt><dd data-id="Charger, baterai lemah, Caps Lock, dan saat ada aplikasi yang memakai mikrofon.">Charger, low battery, Caps Lock, and when an app is using the microphone.</dd></div>
     </dl>
   </section>
 
   <!-- =============== PASANG =============== -->
   <section class="bagian" id="install">
-    <div class="kepala"><h2>Install</h2></div>
+    <div class="kepala"><h2 data-id="Pasang">Install</h2></div>
     <h3 class="sub" id="install-windows">Windows</h3>
     <ol class="langkah">
-      <li><h3>Download and open Kurage-Setup</h3><p>Your browser may warn you about the file; choose to keep it. If Windows then says “Windows protected your PC”, choose “More info”, then “Run anyway”. These appear because the installer is not signed with a certificate Microsoft recognizes. You can <a href="#check">check the file</a> first, and you do not need to turn off Windows Security.</p></li>
-      <li><h3>Let it fetch .NET 10</h3><p>Kurage runs on .NET 10. If your laptop does not have it, the installer downloads it from Microsoft. About 60 MB, only once.</p></li>
-      <li><h3>Choose “Yes” when Windows asks</h3><p>The installer needs admin permission once, to install .NET 10 and to add Kurage’s own certificate to Trusted People on your laptop. Windows needs that certificate to accept an app from outside the Store.</p></li>
-      <li><h3>Look at the top of your screen</h3><p>The island appears in the middle. Next time, open Kurage from the Start menu.</p></li>
+      <li><h3 data-id="Unduh dan buka Kurage-Setup">Download and open Kurage-Setup</h3><p data-id="Browser mungkin memperingatkan soal file ini; pilih untuk tetap menyimpannya. Kalau Windows lalu menampilkan <span lang='en'>“Windows protected your PC”</span>, pilih <span lang='en'>“More info”</span>, lalu <span lang='en'>“Run anyway”</span>. Peringatan ini muncul karena installer-nya tidak ditandatangani dengan sertifikat yang dikenali Microsoft. Kamu bisa <a href='#check'>memeriksa filenya</a> dulu, dan tidak perlu mematikan Windows Security.">Your browser may warn you about the file; choose to keep it. If Windows then says “Windows protected your PC”, choose “More info”, then “Run anyway”. These appear because the installer is not signed with a certificate Microsoft recognizes. You can <a href="#check">check the file</a> first, and you do not need to turn off Windows Security.</p></li>
+      <li><h3 data-id="Biarkan ia mengambil .NET 10">Let it fetch .NET 10</h3><p data-id="Kurage berjalan di atas .NET 10. Kalau laptopmu belum punya, installer akan mengunduhnya dari Microsoft. Sekitar 60 MB, cukup sekali.">Kurage runs on .NET 10. If your laptop does not have it, the installer downloads it from Microsoft. About 60 MB, only once.</p></li>
+      <li><h3 data-id="Pilih <span lang='en'>“Yes”</span> saat Windows bertanya">Choose “Yes” when Windows asks</h3><p data-id="Installer butuh izin admin sekali, untuk memasang .NET 10 dan menambahkan sertifikat milik Kurage ke Trusted People di laptopmu. Windows butuh sertifikat itu supaya mau menerima aplikasi dari luar Store.">The installer needs admin permission once, to install .NET 10 and to add Kurage’s own certificate to Trusted People on your laptop. Windows needs that certificate to accept an app from outside the Store.</p></li>
+      <li><h3 data-id="Lihat bagian atas layarmu">Look at the top of your screen</h3><p data-id="Island-nya muncul di tengah. Lain kali, buka Kurage dari menu Start.">The island appears in the middle. Next time, open Kurage from the Start menu.</p></li>
     </ol>
-    <p class="catatan">To update, run the newer Kurage-Setup. Your settings stay.</p>
+    <p class="catatan" data-id="Untuk memperbarui, jalankan Kurage-Setup yang lebih baru. Pengaturanmu tetap tersimpan.">To update, run the newer Kurage-Setup. Your settings stay.</p>
     <details class="sidik" id="check">
-      <summary>Check the file before you open it</summary>
-      <p>Run this in PowerShell, in the folder where you saved it:</p>
+      <summary data-id="Periksa filenya sebelum dibuka">Check the file before you open it</summary>
+      <p data-id="Jalankan ini di PowerShell, di folder tempat kamu menyimpannya:">Run this in PowerShell, in the folder where you saved it:</p>
       <pre><code>Get-FileHash .\Kurage-Setup.exe</code></pre>
-      <p>The SHA-256 should be:</p>
+      <p data-id="SHA-256-nya harus sama dengan:">The SHA-256 should be:</p>
       <pre><code>BD969F6116099E80622262EB359B362A49378434E80B4B24A818F073E0DFCDB2</code></pre>
     </details>
 
     <h3 class="sub pisah" id="install-mac">Mac</h3>
     <ol class="langkah">
-      <li><h3>Open the file and drag Kurage to Applications</h3><p>The file is called Kurage-Mac-0.1.0.dmg. You can <a href="#check-mac">check it</a> first.</p></li>
-      <li><h3>Open Kurage once, then choose “Done”</h3><p>macOS will refuse the first time, because the app has not been checked by Apple. Do not choose “Move to Trash”.</p></li>
-      <li><h3>Choose “Open Anyway”</h3><p>Open System Settings, Privacy &amp; Security, and scroll down to Security. The button stays for about an hour after step 2, and asks for your password. If it is not there, leave your other security settings alone and email me.</p></li>
-      <li><h3>Play a song</h3><p>The cover appears to the left of the notch. Move the pointer to the notch to open the player.</p></li>
+      <li><h3 data-id="Buka filenya dan tarik Kurage ke Applications">Open the file and drag Kurage to Applications</h3><p data-id="Nama filenya Kurage-Mac-0.1.0.dmg. Kamu bisa <a href='#check-mac'>memeriksanya</a> dulu.">The file is called Kurage-Mac-0.1.0.dmg. You can <a href="#check-mac">check it</a> first.</p></li>
+      <li><h3 data-id="Buka Kurage sekali, lalu pilih <span lang='en'>“Done”</span>">Open Kurage once, then choose “Done”</h3><p data-id="macOS akan menolaknya pada kali pertama, karena aplikasinya belum diperiksa Apple. Jangan pilih <span lang='en'>“Move to Trash”</span>.">macOS will refuse the first time, because the app has not been checked by Apple. Do not choose “Move to Trash”.</p></li>
+      <li><h3 data-id="Pilih <span lang='en'>“Open Anyway”</span>">Choose “Open Anyway”</h3><p data-id="Buka System Settings, Privacy &amp; Security, lalu gulir ke bawah sampai Security. Tombolnya ada selama sekitar satu jam setelah langkah 2, dan akan meminta kata sandimu. Kalau tombolnya tidak ada, jangan ubah pengaturan keamanan yang lain, dan kirim email ke saya.">Open System Settings, Privacy &amp; Security, and scroll down to Security. The button stays for about an hour after step 2, and asks for your password. If it is not there, leave your other security settings alone and email me.</p></li>
+      <li><h3 data-id="Putar lagu">Play a song</h3><p data-id="Sampulnya muncul di sebelah kiri notch. Arahkan pointer ke notch untuk membuka pemutarnya.">The cover appears to the left of the notch. Move the pointer to the notch to open the player.</p></li>
     </ol>
-    <p class="catatan">If the song does not appear, click the capsule icon in the menu bar, choose <span lang="id">“Salin laporan”</span> (copy report), and email it to me. The report has no song titles or names.</p>
+    <p class="catatan" data-id="Kalau lagunya tidak muncul, klik ikon kapsul di menu bar, pilih <span lang='id'>“Salin laporan”</span>, lalu kirim lewat email ke saya. Laporannya tidak berisi judul lagu atau nama.">If the song does not appear, click the capsule icon in the menu bar, choose <span lang="id">“Salin laporan”</span> (copy report), and email it to me. The report has no song titles or names.</p>
     <details class="sidik" id="check-mac">
-      <summary>Check the file before you open it</summary>
-      <p>Run this in Terminal:</p>
+      <summary data-id="Periksa filenya sebelum dibuka">Check the file before you open it</summary>
+      <p data-id="Jalankan ini di Terminal:">Run this in Terminal:</p>
       <pre><code>shasum -a 256 ~/Downloads/Kurage-Mac-0.1.0.dmg</code></pre>
-      <p>The SHA-256 should be:</p>
+      <p data-id="SHA-256-nya harus sama dengan:">The SHA-256 should be:</p>
       <pre><code>5a4d541bda7795571bfd3242df61905bcaf4f107578915e4a91ec6252d37dbc6</code></pre>
     </details>
   </section>
 
   <!-- =============== PAKAI =============== -->
   <section class="bagian" id="use">
-    <div class="kepala"><h2>Use</h2><p>On Windows.</p></div>
+    <div class="kepala"><h2 data-id="Cara pakai">Use</h2><p data-id="Di Windows.">On Windows.</p></div>
     <dl class="gerakan">
-      <div><dt>Hover</dt><dd>See a little more.</dd></div>
-      <div><dt>Click</dt><dd>Open the large panel: clock, music, weather, Bluetooth, timer.</dd></div>
-      <div><dt>Swipe left or right</dt><dd>Move between pages in the large panel.</dd></div>
-      <div><dt>Scroll</dt><dd>Change the volume.</dd></div>
-      <div><dt>Gear button</dt><dd>Open settings. You can also get there from the tray icon.</dd></div>
+      <div><dt data-id="Arahkan kursor">Hover</dt><dd data-id="Tampil sedikit lebih banyak.">See a little more.</dd></div>
+      <div><dt data-id="Klik">Click</dt><dd data-id="Buka panel besar: jam, musik, cuaca, Bluetooth, timer.">Open the large panel: clock, music, weather, Bluetooth, timer.</dd></div>
+      <div><dt data-id="Geser ke kiri atau kanan">Swipe left or right</dt><dd data-id="Pindah halaman di panel besar.">Move between pages in the large panel.</dd></div>
+      <div><dt data-id="Gulir">Scroll</dt><dd data-id="Ubah volume.">Change the volume.</dd></div>
+      <div><dt data-id="Tombol roda gigi">Gear button</dt><dd data-id="Buka pengaturan. Bisa juga lewat ikon di tray.">Open settings. You can also get there from the tray icon.</dd></div>
     </dl>
 
-    <h3 class="sub">App notifications</h3>
+    <h3 class="sub" data-id="Notifikasi aplikasi">App notifications</h3>
     <ul class="butir">
-      <li>The first time, Windows may ask for notification access. Allow it. You can change it later in Settings, Privacy &amp; security, Notifications.</li>
-      <li>Keep the main switch in Settings, System, Notifications turned on.</li>
-      <li>To see each notification only on the island, turn on “Do not disturb” in Windows, then tick <span lang="id">“Tetap tampil saat Do not disturb”</span> (keep showing during Do not disturb) in Kurage’s settings.</li>
-      <li>Clicking a notification on the island opens the Windows notification center. Click it there to open the message itself.</li>
+      <li data-id="Pertama kali, Windows mungkin meminta akses notifikasi. Izinkan saja. Kamu bisa mengubahnya nanti di Settings, Privacy &amp; security, Notifications.">The first time, Windows may ask for notification access. Allow it. You can change it later in Settings, Privacy &amp; security, Notifications.</li>
+      <li data-id="Biarkan sakelar utama di Settings, System, Notifications tetap menyala.">Keep the main switch in Settings, System, Notifications turned on.</li>
+      <li data-id="Supaya setiap notifikasi hanya muncul di island, nyalakan <span lang='en'>“Do not disturb”</span> di Windows, lalu centang <span lang='id'>“Tetap tampil saat Do not disturb”</span> di pengaturan Kurage.">To see each notification only on the island, turn on “Do not disturb” in Windows, then tick <span lang="id">“Tetap tampil saat Do not disturb”</span> (keep showing during Do not disturb) in Kurage’s settings.</li>
+      <li data-id="Kalau notifikasi di island diklik, pusat notifikasi Windows akan terbuka. Klik notifikasinya di sana untuk membuka pesannya.">Clicking a notification on the island opens the Windows notification center. Click it there to open the message itself.</li>
     </ul>
 
-    <h3 class="sub">Japanese lyrics</h3>
-    <p class="lebar">Romaji needs a dictionary of about 13 MB. Kurage downloads it the first time you play a Japanese song, and the romaji appears a few seconds later.</p>
+    <h3 class="sub" data-id="Lirik Jepang">Japanese lyrics</h3>
+    <p class="lebar" data-id="Romaji butuh kamus sekitar 13 MB. Kurage mengunduhnya saat pertama kali kamu memutar lagu Jepang, dan romaji muncul beberapa detik kemudian.">Romaji needs a dictionary of about 13 MB. Kurage downloads it the first time you play a Japanese song, and the romaji appears a few seconds later.</p>
   </section>
 
   <!-- =============== PRIVASI =============== -->
   <section class="bagian" id="privacy">
-    <div class="kepala"><h2>Privacy</h2><p>On Windows. The Mac version only reads the song that is playing and does not connect to the internet. Apple has no official way for apps to read that, so a macOS update can break it.</p></div>
+    <div class="kepala"><h2 data-id="Privasi">Privacy</h2><p data-id="Di Windows. Versi Mac hanya membaca lagu yang sedang diputar dan tidak terhubung ke internet. Apple tidak menyediakan cara resmi bagi aplikasi untuk membacanya, jadi pembaruan macOS bisa membuatnya berhenti berfungsi.">On Windows. The Mac version only reads the song that is playing and does not connect to the internet. Apple has no official way for apps to read that, so a macOS update can break it.</p></div>
     <div class="dua">
       <div>
-        <h3>What it can read</h3>
+        <h3 data-id="Yang bisa dibacanya">What it can read</h3>
         <ul class="butir">
-          <li>Notifications from other apps, if you allow it in Windows.</li>
-          <li>Your location, for the weather.</li>
-          <li>Bluetooth devices, their status and battery.</li>
+          <li data-id="Notifikasi dari aplikasi lain, kalau kamu mengizinkannya di Windows.">Notifications from other apps, if you allow it in Windows.</li>
+          <li data-id="Lokasimu, untuk cuaca.">Your location, for the weather.</li>
+          <li data-id="Perangkat Bluetooth, status dan baterainya.">Bluetooth devices, their status and battery.</li>
         </ul>
-        <p class="lebar">It is a regular desktop app, so it runs with the same access as your user account. Starting with Windows is off until you turn it on.</p>
+        <p class="lebar" data-id="Ini aplikasi desktop biasa, jadi ia berjalan dengan akses yang sama seperti akun penggunamu. Berjalan otomatis saat Windows dibuka baru aktif kalau kamu menyalakannya.">It is a regular desktop app, so it runs with the same access as your user account. Starting with Windows is off until you turn it on.</p>
       </div>
       <div>
-        <h3>What it connects to</h3>
+        <h3 data-id="Yang dihubunginya">What it connects to</h3>
         <ul class="butir">
-          <li>LRCLIB and YouTube Music, for lyrics and songs.</li>
-          <li>Open-Meteo, for the weather.</li>
-          <li>OpenStreetMap, for place search.</li>
-          <li>Google Calendar, for Indonesian public holidays.</li>
-          <li>NuGet, for the Japanese dictionary.</li>
+          <li data-id="LRCLIB dan YouTube Music, untuk lirik dan lagu.">LRCLIB and YouTube Music, for lyrics and songs.</li>
+          <li data-id="Open-Meteo, untuk cuaca.">Open-Meteo, for the weather.</li>
+          <li data-id="OpenStreetMap, untuk mencari tempat.">OpenStreetMap, for place search.</li>
+          <li data-id="Google Calendar, untuk hari libur nasional Indonesia.">Google Calendar, for Indonesian public holidays.</li>
+          <li data-id="NuGet, untuk kamus bahasa Jepang.">NuGet, for the Japanese dictionary.</li>
         </ul>
       </div>
     </div>
@@ -215,18 +227,19 @@
 
   <!-- =============== COPOT =============== -->
   <section class="bagian" id="uninstall">
-    <div class="kepala"><h2>Uninstall</h2></div>
-    <p class="lebar">Windows: open Settings, Apps, Installed apps, find Kurage, then choose Uninstall.</p>
-    <p class="lebar">To remove the certificate too, press Win+R, type <code>certlm.msc</code>, open Trusted People, Certificates, and delete “Kurageliya”.</p>
-    <p class="lebar">Mac: click the capsule icon in the menu bar, choose <span lang="id">“Keluar”</span> (quit), then move Kurage from Applications to the Trash.</p>
+    <div class="kepala"><h2 data-id="Copot pemasangan">Uninstall</h2></div>
+    <p class="lebar" data-id="Windows: buka Settings, Apps, Installed apps, cari Kurage, lalu pilih Uninstall.">Windows: open Settings, Apps, Installed apps, find Kurage, then choose Uninstall.</p>
+    <p class="lebar" data-id="Untuk menghapus sertifikatnya juga, tekan Win+R, ketik <code>certlm.msc</code>, buka Trusted People, Certificates, lalu hapus “Kurageliya”.">To remove the certificate too, press Win+R, type <code>certlm.msc</code>, open Trusted People, Certificates, and delete “Kurageliya”.</p>
+    <p class="lebar" data-id="Mac: klik ikon kapsul di menu bar, pilih <span lang='id'>“Keluar”</span>, lalu pindahkan Kurage dari Applications ke Trash.">Mac: click the capsule icon in the menu bar, choose <span lang="id">“Keluar”</span> (quit), then move Kurage from Applications to the Trash.</p>
   </section>
 </main>
 
 <footer class="bawah">
-  <p>Something not working? <a href="mailto:muhtarurrijal22@gmail.com?subject=Kurage">muhtarurrijal22@gmail.com</a></p>
-  <p><a href="../">Back to Muhtarur Rijal</a></p>
+  <p data-id="Ada yang tidak berfungsi? <a href='mailto:muhtarurrijal22@gmail.com?subject=Kurage'>muhtarurrijal22@gmail.com</a>">Something not working? <a href="mailto:muhtarurrijal22@gmail.com?subject=Kurage">muhtarurrijal22@gmail.com</a></p>
+  <p><a href="../" data-id="Kembali ke Muhtarur Rijal">Back to Muhtarur Rijal</a></p>
 </footer>
 
-<script src="../js/utama.js?v=10" defer></script>
+<script src="../js/bahasa.js?v=1" defer></script>
+<script src="../js/utama.js?v=11" defer></script>
 </body>
 </html>

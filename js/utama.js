@@ -4,6 +4,7 @@
   const $ = (s, e = document) => e.querySelector(s);
   const $$ = (s, e = document) => [...e.querySelectorAll(s)];
   const tenang = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const T = bahasa.t;
 
   /* ---------- Kurage ---------- */
   // Island Kurage yang bisa dicoba, mengikuti app-nya: hover = sedikit lebih lebar, klik = panel besar empat halaman
@@ -23,8 +24,9 @@
     const tombolPutar = $('[data-lagu=putar]', pil);
 
     const HALAMAN = ['jam', 'musik', 'bluetooth', 'timer'];
-    const NAMA = { jam: 'Clock and weather', musik: 'Music', bluetooth: 'Bluetooth', timer: 'Timer' };
-    const KABAR = { jam: 'Clock and weather', earbud: 'Earbuds connected, 80% battery', mik: 'Microphone in use', timer: 'Timer started, 5 minutes' };
+    // [Inggris, Indonesia]
+    const NAMA = { jam: ['Clock and weather', 'Jam dan cuaca'], musik: ['Music', 'Musik'], bluetooth: ['Bluetooth', 'Bluetooth'], timer: ['Timer', 'Timer'] };
+    const KABAR = { jam: ['Clock and weather', 'Jam dan cuaca'], earbud: ['Earbuds connected, 80% battery', 'Earbuds tersambung, baterai 80%'], mik: ['Microphone in use', 'Mikrofon dipakai'], timer: ['Timer started, 5 minutes', 'Timer berjalan, 5 menit'] };
     // lagu contoh, judul dan liriknya karangan sendiri; hanya lagu pertama yang berlirik
     const LAGU = [
       { judul: 'Kurage no Akari', durasi: 204, lirik: true },
@@ -59,7 +61,7 @@
       $$('[data-jam]', pil).forEach((e) => { e.textContent = `${dua(d.getHours())}:${dua(d.getMinutes())}`; });
       $('[data-jam-j]', pil).textContent = dua(d.getHours());
       $('[data-jam-m]', pil).textContent = dua(d.getMinutes());
-      $('[data-tanggal]', pil).textContent = d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+      $('[data-tanggal]', pil).textContent = d.toLocaleDateString(T('en-GB', 'id-ID'), { weekday: 'short', day: 'numeric', month: 'short' });
     }
 
     // ---- pil kecil ----
@@ -130,7 +132,7 @@
       lagu = (lagu + arah + LAGU.length) % LAGU.length;
       posisi = 0;
       gambarLagu();
-      umumkan(main ? `Playing ${LAGU[lagu].judul}` : LAGU[lagu].judul);
+      umumkan(main ? T(`Playing ${LAGU[lagu].judul}`, `Memutar ${LAGU[lagu].judul}`) : LAGU[lagu].judul);
     }
 
     function aturMain(v) {
@@ -138,7 +140,7 @@
       clearInterval(denyut);
       clearInterval(detak);
       $('path', tombolPutar).setAttribute('d', main ? IKON_JEDA : IKON_PUTAR);
-      tombolPutar.setAttribute('aria-label', main ? 'Pause' : 'Play');
+      tombolPutar.setAttribute('aria-label', main ? T('Pause', 'Jeda') : T('Play', 'Putar'));
       // diputar: gelombang; dijeda: batangnya turun jadi tentakel ubur-ubur
       uburLagu.forEach((u) => u.classList.toggle('diam', !main));
       batangLagu.forEach((b) => { b.style.transform = main && tenang ? 'scaleY(.7)' : ''; });
@@ -173,9 +175,9 @@
       $('.cincin', pil).style.strokeDashoffset = String(100 - persen);
       if (keadaan === 'timer') isiTepi(persen);
       const jeda = detik > 0 && detik < LIMA_MENIT;
-      $('[data-timer-tombol]', pil).textContent = jalan ? 'Pause' : jeda ? 'Resume' : 'Start';
-      $('[data-timer-status]', pil).textContent = jalan ? 'Running' : detik === 0 ? "Time's up" : jeda ? 'Paused' : 'Ready';
-      $('[data-timer-kata]', pil).textContent = jalan ? 'left' : jeda ? 'paused' : 'ready';
+      $('[data-timer-tombol]', pil).textContent = jalan ? T('Pause', 'Jeda') : jeda ? T('Resume', 'Lanjut') : T('Start', 'Mulai');
+      $('[data-timer-status]', pil).textContent = jalan ? T('Running', 'Berjalan') : detik === 0 ? T("Time's up", 'Waktu habis') : jeda ? T('Paused', 'Dijeda') : T('Ready', 'Siap');
+      $('[data-timer-kata]', pil).textContent = jalan ? T('left', 'lagi') : jeda ? T('paused', 'dijeda') : T('ready', 'siap');
     }
 
     function aturJalan(v) {
@@ -190,7 +192,7 @@
             // habis: 0:00 sebentar, lalu kembali ke 5:00
             clearInterval(hitung);
             jalan = false;
-            umumkan("Time's up");
+            umumkan(T("Time's up", 'Waktu habis'));
             tundaHabis = setTimeout(() => { detik = LIMA_MENIT; gambarTimer(); }, 1500);
           }
           gambarTimer();
@@ -205,7 +207,7 @@
       const baru = lembar.find((h) => h.dataset.halaman === ke);
       halaman = ke;
       titikHalaman.forEach((t) => t.setAttribute('aria-current', String(t.dataset.ke === ke)));
-      $('[data-judul-halaman]', pil).textContent = ke === 'bluetooth' || ke === 'timer' ? NAMA[ke] : '';
+      $('[data-judul-halaman]', pil).textContent = ke === 'bluetooth' || ke === 'timer' ? T(...NAMA[ke]) : '';
       if (lama === baru) return;
       const fokusIkut = lama && lama.contains(document.activeElement);
       if (lama) {
@@ -228,7 +230,7 @@
     function geserHalaman(arah) {
       const i = HALAMAN.indexOf(halaman);
       tampilHalaman(HALAMAN[(i + arah + HALAMAN.length) % HALAMAN.length], arah);
-      umumkan(NAMA[halaman]);
+      umumkan(T(...NAMA[halaman]));
     }
 
     function hentikanOsd() {
@@ -247,7 +249,7 @@
       kepala.setAttribute('aria-expanded', 'true');
       // halaman pertama mengikuti isi pil kecil
       tampilHalaman(keadaan === 'musik' ? 'musik' : keadaan === 'timer' ? 'timer' : 'jam', 0);
-      umumkan(`Panel open: ${NAMA[halaman]}. Left and right arrow keys change the page.`);
+      umumkan(T(`Panel open: ${NAMA[halaman][0]}. Left and right arrow keys change the page.`, `Panel terbuka: ${NAMA[halaman][1]}. Tombol panah kiri dan kanan mengganti halaman.`));
     }
 
     function tutup(fokus) {
@@ -260,7 +262,7 @@
       tampil(main ? 'musik' : jalan ? 'timer' : keadaan);
       if (fokus) kepala.focus();
       if (tikus && pil.matches(':hover')) pil.classList.add('intip');
-      umumkan('Panel closed');
+      umumkan(T('Panel closed', 'Panel tertutup'));
     }
 
     // ---- titik di bawah laptop: buat sesuatu terjadi di island ----
@@ -271,7 +273,7 @@
       if (k === 'timer') { detik = LIMA_MENIT; aturJalan(true); } else { aturJalan(false); detik = LIMA_MENIT; gambarTimer(); }
       aturMain(k === 'musik');
       tampil(k);
-      umumkan(k === 'musik' ? `Playing ${LAGU[lagu].judul}` : k === 'volume' ? `Volume ${volume}` : KABAR[k]);
+      umumkan(k === 'musik' ? T(`Playing ${LAGU[lagu].judul}`, `Memutar ${LAGU[lagu].judul}`) : k === 'volume' ? `Volume ${volume}` : T(...KABAR[k]));
     }
     semua.forEach((b) => b.addEventListener('click', () => pilih(b.dataset.pil)));
 
@@ -337,23 +339,23 @@
     titikHalaman.forEach((t) => t.addEventListener('click', () => {
       if (t.dataset.ke === halaman) return;
       tampilHalaman(t.dataset.ke, Math.sign(HALAMAN.indexOf(t.dataset.ke) - HALAMAN.indexOf(halaman)));
-      umumkan(NAMA[halaman]);
+      umumkan(T(...NAMA[halaman]));
     }));
     tombolPutar.addEventListener('click', () => {
       aturMain(!main);
-      umumkan(main ? `Playing ${LAGU[lagu].judul}` : 'Paused');
+      umumkan(main ? T(`Playing ${LAGU[lagu].judul}`, `Memutar ${LAGU[lagu].judul}`) : T('Paused', 'Dijeda'));
     });
     $('[data-lagu=mundur]', pil).addEventListener('click', () => ganti(-1));
     $('[data-lagu=maju]', pil).addEventListener('click', () => ganti(1));
     $('[data-timer-tombol]', pil).addEventListener('click', () => {
       aturJalan(!jalan);
-      umumkan(jalan ? 'Timer running' : 'Timer paused');
+      umumkan(jalan ? T('Timer running', 'Timer berjalan') : T('Timer paused', 'Timer dijeda'));
     });
     $('[data-timer-reset]', pil).addEventListener('click', () => {
       aturJalan(false);
       detik = LIMA_MENIT;
       gambarTimer();
-      umumkan('Timer reset');
+      umumkan(T('Timer reset', 'Timer diulang'));
     });
 
     pil.addEventListener('keydown', (e) => {
@@ -388,6 +390,15 @@
       pantau.observe(pil.closest('.layar'));
       kepala.addEventListener('click', tutupPetunjuk, { once: true });
     }
+
+    // ganti bahasa: tulisan yang ditulis skrip ini ditulis ulang, pengumuman lama dihapus
+    bahasa.ikut(() => {
+      jam();
+      gambarTimer();
+      tombolPutar.setAttribute('aria-label', main ? T('Pause', 'Jeda') : T('Play', 'Putar'));
+      tampilHalaman(halaman, 0);
+      umumkan('');
+    });
 
     jam();
     setInterval(jam, 15000);

@@ -10,6 +10,7 @@
   const tombol = document.querySelector('[data-bug]');
   const kabar = document.querySelector('[data-kabar]');
   const tenang = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const T = bahasa.t;
 
   const TINTA = '#0b0d0e', BESI = '#79847f', PITA = '#c2352a', PITA_GELAP = '#93241c', PITA_PUCAT = '#f0c0b8';
   const PAKET = 6, KURANG = 4;
@@ -236,7 +237,8 @@
     const pw = 9 * S, pj = 4 * S;
     c.textBaseline = 'alphabetic';
     c.font = `500 ${f}px "Mona Sans", sans-serif`;
-    const lw = c.measureText('Packages').width + 11 * S, nw = c.measureText('6').width;
+    const label = [T('Packages', 'Kemasan'), T('Stamps', 'Pita')];
+    const lw = Math.max(...label.map((t) => c.measureText(t).width)) + 11 * S, nw = c.measureText('6').width;
     const w = tepi * 2 + lw + PAKET * (pw + pj) + 7 * S + nw, h = tepi * 2 + baris * 2 + f;
     const tx = X + 36 * S, x = Math.min(tx + 16 * S, W - w - 4), y = 12 * S;
     c.strokeStyle = BESI; c.lineWidth = 4 * S;
@@ -248,11 +250,11 @@
     c.textAlign = 'left';
     c.fillStyle = '#ebe7dd';
     c.font = `600 ${f}px "Mona Sans", sans-serif`;
-    c.fillText('Order ' + o.no, x + tepi, ty);
+    c.fillText(T('Order ', 'Pesanan ') + o.no, x + tepi, ty);
     c.textAlign = 'right';
     c.fillStyle = macet ? '#ef8371' : '#a7aca5';
-    c.fillText(macet ? 'stopped' : `${o.sudah}/${PAKET}`, x + w - tepi, ty);
-    for (const [nama, jumlah, pita] of [['Packages', PAKET, false], ['Stamps', o.pita, true]]) {
+    c.fillText(macet ? T('stopped', 'berhenti') : `${o.sudah}/${PAKET}`, x + w - tepi, ty);
+    for (const [nama, jumlah, pita] of [[label[0], PAKET, false], [label[1], o.pita, true]]) {
       ty += baris;
       c.textAlign = 'left';
       c.font = `500 ${f}px "Mona Sans", sans-serif`;
@@ -398,15 +400,16 @@
     if (macet && kini - sejakMacet > 11000) { betulkan(); tulis(); }
   }
 
+  // bahasa Indonesia tidak perlu bentuk jamak
   const jamak = (n, satu, banyak) => `${n} ${n === 1 ? satu : banyak}`;
   function tulis() {
     const s = salahnya(), o = kerja();
-    let t = `Order ${o.no}: ${o.sudah} of ${PAKET} stamped.`;
-    if (macet) t = `Out of stamps: ${macet.pita} for ${PAKET} packages, ${jamak(PAKET - macet.pakai, 'is', 'are')} waiting.`;
-    else if (selesai) t = `Order ${selesai.no} done: ${PAKET} of ${PAKET} stamped.`;
-    else if (s) t = `Order ${s.no} has ${PAKET} packages but only ${jamak(s.pita, 'stamp', 'stamps')}.`;
-    else if (o.tambah) t = `Count corrected, ${jamak(o.tambah, 'stamp', 'stamps')} added.`;
-    const n = s || salahBerikut ? 'Correct the count' : 'Miscount the order';
+    let t = T(`Order ${o.no}: ${o.sudah} of ${PAKET} stamped.`, `Pesanan ${o.no}: ${o.sudah} dari ${PAKET} sudah berpita.`);
+    if (macet) t = T(`Out of stamps: ${macet.pita} for ${PAKET} packages, ${jamak(PAKET - macet.pakai, 'is', 'are')} waiting.`, `Pita habis: ${macet.pita} untuk ${PAKET} kemasan, ${PAKET - macet.pakai} masih menunggu.`);
+    else if (selesai) t = T(`Order ${selesai.no} done: ${PAKET} of ${PAKET} stamped.`, `Pesanan ${selesai.no} selesai: ${PAKET} dari ${PAKET} sudah berpita.`);
+    else if (s) t = T(`Order ${s.no} has ${PAKET} packages but only ${jamak(s.pita, 'stamp', 'stamps')}.`, `Pesanan ${s.no} berisi ${PAKET} kemasan, tapi pitanya hanya ${s.pita}.`);
+    else if (o.tambah) t = T(`Count corrected, ${jamak(o.tambah, 'stamp', 'stamps')} added.`, `Jumlah dibetulkan, ${o.tambah} pita ditambahkan.`);
+    const n = s || salahBerikut ? T('Correct the count', 'Betulkan jumlahnya') : T('Miscount the order', 'Salah hitung pesanan');
     if (kabar.textContent !== t) kabar.textContent = t;
     if (tombol.textContent !== n) tombol.textContent = n;
     tombol.classList.toggle('genting', !!macet);
@@ -449,6 +452,7 @@
 
   susun();
   new ResizeObserver(() => { if (kanvas.clientWidth !== W) susun(); }).observe(kanvas);
+  bahasa.ikut(() => { if (W) { tulis(); lukis(); } });
   if (!tenang) {
     new IntersectionObserver((e) => {
       tampak = e[0].isIntersecting;

@@ -29,11 +29,13 @@
     sumbu.append(patah);
     ol.before(sumbu);
 
+    const T = bahasa.t;
     const lama = (a, b) => {
       const n = Math.max(1, Math.round((b - a) / (30.44 * HARI)));
       const th = Math.floor(n / 12), bl = n % 12;
-      return [th ? `${th} yr` : '', bl ? `${bl} mo` : ''].filter(Boolean).join(' ');
+      return [th ? T(`${th} yr`, `${th} thn`) : '', bl ? T(`${bl} mo`, `${bl} bln`) : ''].filter(Boolean).join(' ');
     };
+    const tulis = (r) => { r.label.textContent = r.li.dataset.label || lama(r.dari, r.sampai) + (r.masih ? T(', ongoing', ', masih berjalan') : ''); };
 
     const baris = [...ol.children].map((li) => {
       const dari = bulan(li.dataset.dari);
@@ -44,9 +46,10 @@
       batang.className = 'batang-jejak ' + li.dataset.warna + (masih ? ' masih' : '');
       batang.style.left = letak(dari) + '%';
       const label = document.createElement('small');
-      label.textContent = li.dataset.label || lama(dari, sampai) + (masih ? ', ongoing' : '');
       i.append(batang, label);
-      return { i, batang, label, a: letak(dari), b: letak(sampai) };
+      const r = { li, dari, sampai, masih, i, batang, label, a: letak(dari), b: letak(sampai) };
+      tulis(r);
+      return r;
     });
 
     // label di dalam batang kalau muat, kalau tidak di sisi yang masih lega
@@ -62,6 +65,8 @@
     taruh();
     new ResizeObserver(taruh).observe(ol);
     if (document.fonts) document.fonts.ready.then(taruh);
+    // data-label sudah diganti js/bahasa.js; labelnya ditulis ulang lalu ditata lagi
+    bahasa.ikut(() => { baris.forEach(tulis); taruh(); });
 
 
     const jarum = document.createElement('div');
